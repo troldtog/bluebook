@@ -1,0 +1,177 @@
+\documentclass[tikz, border=10pt,landscape]{article}
+\usepackage[margin=.5cm]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{positioning, arrows.meta, fit, calc}
+
+\definecolor{teal600}{RGB}{15, 110, 86}
+\definecolor{teal100}{RGB}{159, 225, 203}
+\definecolor{blue600}{RGB}{24, 95, 165}
+\definecolor{blue100}{RGB}{181, 212, 244}
+\definecolor{purple600}{RGB}{83, 74, 183}
+\definecolor{purple100}{RGB}{206, 203, 246}
+\definecolor{amber600}{RGB}{186, 117, 23}
+\definecolor{amber100}{RGB}{250, 199, 117}
+\definecolor{coral600}{RGB}{153, 60, 29}
+\definecolor{coral100}{RGB}{245, 196, 179}
+\definecolor{green600}{RGB}{59, 109, 17}
+\definecolor{green100}{RGB}{192, 221, 151}
+\definecolor{gray600}{RGB}{95, 94, 90}
+\definecolor{gray100}{RGB}{211, 209, 199}
+
+\tikzset{
+  basenode/.style={
+    rectangle,
+    rounded corners=6pt,
+    minimum width=3.2cm,
+    minimum height=1.2cm,
+    align=center,
+    font=\small,
+    line width=0.4pt,
+  },
+  tealnode/.style={basenode, fill=teal100, draw=teal600, text=teal600},
+  bluenode/.style={basenode, fill=blue100, draw=blue600, text=blue600},
+  purplenode/.style={basenode, fill=purple100, draw=purple600, text=purple600,
+    minimum width=8cm, minimum height=1.6cm},
+  ambernode/.style={basenode, fill=amber100, draw=amber600, text=amber600},
+  coralnode/.style={basenode, fill=coral100, draw=coral600, text=coral600},
+  greennode/.style={basenode, fill=green100, draw=green600, text=green600},
+  graynode/.style={basenode, fill=gray100, draw=gray600, text=gray600},
+  ghostnode/.style={basenode, fill=gray100, draw=gray600, text=gray600,
+    minimum width=4.6cm, minimum height=1.0cm, font=\small\itshape},
+  arr/.style={-{Stealth[length=5pt]}, line width=0.6pt, gray600},
+  dasharr/.style={-{Stealth[length=5pt]}, line width=0.6pt, color=gray600, dashed},
+}
+
+\begin{document}
+\begin{figure}\caption{The Flow of a Bib-Only Run of Claude Biber}
+\centering
+\begin{tikzpicture}[node distance=1.6cm and 2.0cm]
+
+% --- Row 1: inputs ---
+\node[tealnode] (bib)
+  {\textbf{.bib}\\{\footnotesize source descriptors}};
+
+\node[bluenode, right=3.2cm of bib] (rag)
+  {\textbf{Bluebook RAG}\\{\footnotesize citation rules}};
+
+% --- Row 2: document-level config (centred between the two inputs) ---
+\coordinate (midinputs) at ($(bib.south)!0.5!(rag.south)$);
+\node[graynode, below=1.6cm of midinputs] (config)
+  {\textbf{document config}\\{\footnotesize register (bluepages / whitepages)}};
+
+% --- Row 3: core tool ---
+\node[purplenode, below=1.6cm of config] (tool)
+  {\textbf{Claude-Biber} \textit{(bib-only mode)}\\
+   {\footnotesize source-type classification
+    $\cdot$ named-work detection $\cdot$ gap surfacing}};
+
+% --- Row 4: outputs ---
+\node[coralnode, below left=1.8cm and 1.4cm of tool] (questions)
+  {\textbf{question list}\\{\footnotesize unresolvable from bib entry alone}};
+
+\node[ambernode, below right=1.8cm and 1.4cm of tool] (bibout)
+  {\textbf{.bib additions}\\{\footnotesize proposed enrichment}};
+
+% --- Row 5: resolution ---
+\node[tealnode, below=1.4cm of questions] (user)
+  {\textbf{user answers}\\{\footnotesize feeds next run}};
+
+\node[tealnode, below=1.4cm of bibout] (confirm)
+  {\textbf{user confirms}\\{\footnotesize written to .bib}};
+
+% --- Row 6: enriched .bib hand-off ---
+\coordinate (midresolution) at ($(user.south)!0.5!(confirm.south)$);
+\node[graynode, below=1.8cm of midresolution] (enriched)
+  {\textbf{enriched .bib}\\{\footnotesize input to compilation mode}};
+
+% --- Row 7: compilation mode placeholder ---
+\node[ghostnode, below=1.2cm of enriched] (compmode)
+  {compilation mode};
+
+% --- Arrows: inputs -> config ---
+\draw[arr] (bib.south) -- ++(0,-0.5) -| (config.west);
+\draw[arr] (rag.south) -- ++(0,-0.5) -| (config.east);
+
+% --- Arrow: config -> tool ---
+\draw[arr] (config.south) -- (tool.north);
+
+% --- Arrows: tool -> outputs ---
+\draw[arr] (tool.south) -- ++(0,-0.5) -| (questions.north);
+\draw[arr] (tool.south) -- ++(0,-0.5) -| (bibout.north);
+
+% --- Arrows: outputs -> resolution ---
+\draw[arr] (questions.south) -- (user.north);
+\draw[arr] (bibout.south)    -- (confirm.north);
+
+% --- Arrows: resolution -> enriched .bib ---
+\draw[arr] (user.south)    -- ++(0,-0.5) -| (enriched.west);
+\draw[arr] (confirm.south) -- ++(0,-0.5) -| (enriched.east);
+
+% --- Dashed arrow: enriched .bib -> compilation mode ---
+\draw[dasharr] (enriched.south) -- (compmode.north);
+
+\end{tikzpicture}
+\end{figure}
+\begin{figure}
+\caption{The flow of Claude-Biber on a Document}
+\centering
+\begin{tikzpicture}[node distance=1.6cm and 1.2cm]
+
+% --- Row 1: inputs ---
+\node[tealnode] (bib)
+  {\textbf{.bib}\\{\footnotesize source descriptors}};
+
+\node[tealnode, right=2.4cm of bib] (texaux)
+  {\textbf{.tex + .aux}\\{\footnotesize doc + cite keys}};
+
+\node[bluenode, right=2.4cm of texaux] (rag)
+  {\textbf{Bluebook RAG}\\{\footnotesize citation rules}};
+
+% --- Row 2: core tool ---
+\node[purplenode, below=1.8cm of texaux] (tool)
+  {\textbf{Claude-Biber replacement}\\
+   {\footnotesize reads \texttt{\textbackslash cite} context
+    $\cdot$ asks questions $\cdot$ formats}};
+
+% --- Row 3: outputs ---
+\node[ambernode, below left=1.8cm and 1.6cm of tool] (bibout)
+  {\textbf{.bib additions}\\{\footnotesize awaits confirmation}};
+
+\node[coralnode, below=1.8cm of tool] (sidecar)
+  {\textbf{.bluebook sidecar}\\{\footnotesize per-invocation log}};
+
+\node[greennode, below right=1.8cm and 1.6cm of tool] (bbl)
+  {\textbf{.bbl citations}\\{\footnotesize formatted strings}};
+
+% --- Row 4: downstream ---
+\node[tealnode, below=1.4cm of bibout] (confirm)
+  {\textbf{user confirms}\\{\footnotesize enriches .bib file}};
+
+\node[graynode, below=1.4cm of bbl] (pass2)
+  {\textbf{\LaTeX\ pass 2}\\{\footnotesize final document}};
+
+% --- Arrows: inputs -> tool ---
+\draw[arr] (bib.south)   -- ++(0,-0.5)
+  -| ($(tool.west)+(0,0.2)$);
+
+\draw[arr] (texaux.south) -- (tool.north);
+
+\draw[arr] (rag.south)   -- ++(0,-0.5)
+  -| ($(tool.east)+(0,0.2)$);
+
+% --- Arrows: tool -> outputs ---
+\draw[arr] (tool.south) -- ++(0,-0.5)
+  -| (bibout.north);
+
+\draw[arr] (tool.south) -- (sidecar.north);
+
+\draw[arr] (tool.south) -- ++(0,-0.5)
+  -| (bbl.north);
+
+% --- Arrows: outputs -> downstream ---
+\draw[arr] (bibout.south)  -- (confirm.north);
+\draw[arr] (bbl.south)     -- (pass2.north);
+
+\end{tikzpicture}
+\end{figure}
+\end{document}
