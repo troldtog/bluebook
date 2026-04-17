@@ -21,6 +21,11 @@ export type BibKey = string;
 export type PenNameMode = "obvious" | "superseded" | "primary";
 export type AttributionConfidence = "contested" | "attributed";
 
+export interface Identifiable {
+  /** An ID for reference in pincites -- applies to anything that can carry a cite or locator */
+  id: string;
+}
+
 export interface Individual {
   /** As it appears on the publication. */
   full_name: string;
@@ -313,7 +318,7 @@ interface RelatedAuthority {
  * primary citation and any accessed_via entries.  Attaches to whichever source
  * the identifier locates (may be AccessedVia.host).
  */
-export interface DatabaseCitation {
+export interface DatabaseCitation extends Identifiable {
   /** Verbatim as given by database. */
   identifier: string;
   /** When not clear from identifier. */
@@ -375,7 +380,7 @@ export interface OriginalSeries {
  * One citable location for a case or administrative proceeding.
  * @case and @admincase carry a list of these.
  */
-export interface ReporterCitation {
+export interface ReporterCitation extends Identifiable {
   /**
    * Full form of reporter name.  Renderer abbreviates per T1–T3 for English
    * sources; language field triggers first-use [abbreviation] expansion for
@@ -452,7 +457,7 @@ export type ProvisionHistory = SectionHistory;
  * Fields available on all entry types, including inline entries within
  * AccessedVia.host.
  */
-export interface CrossCuttingFields {
+export interface CrossCuttingFields extends Identifiable {
   hereinafter?: string;
   archival?: ArchivalLocation;
   url?: string;
