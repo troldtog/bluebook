@@ -54,7 +54,7 @@
 \node[bluenode, right=3.2cm of bib] (rag)
   {\textbf{Bluebook RAG}\\{\footnotesize citation rules}};
 
-% --- Row 2: document-level config (centred between the two inputs) ---
+% --- Row 2: document-level config ---
 \coordinate (midinputs) at ($(bib.south)!0.5!(rag.south)$);
 \node[graynode, below=1.6cm of midinputs] (config)
   {\textbf{document config}\\{\footnotesize register (bluepages / whitepages)}};
@@ -66,10 +66,10 @@
     $\cdot$ named-work detection $\cdot$ gap surfacing}};
 
 % --- Row 4: outputs ---
-\node[coralnode, below left=1.8cm and 1.4cm of tool] (questions)
+\node[coralnode, below left=1.8cm and .1cm of tool] (questions)
   {\textbf{question list}\\{\footnotesize unresolvable from bib entry alone}};
 
-\node[ambernode, below right=1.8cm and 1.4cm of tool] (bibout)
+\node[ambernode, below right=1.8cm and .1cm of tool] (bibout)
   {\textbf{.bib additions}\\{\footnotesize proposed enrichment}};
 
 % --- Row 5: resolution ---
@@ -79,10 +79,10 @@
 \node[tealnode, below=1.4cm of bibout] (confirm)
   {\textbf{user confirms}\\{\footnotesize written to .bib}};
 
-% --- Row 6: enriched .bib hand-off ---
+% --- Row 6: same .bib file, now enriched ---
 \coordinate (midresolution) at ($(user.south)!0.5!(confirm.south)$);
-\node[graynode, below=1.8cm of midresolution] (enriched)
-  {\textbf{enriched .bib}\\{\footnotesize input to compilation mode}};
+\node[tealnode, below=1.8cm of midresolution] (enriched)
+  {\textbf{.bib}\\{\footnotesize enriched; same file}};
 
 % --- Row 7: compilation mode placeholder ---
 \node[ghostnode, below=1.2cm of enriched] (compmode)
@@ -107,11 +107,20 @@
 \draw[arr] (user.south)    -- ++(0,-0.5) -| (enriched.west);
 \draw[arr] (confirm.south) -- ++(0,-0.5) -| (enriched.east);
 
+% --- Iterative loop: enriched .bib back to input .bib ---
+\draw[dasharr] (enriched.west)
+  -- ++(-7.5,0)
+  -- ++(0,10.5)    % adjust this length to reach the .bib node's latitude
+  -- (bib.west)
+  node[midway, left, font=\footnotesize\itshape, text=gray600] {iterate};
+
 % --- Dashed arrow: enriched .bib -> compilation mode ---
 \draw[dasharr] (enriched.south) -- (compmode.north);
 
 \end{tikzpicture}
 \end{figure}
+
+
 \begin{figure}
 \caption{The flow of Claude-Biber on a Document}
 \centering

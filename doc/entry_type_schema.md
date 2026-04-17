@@ -387,6 +387,8 @@ One citable location for a case or administrative proceeding.
 `@case` and `@admincase` carry a list of these.
 
 ```
+id:                string  MANDATORY  -- a short identifier to support pincites in 
+                                           parallel citation contexts.
 reporter:          string  MANDATORY  -- full form of reporter name; renderer
                                            abbreviates per T1–T3 for English
                                            sources; for non-English sources,
@@ -600,6 +602,8 @@ significant.
 
 ```
 StatuteCitation:
+  id:                 string  MANDATORY  -- An identifier for use with parallel pincites.
+                                            A default populated from repoter, but customizable.  
   regnal_year:        string  OPTIONAL   -- regnal year(s) as they appear in
                                             the official citation; e.g.,
                                             "15 & 16 Vict.", "1 & 2 Geo. 6";
@@ -643,6 +647,8 @@ significant.
 
 ```
 RegulationCitation:
+  id:                 string  MANDATORY  -- An identifier for use with parallel pincites.
+                                            A default populated from citation_type, but customizable.  
   citation_type:    enum    OPTIONAL
                       cfr              -- codified form; default
                       fed_reg          -- Federal Register
@@ -687,10 +693,11 @@ SectionHistory:
 
 ## Cross-cutting fields
 
-Available on all entry types, including inline entries within
-`AccessedVia.host`.
+Available on all entry types.
 
 ```
+id                  string              MANDATORY -- an identifier for use with complex pincites.
+                                                      Auto populated based on abbreviation or bibkey.
 hereinafter:        string              OPTIONAL
 archival:           ArchivalLocation    OPTIONAL
 url:                string              OPTIONAL

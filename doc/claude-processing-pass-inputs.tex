@@ -1,0 +1,417 @@
+\documentclass[tikz, border=10pt,landscape]{standalone}
+%\usepackage[margin=.5cm]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{positioning, arrows.meta, fit, calc}
+
+\definecolor{teal600}{RGB}{15, 110, 86}
+\definecolor{teal100}{RGB}{159, 225, 203}
+\definecolor{blue600}{RGB}{24, 95, 165}
+\definecolor{blue100}{RGB}{181, 212, 244}
+\definecolor{purple600}{RGB}{83, 74, 183}
+\definecolor{purple100}{RGB}{206, 203, 246}
+\definecolor{amber600}{RGB}{186, 117, 23}
+\definecolor{amber100}{RGB}{250, 199, 117}
+\definecolor{coral600}{RGB}{153, 60, 29}
+\definecolor{coral100}{RGB}{245, 196, 179}
+\definecolor{green600}{RGB}{59, 109, 17}
+\definecolor{green100}{RGB}{192, 221, 151}
+\definecolor{gray600}{RGB}{95, 94, 90}
+\definecolor{gray100}{RGB}{211, 209, 199}
+
+\tikzset{
+  basenode/.style={
+    rectangle,
+    rounded corners=6pt,
+    minimum width=3.2cm,
+    minimum height=1.2cm,
+    align=center,
+    font=\small,
+    line width=0.4pt,
+  },
+  tealnode/.style={basenode, fill=teal100, draw=teal600, text=teal600},
+  bluenode/.style={basenode, fill=blue100, draw=blue600, text=blue600},
+  purplenode/.style={basenode, fill=purple100, draw=purple600, text=purple600,
+    minimum width=8cm, minimum height=1.6cm},
+  ambernode/.style={basenode, fill=amber100, draw=amber600, text=amber600},
+  coralnode/.style={basenode, fill=coral100, draw=coral600, text=coral600},
+  greennode/.style={basenode, fill=green100, draw=green600, text=green600},
+  graynode/.style={basenode, fill=gray100, draw=gray600, text=gray600},
+  ghostnode/.style={basenode, fill=gray100, draw=gray600, text=gray600,
+    minimum width=4.6cm, minimum height=1.0cm, font=\small\itshape},
+  arr/.style={-{Stealth[length=5pt]}, line width=0.6pt, gray600},
+  dasharr/.style={-{Stealth[length=5pt]}, line width=0.6pt, color=gray600, dashed},
+}
+
+\begin{document}
+
+\begin{figure}
+\caption{Compilation Pass: Inputs and Outputs of Each Agent}
+\centering
+\begin{tikzpicture}[node distance=1.4cm and 2.0cm]
+
+%%─── LEFT COLUMN: document pipeline ──────────────────────────────────────────
+
+\node[tealnode] (texsrc)
+  {\textbf{.tex}\\{\footnotesize document source}};
+
+\node[purplenode, below=1.4cm of texsrc, minimum width=8cm] (texpass1)
+  {\textbf{\LaTeX\ pass~1} \textit{(TeX)}\\
+   {\footnotesize cite-key discovery $\cdot$ footnote structure}};
+
+\node[ambernode, below=1.4cm of texpass1, minimum width=8cm] (auxone)
+  {$\textbf{\texttt{.aux}}_{\mathbf{1}}$\\[2pt]
+   {\footnotesize footnote layout $\cdot$ cite-key list}};
+
+\node[graynode, below=1.4cm of auxone, minimum width=8cm, minimum height=2.0cm] (rust)
+  {\textbf{Rust orchestrator}\\
+   {\footnotesize document walk $\cdot$ per-key state table
+    $\cdot$ occurrence counters $\cdot$ label management $\cdot$ \texttt{.aux}~I/O}};
+
+\node[ambernode, below=1.4cm of rust, minimum width=8cm, minimum height=2.2cm] (auxtwo)
+ {};% {$\textbf{\texttt{.aux}}_{\mathbf{2}}$\\[3pt]
+   %{\scriptsize
+   % \texttt{\textbackslash cbLongForm} $\cdot$
+   % \texttt{\textbackslash cbShortForm} $\cdot$
+   % \texttt{\textbackslash cbPinciteScheme}\\[2pt]
+   % \texttt{\textbackslash cbPlantLabel} $\cdot$
+   % \texttt{\textbackslash cbUpdateSupraBackref} $\cdot$
+   % \texttt{\textbackslash cbClearId}
+   % }};
+
+\node[purplenode, below=1.4cm of auxtwo, minimum width=8cm] (texpass2)
+  {\textbf{\LaTeX\ pass~2} \textit{(TeX)}\\
+   {\footnotesize plant labels $\cdot$ resolve \texttt{\textbackslash ref\{\}}
+    $\cdot$ expand semantic font commands}};
+
+\node[greennode, below=1.4cm of texpass2] (pdf)
+  {\textbf{final document}\\{\footnotesize typeset output}};
+
+%%─── RIGHT COLUMN: pre-run bib processing ────────────────────────────────────
+%% .bib and RAG sit at the same height as .tex (both are source-level inputs).
+%% Stage 1 aligns with TeX pass 1: it runs before the document walk, is bounded
+%% by bib size, and its output is treated as already-built when the pipeline
+%% begins.  Pre-computed slots align with .aux₁: both are the "ready state"
+%% entering the Rust document walk.
+
+\node[tealnode, right=5.0cm of texsrc] (bibsrc)
+  {\textbf{.bib}\\{\footnotesize enriched descriptors}};
+
+\node[bluenode, right=0.5cm of bibsrc] (ragsrc)
+  {\textbf{Bluebook RAG}\\{\footnotesize citation rules}};
+
+%% Stage 1: centred between .bib and RAG, vertically aligned with TeX pass 1.
+\coordinate (bibragcenter) at ($(bibsrc)!0.5!(ragsrc)$);
+\node[coralnode, minimum width=5.2cm, minimum height=1.8cm]
+  (stage1) at (bibragcenter |- texpass1)
+  {\textbf{Claude-Biber stage~1}\\
+   {\small\itshape per entry \textrm{(pre-run)}}\\[2pt]
+   {\footnotesize long form $\cdot$ short form $\cdot$ pincite scheme}};
+
+%% Pre-computed slots: same column, aligned with .aux₁.
+\node[ambernode, minimum width=5.2cm]
+  (slots) at (stage1 |- auxone)
+  {\textbf{pre-computed slots}\\{\footnotesize cached per bib entry}};
+
+%% Dashed pre-run group — drawn after its members so the fit is computed
+%% correctly.  No fill so constituent nodes show through.
+\node[draw=gray600, dashed, rounded corners=8pt, fill=none, inner sep=0.45cm,
+      fit=(bibsrc)(ragsrc)(stage1)(slots),
+      label={[font=\small\itshape, text=gray600]above:pre-run}] (prerun) {};
+
+%% Stage 2: same column, aligned with Rust — it is invoked per-cite during
+%% the document walk and so lives outside the pre-run box.
+\node[coralnode, minimum width=5.2cm, minimum height=2.0cm]
+  (stage2) at (stage1 |- rust)
+  {\textbf{Claude-Biber stage~2}\\
+   {\small\itshape per cite \textrm{(at walk time)}}\\[2pt]
+   {\footnotesize integrate context $\cdot$ resolve \textsc{invoke}}};
+
+%%─── ARROWS ──────────────────────────────────────────────────────────────────
+
+%% Left spine
+\draw[arr] (texsrc.south)   -- (texpass1.north);
+\draw[arr] (texpass1.south) -- (auxone.north);
+\draw[arr] (auxone.south)   -- (rust.north);
+\draw[arr] (rust.south)     -- (auxtwo.north);
+\draw[arr] (auxtwo.south)   -- (texpass2.north);
+\draw[arr] (texpass2.south) -- (pdf.north);
+
+%% .tex bypass to pass 2: L-shaped, running down the left margin.
+\coordinate (tleft) at ([xshift=-0.7cm]texpass2.west);
+\draw[arr] (texsrc.west)
+  -- (tleft |- texsrc)
+  -- (tleft)
+  -- (texpass2.west);
+
+%% .bib and RAG converge on Stage 1 (elbows keep the paths tidy).
+\draw[arr] (bibsrc.south) -- ++(0,-0.5) -| ([xshift=-0.3cm]stage1.north);
+\draw[arr] (ragsrc.south) -- ++(0,-0.5) -| ([xshift=+0.3cm]stage1.north);
+
+%% Stage 1 → pre-computed slots
+\draw[arr] (stage1.south) -- (slots.north);
+
+%% Pre-computed slots → Rust: elbow clears the gap between .aux₁ and Rust.
+\draw[arr] (slots.south) -- ++(0,-0.4) -| (rust.east);
+
+%% Rust → Stage 2: call (upper pair of edges, labeled above).
+\draw[arr] ([yshift=+0.28cm]rust.east)
+  -- node[above, font=\tiny\itshape, text=gray600] {slot + cite context}
+  ([yshift=+0.28cm]stage2.west);
+
+%% Stage 2 → Rust: return (lower pair of edges, labeled below).
+\draw[arr] ([yshift=-0.28cm]stage2.west)
+  -- node[below, font=\tiny\itshape, text=gray600] {integrated string}
+  ([yshift=-0.28cm]rust.east);
+
+\end{tikzpicture}
+\end{figure}
+
+
+  \begin{figure}
+  \caption{Compilation Pass: Inputs and Outputs of Each Agent}
+  \centering
+  \begin{tikzpicture}[node distance=1.2cm and 1.4cm]
+  
+  %% ──────────────────── source files (top row) ───────────────────────────
+  \node[tealnode] (texsrc)
+    {\textbf{.tex}\\{\footnotesize document source}};
+  
+  \node[tealnode, right=6.4cm of texsrc] (bibsrc)
+    {\textbf{.bib}\\{\footnotesize enriched descriptors}};
+  
+  \node[bluenode, right=0.5cm of bibsrc] (ragsrc)
+    {\textbf{Bluebook RAG}\\{\footnotesize citation rules}};
+  
+  %% ──────────────────── Phase 1: LaTeX pass 1 (TeX) ──────────────────────
+  \node[purplenode, below=1.2cm of texsrc] (texpass1)
+    {\textbf{\LaTeX\ pass~1} \textit{(TeX)}\\
+     {\footnotesize cite-key discovery $\cdot$ footnote structure}};
+  
+  \node[ambernode, below=1.2cm of texpass1] (auxone)
+    {\textbf{\texttt{.aux}\textsubscript{1}}\\
+     {\footnotesize footnote layout $\cdot$ cite-key list}};
+  
+  %% ──────────────────── Phase 2: Rust orchestrator ───────────────────────
+  %% Horizontally centred on bibsrc; vertically aligned with auxone
+  %% so the cross-column arrow from auxone.east → rust.west is level.
+  \node[graynode, minimum width=9.2cm, minimum height=1.6cm]
+    (rust) at (bibsrc |- auxone)
+    {\textbf{Rust orchestrator}\\
+     {\footnotesize document walk $\cdot$ per-key state table
+      $\cdot$ occurrence counters $\cdot$ label management
+      $\cdot$ \texttt{.aux}~I/O}};
+  
+  %% ──────────────────── LLM sub-agents ───────────────────────────────────
+  %% Stage centres at ±2.25 cm from rust centre → 0.1 cm gap between them;
+  %% both fit within rust's 9.2 cm span.
+  \node[coralnode, minimum width=4.3cm, minimum height=2.0cm,
+        below left=1.6cm and 2.25cm of rust] (stage1)
+    {\textbf{Claude-Biber stage~1}\\
+     {\small\textit{per entry}}\\[2pt]
+     {\footnotesize long form $\cdot$ short form $\cdot$ pincite scheme}};
+  
+  \node[coralnode, minimum width=4.3cm, minimum height=2.0cm,
+        below right=1.6cm and 2.25cm of rust] (stage2)
+    {\textbf{Claude-Biber stage~2}\\
+     {\small\textit{per cite}}\\[2pt]
+     {\footnotesize integrate context $\cdot$ resolve \textsc{invoke}}};
+  
+  %% ──────────────────── Enriched .aux ────────────────────────────────────
+  \coordinate (midstages) at ($(stage1.south)!0.5!(stage2.south)$);
+  
+  \node[ambernode, minimum width=9.2cm, minimum height=1.8cm,
+        below=1.6cm of midstages] (auxtwo)
+    {\textbf{\texttt{.aux}\textsubscript{2}}\\[2pt]
+     {\scriptsize
+      \texttt{\textbackslash cbLongForm} $\cdot$
+      \texttt{\textbackslash cbShortForm} $\cdot$
+      \texttt{\textbackslash cbPinciteScheme} $\cdot$
+      \texttt{\textbackslash cbPlantLabel} $\cdot$
+      \texttt{\textbackslash cbUpdateSupraBackref} $\cdot$
+      \texttt{\textbackslash cbClearId}}};
+  
+  %% ──────────────────── Phase 3: LaTeX pass 2 (TeX) ──────────────────────
+  \node[purplenode, minimum width=9.2cm, below=1.2cm of auxtwo] (texpass2)
+    {\textbf{\LaTeX\ pass~2} \textit{(TeX)}
+     $\cdot$ \textit{\footnotesize also reads \texttt{.tex}}\\
+     {\footnotesize plant labels $\cdot$ resolve \texttt{\textbackslash ref\{\}}
+      $\cdot$ expand semantic font commands}};
+  
+  \node[greennode, below=1.2cm of texpass2] (pdf)
+    {\textbf{final document}\\{\footnotesize typeset output}};
+  
+  %% ══════════════════════════ ARROWS ══════════════════════════════════════
+  
+  %% Phase 1 spine
+  \draw[arr] (texsrc.south)    -- (texpass1.north);
+  \draw[arr] (texpass1.south)  -- (auxone.north);
+  
+  %% .aux₁ → Rust: horizontal (both nodes share the same y by construction)
+  \draw[arr] (auxone.east) -- (rust.west);
+  
+  %% .bib → Rust: straight down; bibsrc is horizontally centred over rust
+  \draw[arr] (bibsrc.south) -- (rust.north -| bibsrc);
+  
+  %% RAG → Rust: ragsrc.centre falls within rust's x-span
+  \draw[arr] (ragsrc.south) -- (rust.north -| ragsrc);
+  
+  %% Rust → Stage 1 (invoke); label shows what Rust passes
+  \draw[arr] ([xshift=-2.25cm]rust.south)
+    -- node[midway, left, font=\tiny\itshape, text=gray600]
+       {bib entry + RAG context}
+    (stage1.north);
+  
+  %% Rust → Stage 2 (invoke); label shows what Rust passes
+  \draw[arr] ([xshift=2.25cm]rust.south)
+    -- node[midway, right, font=\tiny\itshape, text=gray600]
+       {slot + cite context}
+    (stage2.north);
+  
+  %% Stage 1 → Stage 2: pre-computed slot flows through Rust (shown dashed)
+  \draw[dasharr] (stage1.east)
+    -- node[above, font=\tiny\itshape, text=gray600] {pre-computed slot}
+    (stage2.west);
+  
+  %% Stage 1 → .aux₂: label shows Stage 1 output
+  \draw[arr] (stage1.south)
+    -- node[midway, left, font=\tiny\itshape, text=gray600]
+       {long / short / pincite scheme}
+    (auxtwo.north -| stage1);
+  
+  %% Stage 2 → .aux₂: label shows Stage 2 output
+  \draw[arr] (stage2.south)
+    -- node[midway, right, font=\tiny\itshape, text=gray600]
+       {integrated citation string}
+    (auxtwo.north -| stage2);
+  
+  %% .aux₂ → TeX pass 2
+  \draw[arr] (auxtwo.south) -- (texpass2.north);
+  
+  %% TeX pass 2 → PDF
+  \draw[arr] (texpass2.south) -- (pdf.north);
+  
+  %% .tex bypass: texsrc also feeds pass 2.
+  %% The vertical leg runs at x = texpass1.west − 0.5 cm to clear the
+  %% purplenode's left edge; the horizontal leg then enters texpass2.west.
+  \draw[arr] (texsrc.west)
+    -- ($ (texpass1.west) + (-0.5, 0) $)
+    |- (texpass2.west);
+  
+  \end{tikzpicture}
+  \end{figure}
+  \begin{figure}
+\caption{Compilation Pass: Inputs and Outputs of Each Agent}
+\centering
+\begin{tikzpicture}[node distance=1.4cm and 2.0cm]
+
+%%─── LEFT COLUMN: document pipeline ──────────────────────────────────────────
+
+\node[tealnode] (texsrc)
+  {\textbf{.tex}\\{\footnotesize document source}};
+
+\node[purplenode, below=1.4cm of texsrc, minimum width=8cm] (texpass1)
+  {\textbf{\LaTeX\ pass~1} \textit{(TeX)}\\
+   {\footnotesize cite-key discovery $\cdot$ footnote structure}};
+
+\node[ambernode, below=1.4cm of texpass1, minimum width=8cm] (auxone)
+  {$\textbf{\texttt{.aux}}_{\mathbf{1}}$\\[2pt]
+   {\footnotesize footnote layout $\cdot$ cite-key list}};
+
+\node[graynode, below=1.4cm of auxone, minimum width=8cm, minimum height=2.0cm] (rust)
+  {\textbf{Rust orchestrator}\\
+   {\footnotesize document walk $\cdot$ per-key state table
+    $\cdot$ occurrence counters $\cdot$ label management $\cdot$ \texttt{.aux}~I/O}};
+
+\node[ambernode, below=1.4cm of rust, minimum width=8cm, minimum height=2.2cm] (auxtwo)
+ {$\textbf{\texttt{.aux}}_{\mathbf{2}}$\\[2pt]
+   {\footnotesize short-form management}};
+   
+
+\node[purplenode, below=1.4cm of auxtwo, minimum width=8cm] (texpass2)
+  {\textbf{\LaTeX\ pass~2} \textit{(TeX)}\\
+   {\footnotesize plant labels $\cdot$ resolve \texttt{\textbackslash ref\{\}}
+    $\cdot$ expand semantic font commands}};
+
+\node[greennode, below=1.4cm of texpass2] (pdf)
+  {\textbf{final document}\\{\footnotesize typeset output}};
+
+%%─── RIGHT COLUMN: pre-run bib processing ────────────────────────────────────
+%% .bib and RAG sit at the same height as .tex (both are source-level inputs).
+%% Stage 1 aligns with TeX pass 1: it runs before the document walk, is bounded
+%% by bib size, and its output is treated as already-built when the pipeline
+%% begins.  Pre-computed slots align with .aux₁: both are the "ready state"
+%% entering the Rust document walk.
+
+\node[tealnode, right=5.0cm of texsrc] (bibsrc)
+  {\textbf{.bib}\\{\footnotesize enriched descriptors}};
+
+\node[bluenode, right=0.5cm of bibsrc] (ragsrc)
+  {\textbf{Bluebook RAG}\\{\footnotesize citation rules}};
+
+%% Stage 1: centred between .bib and RAG, vertically aligned with TeX pass 1.
+\coordinate (bibragcenter) at ($(bibsrc)!0.5!(ragsrc)$);
+\node[coralnode, minimum width=5.2cm, minimum height=1.8cm]
+  (stage1) at (bibragcenter |- texpass1)
+  {\textbf{Claude-Biber stage~1}\\
+   {\small\itshape per entry \textrm{(pre-run)}}\\[2pt]
+   {\footnotesize long form $\cdot$ short form $\cdot$ pincite scheme}};
+
+%% Pre-computed slots: same column, aligned with .aux₁.
+\node[ambernode, minimum width=5.2cm]
+  (slots) at (stage1 |- auxone)
+  {\textbf{pre-computed slots}\\{\footnotesize cached per bib entry}};
+
+%% Dashed pre-run group — drawn after its members so the fit is computed
+%% correctly.  No fill so constituent nodes show through.
+\node[draw=gray600, dashed, rounded corners=8pt, fill=none, inner sep=0.45cm,
+      fit=(bibsrc)(ragsrc)(stage1)(slots),
+      label={[font=\small\itshape, text=gray600]above:pre-run}] (prerun) {};
+
+%% Stage 2: same column, aligned with Rust — it is invoked per-cite during
+%% the document walk and so lives outside the pre-run box.
+\node[coralnode, minimum width=5.2cm, minimum height=2.0cm]
+  (stage2) at (stage1 |- rust)
+  {\textbf{Claude-Biber stage~2}\\
+   {\small\itshape per cite \textrm{(at walk time)}}\\[2pt]
+   {\footnotesize integrate context $\cdot$ resolve \textsc{invoke}}};
+
+%%─── ARROWS ──────────────────────────────────────────────────────────────────
+
+%% Left spine
+\draw[arr] (texsrc.south)   -- (texpass1.north);
+\draw[arr] (texpass1.south) -- (auxone.north);
+\draw[arr] (auxone.south)   -- (rust.north);
+\draw[arr] (rust.south)     -- (auxtwo.north);
+\draw[arr] (auxtwo.south)   -- (texpass2.north);
+\draw[arr] (texpass2.south) -- (pdf.north);
+
+%% .tex bypass to pass 2: L-shaped, running down the left margin.
+\coordinate (tleft) at ([xshift=-0.7cm]texpass2.west);
+\draw[arr] (texsrc.west)
+  -- (tleft |- texsrc)
+  -- (tleft)
+  -- (texpass2.west);
+
+%% .bib and RAG converge on Stage 1 (elbows keep the paths tidy).
+\draw[arr] (bibsrc.south) -- ++(0,-0.5) -| ([xshift=-0.3cm]stage1.north);
+\draw[arr] (ragsrc.south) -- ++(0,-0.5) -| ([xshift=+0.3cm]stage1.north);
+
+%% Stage 1 → pre-computed slots
+\draw[arr] (stage1.south) -- (slots.north);
+
+%% Pre-computed slots → Rust: elbow clears the gap between .aux₁ and Rust.
+\draw[arr] (slots.south) -- ++(0,-0.4) -| (rust.east);
+
+%% Rust → Stage 2: call (upper pair of edges, labeled above).
+\draw[arr] ([yshift=+0.28cm]rust.east)
+  -- node[above, font=\tiny\itshape, text=gray600] {slot + cite context}
+  ([yshift=+0.28cm]stage2.west);
+
+%% Stage 2 → Rust: return (lower pair of edges, labeled below).
+\draw[arr] ([yshift=-0.28cm]stage2.west)
+  -- node[below, font=\tiny\itshape, text=gray600] {integrated string}
+  ([yshift=-0.28cm]rust.east);
+
+\end{tikzpicture}
+\end{figure}
+\end{document}

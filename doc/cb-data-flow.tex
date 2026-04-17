@@ -1,0 +1,197 @@
+\documentclass[tikz, border=10pt, landscape]{article}
+\usepackage[margin=.5cm]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, calc, backgrounds}
+
+\definecolor{teal600}{RGB}{15, 110, 86}
+\definecolor{teal100}{RGB}{159, 225, 203}
+\definecolor{blue600}{RGB}{24, 95, 165}
+\definecolor{blue100}{RGB}{181, 212, 244}
+\definecolor{purple600}{RGB}{83, 74, 183}
+\definecolor{purple100}{RGB}{206, 203, 246}
+\definecolor{green600}{RGB}{59, 109, 17}
+\definecolor{green100}{RGB}{192, 221, 151}
+\definecolor{gray600}{RGB}{95, 94, 90}
+
+\tikzset{
+  base/.style={
+    rectangle, rounded corners=5pt, align=center,
+    line width=0.4pt, inner sep=7pt, font=\small,
+  },
+  texbox/.style={base, fill=teal100, draw=teal600, text=teal600,
+    minimum width=4.8cm},
+  rustbox/.style={base, fill=purple100, draw=purple600, text=purple600,
+    minimum width=5.2cm},
+  llmbox/.style={base, fill=blue100, draw=blue600, text=blue600,
+    minimum width=4.8cm},
+  ragbox/.style={base, fill=blue100, draw=blue600, text=blue600,
+    minimum width=3.2cm, font=\small},
+  greenbox/.style={base, fill=green100, draw=green600, text=green600,
+    minimum width=3.5cm},
+  arr/.style={-{Stealth[length=5pt]}, line width=0.6pt, color=gray600},
+  retarr/.style={-{Stealth[length=5pt]}, line width=0.6pt,
+    color=gray600, dashed},
+  % edge label: left-aligned, white background
+  el/.style={font=\scriptsize, fill=white, inner sep=1.5pt,
+    text=gray600, align=left},
+  % edge label: centre-aligned, white background
+  elc/.style={font=\scriptsize, fill=white, inner sep=1.5pt,
+    text=gray600, align=center},
+  lhdr/.style={font=\normalsize\bfseries, text=gray600},
+}
+
+\begin{document}
+\begin{figure}
+\caption{Rust/LLM Compilation Pass: Per-Agent Data Handoffs}
+\centering
+\begin{tikzpicture}
+
+% Column x-centres
+\def\xT{0}   % TeX
+\def\xR{10}  % Rust
+\def\xL{20}  % LLM
+
+%% ── Lane headers ────────────────────────────────────────────────────────
+\node[lhdr] at (\xT,  1.9) {\TeX};
+\node[lhdr] at (\xR,  1.9) {Rust Orchestrator};
+\node[lhdr] at (\xL,  1.9) {LLM (Claude-Biber)};
+
+%% ── LaTeX Pass 1 → Rust document walk ───────────────────────────────────
+\node[texbox] (pass1) at (\xT, 0) {
+  \textbf{LaTeX Pass 1}\\[3pt]
+  {\scriptsize \texttt{.tex} source $\cdot$
+   \texttt{\textbackslash cite} commands}\\
+  {\scriptsize writes \texttt{.aux} + \texttt{.cbctx}}
+};
+
+\node[rustbox] (walk) at (\xR, 0) {
+  \textbf{document walk}\\[3pt]
+  {\scriptsize sequential footnote scan}\\
+  {\scriptsize per-key occurrence counter}\\
+  {\scriptsize supra / distance-eligible typing}\\
+  {\scriptsize multi-key fn.\ $\Rightarrow$ \texttt{\textbackslash cbClearId}}\\
+  {\scriptsize enrich \texttt{.cbctx} with source prose window}
+};
+
+\draw[arr] (pass1.east) --
+  node[elc, above]{\textbf{pass 1 \texttt{.aux} + \texttt{.cbctx}}}
+  node[elc, below]{\texttt{\textbackslash cite}-key list
+    $\cdot$ fn\# map $\cdot$ doc.\ order\\
+    container type $\cdot$ source file/line per invocation}
+  (walk.west);
+
+%% ── Rust Stage 1 dispatch ↔ LLM Stage 1 ─────────────────────────────────
+\node[rustbox] (s1) at (\xR, -5.0) {
+  \textbf{Stage 1 dispatch}\\[3pt]
+  {\scriptsize one call per bib entry}
+};
+
+\draw[arr] (walk.south) -- (s1.north)
+  node[el, midway, right=5pt]{%
+    mint occurrence labels;\\
+    queue \texttt{\textbackslash cbPlantLabel}};
+
+% Bluebook RAG feeds directly into LLM Stage 1
+\node[ragbox] (rag) at (\xL, -2.4) {
+  \textbf{Bluebook RAG}\\[2pt]
+  {\scriptsize citation rules}
+};
+
+\node[llmbox] (llm1) at (\xL, -5.0) {
+  \textbf{LLM --- Stage 1}\\[3pt]
+  {\scriptsize per-entry $\cdot$ stateless}
+};
+
+\draw[arr] (rag.south) -- (llm1.north);
+
+% Rust → LLM Stage 1
+\draw[arr] (s1.east) --
+  node[elc, above]{bib entry (full struct)}
+  node[elc, below]{Bluebook RAG context}
+  (llm1.west);
+
+% LLM Stage 1 → Rust (dashed return, routes under then left)
+\draw[retarr] (llm1.south) -- ++(0,-0.9) -|
+  node[elc, pos=0.28, below]{%
+    \texttt{long\_form} (semantic font cmds)
+    $\cdot$ \texttt{short\_form} skel
+    $\cdot$ \texttt{pincite\_scheme}}
+  (s1.south);
+
+%% ── Rust Stage 2 dispatch ↔ LLM Stage 2 ─────────────────────────────────
+\node[rustbox] (s2) at (\xR, -10.5) {
+  \textbf{Stage 2 dispatch}\\[3pt]
+  {\scriptsize one call per \texttt{\textbackslash cite} invocation}\\[2pt]
+  {\scriptsize select long/short/\textit{id.}\ form per state table;}\\
+  {\scriptsize embed \texttt{\textbackslash ref\{label\}} in supra strings;}\\
+  {\scriptsize assemble mechanical citation string}
+};
+
+\draw[arr] (s1.south) -- (s2.north)
+  node[el, midway, right=5pt]{%
+    Stage 1 skeletons $\cdot$ pincite schemes\\
+    (Rust-internal; not written to \texttt{.aux})};
+
+\node[llmbox] (llm2) at (\xL, -10.5) {
+  \textbf{LLM --- Stage 2}\\[3pt]
+  {\scriptsize per-cite $\cdot$ all invocations}
+};
+
+% Rust → LLM Stage 2
+\draw[arr] (s2.east) --
+  node[elc, above]{assembled citation string $\cdot$ pincite $\cdot$ parenthetical}
+  node[elc, below]{enriched \texttt{.cbctx}: container $\cdot$ prose window}
+  (llm2.west);
+
+% LLM Stage 2 → Rust (dashed return)
+\draw[retarr] (llm2.south) -- ++(0,-0.9) -|
+  node[elc, pos=0.28, below]{%
+    final citation string (or: no modification) $\cdot$ collision flag}
+  (s2.south);
+
+%% ── Rust pass 2 write-out → LaTeX Pass 2 ────────────────────────────────
+\node[rustbox] (auxout) at (\xR, -15.0) {
+  \textbf{pass 2 \texttt{.aux} write-out}
+};
+
+\draw[arr] (s2.south) -- (auxout.north)
+  node[el, midway, right=5pt]{%
+    write \texttt{\textbackslash cbInvokeForm},\\
+    \texttt{\textbackslash cbPlantLabel},\\
+    \texttt{\textbackslash cbClearId} to \texttt{.aux}};
+
+\node[texbox] (pass2) at (\xT, -15.0) {
+  \textbf{LaTeX Pass 2}\\[3pt]
+  {\scriptsize \texttt{\textbackslash cbInvokeForm} emission}\\
+  {\scriptsize \texttt{\textbackslash label} planting
+    $\cdot$ \texttt{\textbackslash ref} resolution}\\
+  {\scriptsize semantic font cmd expansion}
+};
+
+\draw[arr] (auxout.west) --
+  node[elc, above]{%
+    \texttt{\textbackslash cbInvokeForm\{N\}\{string\}}}
+  node[elc, below]{%
+    \texttt{\textbackslash cbPlantLabel}
+    $\cdot$ \texttt{\textbackslash cbClearId}}
+  (pass2.east);
+
+\node[greenbox] (final) at (\xT, -17.4) {
+  \textbf{final document}
+};
+
+\draw[arr] (pass2.south) -- (final.north);
+
+%% ── Background swim-lane fills ───────────────────────────────────────────
+\begin{pgfonlayer}{background}
+  \fill[teal100!40, rounded corners=8pt]
+    (-3.2, 2.4) rectangle (3.2, -18.8);
+  \fill[purple100!40, rounded corners=8pt]
+    (7.1, 2.4) rectangle (12.9, -18.8);
+  \fill[blue100!40, rounded corners=8pt]
+    (17.2, 2.4) rectangle (23.1, -18.8);
+\end{pgfonlayer}
+
+\end{tikzpicture}
+\end{figure}
+\end{document}

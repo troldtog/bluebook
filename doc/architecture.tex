@@ -1,0 +1,129 @@
+\documentclass{article}
+\newcommand{\rust}{\textsc{Rust}}
+\newcommand{\cbf}{\texttt{.cbf}}
+\newcommand{\aux}{\texttt{.aux}}
+\newcommand{\bib}{\texttt{.bib}}
+\newcommand{\stage}[1]{\textit{Stage~#1}}
+\begin{document}
+\title{Claude-Biber: Architecture and Priorities}
+The Claude-Biber project offers two tools for legal writing in \LaTeX: A RAG LLM which Bluebooks for \TeX{} documents, turing uses of \verb-\cite{}- into formatted citation strings and integrates with \TeX's citation tooling as a drop-in Biber replacement, and a BibDesk-esque bibliography management tool for easier creation of \verb-.bib- files. 
+
+\section{BibDesk Replacement}\label{product:bibdesk}
+The BibDesk replacement is decidedly the lesser priority of the two halves of the project in terms of goals and end state, but is necessary in developer tooling in creating the Biber-replacement (\S\ref{product:biber})that is the project's core focus. It is a Tauri App with a SvelteKit front-end and Rust backend. As a consequence of its purpose as dev tooling, it accepts new features and requirements reluctantly. At minimum it must understand the bibliography entry schema that is recorded into a bib-file, and enable editing both via a GUI and text editor of \verb-.bib- files for testing. Edits to a .bib file are communicated between Svelte and Rust as changes in model classes: typescript definitions of the model schema on the Svelte end, Rust structs on the backend. If a text file cannot be deserialized to the model classes on either end, an edit is not saved. 
+
+In addition to generating test data in the form of \verb-.bib-  files, the BibDesk replacement also servers as a test-harness for the RAG and LLM, and a way to prompt the LLM to work outside the context of a given \TeX{} document. 
+
+\section{Biber Replacement}\label{product:biber}
+The Biber Replacement, the primary focus of the project, is a RAG-supported LLM which generates citations based on .bib data and document context. It has \TeX, Rust and LLM layers. 
+
+\subsection{Bluebook RAG Design}
+The bluebook is chunked hierarchically by rule, subsection, and sub-subsection. Because the Bluepages and Whitepages share numbers (there is a B1 for bluepages and an R1 for whitepages) querying the RAG is mode-dependent. When in blue mode and without sufficent information, the whitepages chunks are used to fill in any gaps or cases not covered in the bluepages (assuming bluepages mode is used at all). 
+
+The Rust layer owns the router for the retrieval augmentation. Rust contains data models of each .bib-entry type, with the models annotated per-field with which bluebook sections govern. When passed a bib entry, Rust can deserialize it to the data model, flag which rules are relevent from which fields are populated, and retrieve those chunks for the LLM. Rust can likewise modify prompts based on whether the citation is being generated for a particular cite in document, or in the abstract (e.g., for a table of authorities). 
+
+\subsection{Layer Design}
+\TeX{} owns the document's token stream and styling and nothing else. Typographic decisions (what \verb`\BbBookAuthor` looks like, whether titles are italic or small caps) are \TeX{}'s domain and are declared in the document preamble, not produced by the LLM. During Pass 1 it does two things useful to the pipeline: it writes the standard \verb`.aux` file capturing footnote structure and label targets, and it writes a `.cbf` file recording one structural record per \verb`\cite` invocation — container type, container identifier, nesting depth, source file, and source line. \TeX makes no citation-form decisions and stores no rendered citation content. Its \verb`\cite` command in Pass 1 is almost entirely a bookkeeping device. In Pass 2 it consumes a thin set of commands written back to \verb`.aux` by Rust — \verb`\cbInvokeForm`, \verb`\cbPlantLabel` — and executes them mechanically: emit this pre-rendered string here, plant this label here. 
+
+Rust owns all document-order state and is the sole decision-maker about citation form selection. After Pass 1, Rust reads the \verb`.aux` and \verb`.cbf` files, then enriches each \verb`.cbf` record by extracting a window of source text around the recorded file and line number — recovering the unexpanded authorial prose including any body text that semantically belongs to a footnote citation. From the \verb`.aux` walk Rust maintains per-key occurrence counters, container-type-discriminated distance windows for short-form eligibility, and the supra label table mapping bib keys to their most recent full-cite label. For every \verb`\cite` invocation Rust decides — based on this state — whether the invocation calls for a long form, short form, id. form, or supra string, and whether a \verb`\cbPlantLabel` instruction needs to be written. These decisions are Rust's alone; neither \TeX{} nor the LLM participates in them.
+
+The LLM operates in two stateless stages, both orchestrated by Rust. Stage 1 is per-entry and document-context-free: given a bib entry and Bluebook RAG context, it produces a long-form citation skeleton, a short-form skeleton, and a pincite scheme declaration. This stage is potentially computed even before a \verb`.bib` file is associated to a document. These skeltons are stored in Rust's own data structures and never round-trip through \TeX{}. Stage 2 is per-invocation and resolves fields which require the context in which the citation is being used and structural judgment rather than mechanical assembly: for example, ``should I surface edition in this citation based on the claim the cite is supporting?'' or ``Can a full case name be omitted since it was provided already in document context before the citation?'' Rust passes the Stage 1 skeleton for the relevant entry, the enriched \verb`.cbf` record including extracted source prose, and the bib entries for any other cites appearing in the same container. Stage 2 produces a fully-resolved citation string which Rust places into a \verb`\cbInvokeForm{N}{...}` command. 
+
+The boundary between Rust and the LLM. is intentionally drawn to keep the LLM stateless and cheap to invoke. Everything requiring memory of document order — which footnote something was first cited in, whether the distance window has lapsed, what the current supra backref target is — lives in Rust's state table, not in LLM context. The LLM never sees footnote numbers or occurrence counts; it sees a bib entry, a rendering skeleton, and a prose window. This means Stage 1 results are cacheable and invalidated only by bib entry changes, and Stage 2 calls are bounded by the number of invocations requiring INVOKE resolution rather than by total document length.
+
+The \verb`.aux` file remains a narrow \TeX{}-to-\TeX{} communication channel for things only \TeX{} can resolve. \verb`\cbPlantLabel{label}{N}` is read at preamble time and populates a lookup table keyed on invocation sequence number; when \verb`\cbInvokeForm{N}{string}` fires during body typesetting, it consults that table and plants the corresponding \verb`\label{}` at that moment — deferred because \verb`\label` must execute during live typesetting to capture meaningful counter values, not during the cold preamble read. The \verb`\cbInvokeForm`' string itself, being LLM-produced content, stays clean of label management machinery; \verb`\cbPlantLabel` keeps the two concerns in separate commands that happen to fire at the same invocation point. Beyond these two commands, no other citation state lives in \TeX{}; the \verb`.cbf` file handles everything the Rust layer needs, and Rust's own data structures handle everything Stage 2 needs.
+
+
+\section{Two-Model Architecture and RAG Portability}
+\label{sec:model-split}
+ 
+The Biber replacement uses two distinct LLM stages whose latency
+constraints, retrieval needs, and model requirements differ enough
+that they are designed to target different models. This section
+records the rationale for that split and the properties that make
+the two stages independently substitutable.
+ 
+\subsection{The Two-Stage Disjunction}
+ 
+Document compilation is a synchronous, user-facing operation.
+A network round-trip per \verb|\cite| invocation is not viable
+latency — a document with two hundred footnotes would be unusable.
+\stage{2}, which fires once per \verb|\cite| invocation requiring
+INVOKE resolution, must therefore target a local model: a small LLM
+running on the same machine as the \TeX{} toolchain via a local
+socket (e.g.\ \texttt{llama.cpp}, Ollama, or a similar inference
+server). No network call is made at compile time.
+ 
+\stage{1} faces no such constraint. It is per-entry and not
+per-invocation, and it may run arbitrarily far in advance of
+document compilation — even before a \TeX{} document exists.
+\stage{1} is most naturally triggered from the BibDesk replacement
+(\S\ref{product:bibdesk}) as part of the bib-enrichment workflow.
+It may call a larger, remotely-hosted model. The latency cost is
+paid once per entry change, not per cite, and is entirely outside
+the compilation loop. The two stages may therefore use two different
+models: a sophisticated network model for \stage{1} and a fast
+local model for \stage{2}.
+ 
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lll}
+\hline
+                   & \textbf{Stage 1}             & \textbf{Stage 2}             \\
+\hline
+Trigger            & Bib entry creation/edit       & \verb|\cite| invocation       \\
+Timing             & Bib-enrichment time           & Document compile time         \\
+Model target       & Network (sophisticated)       & Local (fast)                  \\
+Input              & Bib entry + RAG context       & Skeleton + \cbf{} + siblings  \\
+Output             & Citation skeleton (cached)    & Resolved citation string      \\
+Frequency          & Once per entry change         & Once per INVOKE-bearing cite  \\
+Latency budget     & Seconds--minutes              & ${<}100$\,ms per invocation   \\
+Cache strategy     & Hash of bib entry contents    & Not cached; cheap to re-run   \\
+\hline
+\end{tabular}
+\caption{\stage{1} vs.\ \stage{2} model responsibilities.}
+\label{tab:model-split}
+\end{table}
+ 
+\subsection{RAG Portability}
+ 
+The two stages may use different models and, should retrieval
+become more dynamic over time, potentially different embedding
+models as well. Portability between them is maintained not by any
+specific retrieval mechanism but by the invariant that \emph{neither
+model is in the retrieval path}. \rust{} owns retrieval entirely:
+it assembles a context bundle — by whatever retrieval strategy is
+appropriate — and hands it to the model as input. The model receives
+chunks; it does not issue retrieval queries. This is the property
+that makes the models substitutable: changing either model requires
+no change to retrieval infrastructure, because the models have no
+retrieval behavior to change.
+ 
+What retrieval looks like in practice may differ by stage and may
+evolve. Currently, \stage{1} retrieval is structural — \rust{}
+inspects which fields of the deserialized bib entry are populated,
+consults the per-field rule annotations on its structs, and retrieves
+the corresponding Bluebook chunks directly. \stage{2} may receive a
+smaller set of targeted chunks corresponding to the INVOKE-conditional
+slots in the skeleton, also selected by \rust{}. Neither stage
+queries the Bluebook independently.
+ 
+If retrieval becomes more dynamic — for example, if semantic search
+over a vector store replaces or supplements structural lookup — the
+portability property survives as long as \rust{} continues to own
+the query-time embedding. Each stage's model would continue to
+receive pre-assembled context; \rust{} would issue the vector
+queries internally. Because the Bluebook is small (roughly
+1{,}500--3{,}000 chunks at reasonable granularity, totalling
+under 20\,MB per embedding flavor), maintaining separate index
+flavors per embedding model is not a meaningful storage cost, and
+would allow different models at different stages to use different
+embeddings without cross-stage coupling.
+ 
+A conversational bib-discovery mode (here called \stage{0}), in
+which the BibDesk replacement helps a bibliographer identify what
+fields a source requires, presents somewhat different retrieval
+characteristics and is out of scope for the current architecture.
+It does not affect \stage{1} or \stage{2} design.
+
+\end{document}
