@@ -1,6 +1,7 @@
 <!--
   DateField.stories.svelte
-  Uses {#snippet template(args)} pattern throughout to avoid double-render.
+  Stories construct DateViewModel instances directly, mirroring how a parent
+  entry component would use the field in practice.
 -->
 <script module>
   import { defineMeta } from '@storybook/addon-svelte-csf';
@@ -14,59 +15,109 @@
       docs: {
         description: {
           component:
-            'Progressive-precision date editor. Builds a `BibDate` struct ' +
-            '(ISO 8601 value + optional timestamp) from structured inputs. ' +
-            'Use + to expand precision, − to collapse it.',
+            'Progressive-precision date editor. Binds to a `DateViewModel` instance. ' +
+            'All parsing, assembly, and validation lives in the model; ' +
+            'this component is pure presentation.',
         },
       },
     },
   });
 </script>
 
-<!-- Year only — starting state for most entry types -->
-<Story name="Year only" args={{ label: 'Date', required: true }}>
+<script>
+  import { DateViewModel } from '$lib/models/DateViewModel.svelte';
+</script>
+
+<!-- Year only — empty starting state -->
+<Story name="Empty" args={{
+  model: new DateViewModel(),
+  label: "Date",
+  required: true
+}}>
   {#snippet template(args)}
     <DateField {...args} />
   {/snippet}
 </Story>
 
-<!-- Pre-populated year -->
-<Story name="Pre-populated: year" args={{ label: 'Date', value: { value: '1789' } }}>
+<!-- Pre-populated: year only -->
+<Story name="Pre-populated: year" args={{
+   model: DateViewModel.from({ value: '1789' }),
+   label: "Date" 
+}}>
+  {#snippet template(args)}
+    <DateField {args}/>
+  {/snippet}
+</Story>
+
+<!-- Day precision -->
+<Story name="Day precision" args={{
+ model: DateViewModel.from({ value: '2024-03-15' }),
+ label: "Filing date"
+}}>
   {#snippet template(args)}
     <DateField {...args} />
   {/snippet}
 </Story>
 
-<!-- Day precision — statute enacted date, case decided date -->
-<Story name="Day precision" args={{ label: 'Filing date', value: { value: '2024-03-15' } }}>
+<!-- Minute precision with TZ -->
+<Story name="Minute precision (with TZ)" args={{
+  model: DateViewModel.from({ value: '2024-11-07', timestamp: '09:14 EST' }),
+  label: "Posted"
+}}>
+  {#snippet template(args)}
+    <DateField {...args}/>
+  {/snippet}
+</Story>
+
+<!-- Second precision -->
+<Story name="Second precision" args={{
+  model: DateViewModel.from({ value: '2023-06-01', timestamp: '14:32:08 UTC' }),
+  label: "Sent"
+}}>
+  {#snippet template(args)}
+    <DateField {...args}/>
+  {/snippet}
+</Story>
+
+<!-- Validation errors visible — February 30th -->
+<Story name="Validation error (Feb 30)" args={{
+  model: DateViewModel.from({ value: '2024-02-30' }),
+  label="Date"
+}}>
+  {#snippet template(args)}
+    <DateField {...args}  />
+  {/snippet}
+</Story>
+
+<!-- BCE year — Plato, ca. 350 BCE -->
+<Story name="BCE year (Plato)" args={{
+  model: DateViewModel.from({ value: '-0349' }),
+  label: "Date"
+}}>
   {#snippet template(args)}
     <DateField {...args} />
   {/snippet}
 </Story>
 
-<!-- Minute precision — online source, social media post -->
-<Story
-  name="Minute precision (with TZ)"
-  args={{ label: 'Posted', value: { value: '2024-11-07', timestamp: '09:14 EST' } }}
->
-  {#snippet template(args)}
-    <DateField {...args} />
-  {/snippet}
-</Story>
-
-<!-- Second precision — listserv message with full timestamp -->
-<Story
-  name="Second precision"
-  args={{ label: 'Sent', value: { value: '2023-06-01', timestamp: '14:32:08 UTC' } }}
->
+<!-- 1 BCE edge case — ISO 0000 -->
+<Story name="1 BCE (ISO 0000)" args={{
+  model: DateViewModel.from({ value: '0000' }),
+  label: "Date"
+}}>
   {#snippet template(args)}
     <DateField {...args} />
   {/snippet}
 </Story>
 
 <!-- Disabled -->
-<Story name="Disabled" args={{ label: 'Date', disabled: true, value: { value: '1988-06-01' } }}>
+<Story name="Disabled" args={{
+  model: DateViewModel.from({ value: '1988-06-01' }),
+  label: "Date",
+  disabled: true
+}}>
   {#snippet template(args)}
-    <DateField {...args} />
+    <DateField
+      {...args}
+    />
   {/snippet}
 </Story>
