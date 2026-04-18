@@ -115,18 +115,30 @@
     if (toIdx < 3) { f.second = ''; }
     emit();
   }
+  // -- Date Functions for Day of Mo. Validation -----
+  let limitForDay = $derived.by(() => {
+    if (f.month === 2) {
+      if (f.year % 400 == 0) return 29;
+      if (f.year % 100 == 0) return 28;
+      if (f.year % 4 == 0)   return 29;
+      return 28;
+    }
+    const firstHalfOfYear = f.month <= 7;
+    const monthOdd = f.month % 2 == 0;
 
+    return firstHalfOfYear == monthOdd ? 30 : 31;
+  });
   // ── Emit: assemble BibDate from fields + current precision ───────────────
 
   function emit() {
     const idx = LEVELS.indexOf(precision);
 
-    let dateStr = f.year.trim();
-    if (idx >= 1 && dateStr) {
+    let date = f.year.trim();
+    if (idx >= 1 && date) {
       const m = f.month.trim().padStart(2, '0');
       const d = f.day.trim().padStart(2, '0');
-      if (m !== '00') dateStr += `-${m}`;
-      if (d !== '00' && m !== '00') dateStr += `-${d}`;
+      if (m !== '00') date += `-${m}`;
+      if (d !== '00' && m !== '00') date += `-${d}`;
     }
 
     let ts: string | undefined;
@@ -155,10 +167,18 @@
     </span>
   {/if}
 
-  <div class="flex flex-row text-error-500 gap-x-1 gap-y-2">
+  <!--
+    Outer row wraps, but only at the boundary between the date group and the
+    time group. Each inner group is flex-nowrap + shrink-0 so it is always
+    kept together on one line. The loose · separator between the two groups
+    is the only point the browser will choose to break.
+  -->
+  <div class="flex flex-wrap items-center gap-x-1 gap-y-2">
 
-    <!-- ── Year group (always visible) ──────────────────────────────────── -->
-    <div class="flex items-center gap-1">
+    <!-- ── Date group: year [· month day] — never breaks internally ──────── -->
+    <div class="flex flex-nowrap items-center gap-1" style="flex-shrink: 0;">
+
+      <!-- Year -->
       <input
         class="input font-mono text-sm text-center"
         style="width: 5rem;"
@@ -171,7 +191,9 @@
         bind:value={f.year}
         oninput={emit}
       />
+
       {#if !showDay}
+        <!-- + to expand to day precision; sits inside date group -->
         <button
           class="prec-btn prec-expand"
           type="button"
@@ -180,19 +202,18 @@
           {disabled}
           onclick={expand}
         >+</button>
-      {/if}
-    </div>
+      {:else}
+        <!-- · between year and month; inside the date group so it never orphans -->
+        <span class="sep" aria-hidden="true">·</span>
 
-    <!-- ── Day group ─────────────────────────────────────────────────────── -->
-    {#if showDay}
-      <span class="sep" aria-hidden="true">·</span>
-      <div class="flex items-center gap-1">
         <input
           class="input font-mono text-sm text-center"
           style="width: 4rem;"
           type="number"
           placeholder="Mo"
           maxlength="2"
+          min="1"
+          max="12"
           aria-label="Month"
           disabled={dateDisabled}
           bind:value={f.month}
@@ -204,12 +225,16 @@
           type="number"
           placeholder="DD"
           maxlength="2"
+          min="1"
+          max={limitForDay}
           aria-label="Day of month"
           disabled={dateDisabled}
           bind:value={f.day}
           oninput={emit}
         />
+
         {#if !showMinute}
+          <!-- +/− only when time group is not yet shown -->
           <button
             class="prec-btn prec-expand"
             type="button"
@@ -227,13 +252,20 @@
             onclick={() => collapse('year')}
           >−</button>
         {/if}
-      </div>
-    {/if}
+      {/if}
 
-    <!-- ── Minute group ──────────────────────────────────────────────────── -->
+    </div>
+    <!-- ── end date group ────────────────────────────────────────────────── -->
+
+    <!-- Preferred break point: this loose · sits between the two groups.
+         When the line is too narrow the browser wraps here, keeping the
+         date group and time group each intact on their own line. -->
     {#if showMinute}
       <span class="sep" aria-hidden="true">·</span>
-      <div class="flex items-center gap-1">
+
+      <!-- ── Time group: HH:mm TZ [:ss] — never breaks internally ─────── -->
+      <div class="flex flex-nowrap items-center gap-1" style="flex-shrink: 0;">
+
         <input
           class="input font-mono text-sm text-center"
           style="width: 4rem;"
@@ -268,7 +300,30 @@
           bind:value={f.timezone}
           oninput={emit}
         />
-        {#if !showSecond}
+
+        {#if showSecond}
+          <!-- Seconds live inside the time group so the : never orphans -->
+          <span class="font-mono text-sm text-surface-400 select-none" aria-hidden="true">:</span>
+          <input
+            class="input font-mono text-sm text-center"
+            style="width: 4rem;"
+            type="number"
+            placeholder="ss"
+            maxlength="2"
+            aria-label="Second"
+            disabled={secondDisabled}
+            bind:value={f.second}
+            oninput={emit}
+          />
+          <button
+            class="prec-btn prec-collapse"
+            type="button"
+            title="Remove seconds precision"
+            aria-label="Remove seconds precision"
+            {disabled}
+            onclick={() => collapse('minute')}
+          >−</button>
+        {:else}
           <button
             class="prec-btn prec-expand"
             type="button"
@@ -286,33 +341,9 @@
             onclick={() => collapse('day')}
           >−</button>
         {/if}
-      </div>
-    {/if}
 
-    <!-- ── Second group ──────────────────────────────────────────────────── -->
-    {#if showSecond}
-      <span class="font-mono text-sm text-surface-400 select-none" aria-hidden="true">:</span>
-      <div class="flex items-center gap-1">
-        <input
-          class="input font-mono text-sm text-center"
-          style="width: 4rem;"
-          type="number"
-          placeholder="ss"
-          maxlength="2"
-          aria-label="Second"
-          disabled={secondDisabled}
-          bind:value={f.second}
-          oninput={emit}
-        />
-        <button
-          class="prec-btn prec-collapse"
-          type="button"
-          title="Remove seconds precision"
-          aria-label="Remove seconds precision"
-          {disabled}
-          onclick={() => collapse('minute')}
-        >−</button>
       </div>
+      <!-- ── end time group ──────────────────────────────────────────────── -->
     {/if}
 
   </div>
