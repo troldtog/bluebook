@@ -1,99 +1,371 @@
 <!--
   DateField.svelte
-  Atom for the core_types.ts `Date` struct (value + optional timestamp).
+  Progressive-precision date editor for the core_types.ts `Date` struct.
+
+  UX model
+  ────────
+  Four precision levels, each revealed incrementally:
+    year    →  [YYYY]
+    day     →  [YYYY] · [Mo] [DD]
+    minute  →  [YYYY] · [Mo] [DD] · [HH]:[mm] [TZ]
+    second  →  [YYYY] · [Mo] [DD] · [HH]:[mm]:[ss] [TZ]
+
+  The + button on the rightmost active group expands to the next level.
+  The − button on each non-Year group collapses it and all finer levels.
+
+  Output
+  ──────
+  value.value     ISO 8601 string: "YYYY", "YYYY-MM-DD" (no year-month-only;
+                  day precision always produces full YYYY-MM-DD when both
+                  month and day are present)
+  value.timestamp "HH:mm TZ" or "HH:mm:ss TZ"; absent at year/day precision
 
   Props
   ─────
-  value          BibDate | undefined  bindable; the full Date struct
-  label          string               visible field label
-  required       boolean              appends * and aria-required
-  showTimestamp  boolean              reveal the HH:MM TZ input; mandatory
-                                      for listserv / social media sources —
-                                      callers set this; DateField never
-                                      infers it
-  hint           string               optional help text below the inputs;
-                                      overrides the default ISO 8601 hint
-  disabled       boolean
+  value     BibDate | undefined   bindable
+  label     string
+  required  boolean
+  disabled  boolean
 -->
 <script lang="ts">
   import type { Date as BibDate } from '$lib/types';
 
+  type Precision = 'year' | 'day' | 'minute' | 'second';
+
+  const LEVELS: Precision[] = ['year', 'day', 'minute', 'second'];
+
+  interface Fields {
+    year: string;
+    month: string;
+    day: string;
+    hour: string;
+    minute: string;
+    second: string;
+    timezone: string;
+  }
+
   interface Props {
-    id: string
     value?: BibDate;
     label?: string;
     required?: boolean;
-    showTimestamp?: boolean;
-    hint?: string;
     disabled?: boolean;
   }
 
   let {
-    id = `date-${Math.random().toString(36).slice(2, 7)}`,
     value = $bindable<BibDate | undefined>(),
     label,
     required = false,
-    showTimestamp = false,
-    hint,
     disabled = false,
   }: Props = $props();
 
-  // Mirror the bound struct into local strings so inputs stay controlled.
-  let dateStr = $state(value?.value ?? '');
-  let tsStr   = $state(value?.timestamp ?? '');
+  // ── Parse the incoming BibDate into editable fields ─────────────────────
 
-  // Keep local mirrors in sync when the parent replaces value externally.
-  $effect(() => {
-    dateStr = value?.value ?? '';
-    tsStr   = value?.timestamp ?? '';
-  });
-
-  function emit() {
-    const trimmed = dateStr.trim();
-    value = trimmed
-      ? { value: trimmed, timestamp: tsStr.trim() || undefined }
-      : undefined;
+  function parseFields(v: BibDate | undefined): Fields {
+    const dateParts = (v?.value ?? '').split('-');
+    const ts = v?.timestamp ?? '';
+    // timestamp format: "HH:mm TZ" or "HH:mm:ss TZ"
+    const tsBody = ts.replace(/\s+\S+$/, '');   // strip trailing TZ token
+    const tsParts = tsBody ? tsBody.split(':') : [];
+    const tzMatch = ts.match(/(\S+)$/);
+    return {
+      year:     dateParts[0] ?? '',
+      month:    dateParts[1] ?? '',
+      day:      dateParts[2] ?? '',
+      hour:     tsParts[0] ?? '',
+      minute:   tsParts[1] ?? '',
+      second:   tsParts[2] ?? '',
+      timezone: tzMatch?.[1] ?? '',
+    };
   }
 
-  const defaultHint = showTimestamp
-    ? 'ISO 8601 date · 24-hour time with TZ (e.g. 14:32 EST)'
-    : 'ISO 8601 — YYYY, YYYY-MM, or YYYY-MM-DD';
+  function inferPrecision(v: BibDate | undefined): Precision {
+    if (!v?.value) return 'year';
+    if (!v.timestamp) {
+      return v.value.split('-').length >= 3 ? 'day' : 'year';
+    }
+    const tsBody = v.timestamp.replace(/\s+\S+$/, '');
+    return tsBody.split(':').length > 2 ? 'second' : 'minute';
+  }
+
+  let f = $state<Fields>(parseFields(value));
+  let precision = $state<Precision>(inferPrecision(value));
+
+  // ── Derived visibility flags ─────────────────────────────────────────────
+
+  let levelIdx   = $derived(LEVELS.indexOf(precision));
+  let showDay    = $derived(levelIdx >= 1);
+  let showMinute = $derived(levelIdx >= 2);
+  let showSecond = $derived(levelIdx >= 3);
+  let canExpand  = $derived(levelIdx < LEVELS.length - 1);
+
+  // ── Precision controls ───────────────────────────────────────────────────
+
+  function expand() {
+    if (canExpand) precision = LEVELS[levelIdx + 1];
+  }
+
+  function collapse(to: Precision) {
+    precision = to;
+    const toIdx = LEVELS.indexOf(to);
+    if (toIdx < 1) { f.month = ''; f.day = ''; }
+    if (toIdx < 2) { f.hour = ''; f.minute = ''; f.timezone = ''; }
+    if (toIdx < 3) { f.second = ''; }
+    emit();
+  }
+
+  // ── Emit: assemble BibDate from fields + current precision ───────────────
+
+  function emit() {
+    const idx = LEVELS.indexOf(precision);
+
+    let dateStr = f.year.trim();
+    if (idx >= 1 && dateStr) {
+      const m = f.month.trim().padStart(2, '0');
+      const d = f.day.trim().padStart(2, '0');
+      if (m !== '00') dateStr += `-${m}`;
+      if (d !== '00' && m !== '00') dateStr += `-${d}`;
+    }
+
+    let ts: string | undefined;
+    if (idx >= 2) {
+      const hh = f.hour.trim().padStart(2, '0');
+      const mm = f.minute.trim().padStart(2, '0');
+      let t = `${hh}:${mm}`;
+      if (idx >= 3 && f.second.trim()) {
+        t += `:${f.second.trim().padStart(2, '0')}`;
+      }
+      if (f.timezone.trim()) t += ` ${f.timezone.trim()}`;
+      ts = t || undefined;
+    }
+
+    value = dateStr ? { value: dateStr, timestamp: ts } : undefined;
+  }
 </script>
 
-<div class="date-field space-y-1">
+<!-- ── Markup ─────────────────────────────────────────────────────────────── -->
+
+<div class="date-field space-y-1.5">
+
   {#if label}
-    <label class="label" for={id}>
-      <span class="text-sm font-medium">
-        {label}{#if required}<span class="text-error-500 ml-0.5" aria-hidden="true">*</span>{/if}
-      </span>
-    </label>
+    <span class="text-sm font-medium block">
+      {label}{#if required}<span class="text-error-500 ml-0.5" aria-hidden="true">*</span>{/if}
+    </span>
   {/if}
 
-  <div class="flex gap-2">
-    <input
-      {id}
-      class="input font-mono text-sm flex-1"
-      type="text"
-      placeholder="YYYY"
-      aria-label={label ?? 'Date'}
-      aria-required={required}
-      {disabled}
-      bind:value={dateStr}
-      oninput={emit}
-    />
-    {#if showTimestamp}
+  <div class="flex flex-row text-error-500 gap-x-1 gap-y-2">
+
+    <!-- ── Year group (always visible) ──────────────────────────────────── -->
+    <div class="flex items-center gap-1">
       <input
-        class="input font-mono text-sm w-36"
+        class="input font-mono text-sm text-center"
+        style="width: 4.5rem;"
         type="text"
-        placeholder="HH:MM TZ"
-        aria-label="Timestamp"
+        placeholder="YYYY"
+        maxlength="4"
+        aria-label="Year"
         aria-required={required}
         {disabled}
-        bind:value={tsStr}
+        bind:value={f.year}
         oninput={emit}
       />
+      {#if !showDay}
+        <button
+          class="prec-btn prec-expand"
+          type="button"
+          title="Add day precision"
+          aria-label="Add day precision"
+          {disabled}
+          onclick={expand}
+        >+</button>
+      {/if}
+    </div>
+
+    <!-- ── Day group ─────────────────────────────────────────────────────── -->
+    {#if showDay}
+      <span class="sep" aria-hidden="true">·</span>
+      <div class="flex items-center gap-1">
+        <input
+          class="input font-mono text-sm text-center"
+          style="width: 2.75rem;"
+          type="text"
+          placeholder="Mo"
+          maxlength="2"
+          aria-label="Month"
+          {disabled}
+          bind:value={f.month}
+          oninput={emit}
+        />
+        <input
+          class="input font-mono text-sm text-center"
+          style="width: 2.75rem;"
+          type="text"
+          placeholder="DD"
+          maxlength="2"
+          aria-label="Day of month"
+          {disabled}
+          bind:value={f.day}
+          oninput={emit}
+        />
+        {#if !showMinute}
+          <button
+            class="prec-btn prec-expand"
+            type="button"
+            title="Add time precision"
+            aria-label="Add time precision"
+            {disabled}
+            onclick={expand}
+          >+</button>
+          <button
+            class="prec-btn prec-collapse"
+            type="button"
+            title="Remove day precision"
+            aria-label="Remove day precision"
+            {disabled}
+            onclick={() => collapse('year')}
+          >−</button>
+        {/if}
+      </div>
     {/if}
+
+    <!-- ── Minute group ──────────────────────────────────────────────────── -->
+    {#if showMinute}
+      <span class="sep" aria-hidden="true">·</span>
+      <div class="flex items-center gap-1">
+        <input
+          class="input font-mono text-sm text-center"
+          style="width: 2.75rem;"
+          type="text"
+          placeholder="HH"
+          maxlength="2"
+          aria-label="Hour"
+          {disabled}
+          bind:value={f.hour}
+          oninput={emit}
+        />
+        <span class="font-mono text-sm text-surface-400 select-none" aria-hidden="true">:</span>
+        <input
+          class="input font-mono text-sm text-center"
+          style="width: 2.75rem;"
+          type="text"
+          placeholder="mm"
+          maxlength="2"
+          aria-label="Minute"
+          {disabled}
+          bind:value={f.minute}
+          oninput={emit}
+        />
+        <input
+          class="input font-mono text-sm text-center"
+          style="width: 3.5rem;"
+          type="text"
+          placeholder="TZ"
+          maxlength="8"
+          aria-label="Timezone"
+          {disabled}
+          bind:value={f.timezone}
+          oninput={emit}
+        />
+        {#if !showSecond}
+          <button
+            class="prec-btn prec-expand"
+            type="button"
+            title="Add seconds precision"
+            aria-label="Add seconds precision"
+            {disabled}
+            onclick={expand}
+          >+</button>
+          <button
+            class="prec-btn prec-collapse"
+            type="button"
+            title="Remove time precision"
+            aria-label="Remove time precision"
+            {disabled}
+            onclick={() => collapse('day')}
+          >−</button>
+        {/if}
+      </div>
+    {/if}
+
+    <!-- ── Second group ──────────────────────────────────────────────────── -->
+    {#if showSecond}
+      <span class="font-mono text-sm text-surface-400 select-none" aria-hidden="true">:</span>
+      <div class="flex items-center gap-1">
+        <input
+          class="input font-mono text-sm text-center"
+          style="width: 2.75rem;"
+          type="text"
+          placeholder="ss"
+          maxlength="2"
+          aria-label="Second"
+          {disabled}
+          bind:value={f.second}
+          oninput={emit}
+        />
+        <button
+          class="prec-btn prec-collapse"
+          type="button"
+          title="Remove seconds precision"
+          aria-label="Remove seconds precision"
+          {disabled}
+          onclick={() => collapse('minute')}
+        >−</button>
+      </div>
+    {/if}
+
   </div>
 
-  <p class="text-xs text-surface-400">{hint ?? defaultHint}</p>
+  <!-- Active precision hint -->
+  <p class="text-xs text-surface-400 tabular-nums">
+    {#if !showDay}Year only — use + to add day precision{/if}
+    {#if showDay && !showMinute}Year · Month · Day{/if}
+    {#if showMinute && !showSecond}Year · Month · Day · Hour · Minute · TZ{/if}
+    {#if showSecond}Year · Month · Day · Hour · Minute · Second · TZ{/if}
+  </p>
+
 </div>
+
+<style>
+  .sep {
+    color: rgb(var(--color-surface-400));
+    font-size: 0.875rem;
+    user-select: none;
+    flex-shrink: 0;
+  }
+
+  .prec-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 0.25rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.1s, color 0.1s;
+    border: none;
+    background: transparent;
+    flex-shrink: 0;
+  }
+
+  .prec-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .prec-expand {
+    color: rgb(var(--color-primary-500));
+  }
+  .prec-expand:not(:disabled):hover {
+    background-color: rgb(var(--color-primary-500) / 0.12);
+  }
+
+  .prec-collapse {
+    color: rgb(var(--color-surface-400));
+  }
+  .prec-collapse:not(:disabled):hover {
+    color: rgb(var(--color-error-500));
+    background-color: rgb(var(--color-error-500) / 0.1);
+  }
+</style>
