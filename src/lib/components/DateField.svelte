@@ -42,8 +42,9 @@
     minute: string;
     second: string;
     timezone: string;
-  }
-
+  }          
+  //                    > TZ
+  // year > month & day > hour & minute > second
   interface Props {
     value?: BibDate;
     label?: string;
@@ -97,7 +98,9 @@
   let showMinute = $derived(levelIdx >= 2);
   let showSecond = $derived(levelIdx >= 3);
   let canExpand  = $derived(levelIdx < LEVELS.length - 1);
-
+  let dateDisabled = $derived(disabled || !f.year);
+  let hourDisabled = $derived(disabled || !f.day || !f.month);
+  let secondDisabled = $derived(disabled || !f.hour || !f.minute);
   // ── Precision controls ───────────────────────────────────────────────────
 
   function expand() {
@@ -158,8 +161,8 @@
     <div class="flex items-center gap-1">
       <input
         class="input font-mono text-sm text-center"
-        style="width: 4.5rem;"
-        type="text"
+        style="width: 5rem;"
+        type="number"
         placeholder="YYYY"
         maxlength="4"
         aria-label="Year"
@@ -186,23 +189,23 @@
       <div class="flex items-center gap-1">
         <input
           class="input font-mono text-sm text-center"
-          style="width: 2.75rem;"
-          type="text"
+          style="width: 4rem;"
+          type="number"
           placeholder="Mo"
           maxlength="2"
           aria-label="Month"
-          {disabled}
+          disabled={dateDisabled}
           bind:value={f.month}
           oninput={emit}
         />
         <input
           class="input font-mono text-sm text-center"
-          style="width: 2.75rem;"
-          type="text"
+          style="width: 4rem;"
+          type="number"
           placeholder="DD"
           maxlength="2"
           aria-label="Day of month"
-          {disabled}
+          disabled={dateDisabled}
           bind:value={f.day}
           oninput={emit}
         />
@@ -212,7 +215,7 @@
             type="button"
             title="Add time precision"
             aria-label="Add time precision"
-            {disabled}
+            disabled={disabled}
             onclick={expand}
           >+</button>
           <button
@@ -220,7 +223,7 @@
             type="button"
             title="Remove day precision"
             aria-label="Remove day precision"
-            {disabled}
+            disabled={disabled}
             onclick={() => collapse('year')}
           >−</button>
         {/if}
@@ -233,24 +236,24 @@
       <div class="flex items-center gap-1">
         <input
           class="input font-mono text-sm text-center"
-          style="width: 2.75rem;"
-          type="text"
+          style="width: 4rem;"
+          type="number"
           placeholder="HH"
           maxlength="2"
           aria-label="Hour"
-          {disabled}
+          disabled={hourDisabled}
           bind:value={f.hour}
           oninput={emit}
         />
         <span class="font-mono text-sm text-surface-400 select-none" aria-hidden="true">:</span>
         <input
           class="input font-mono text-sm text-center"
-          style="width: 2.75rem;"
-          type="text"
+          style="width: 4rem;"
+          type="number"
           placeholder="mm"
           maxlength="2"
           aria-label="Minute"
-          {disabled}
+          disabled={hourDisabled}
           bind:value={f.minute}
           oninput={emit}
         />
@@ -261,7 +264,7 @@
           placeholder="TZ"
           maxlength="8"
           aria-label="Timezone"
-          {disabled}
+          disabled={hourDisabled}
           bind:value={f.timezone}
           oninput={emit}
         />
@@ -292,12 +295,12 @@
       <div class="flex items-center gap-1">
         <input
           class="input font-mono text-sm text-center"
-          style="width: 2.75rem;"
-          type="text"
+          style="width: 4rem;"
+          type="number"
           placeholder="ss"
           maxlength="2"
           aria-label="Second"
-          {disabled}
+          disabled={secondDisabled}
           bind:value={f.second}
           oninput={emit}
         />
