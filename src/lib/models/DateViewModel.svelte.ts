@@ -259,7 +259,7 @@ export class DateViewModel implements BibDate {
    * Returns undefined when no year has been entered, preserving the
    * schema distinction between "not populated" and "empty".
    */
-  toBibEntry(): BibDate | undefined {
+  toSnapshot(): BibDate | undefined {
     if (!this.value) return undefined;
     return { value: this.value, timestamp: this.timestamp };
   }
