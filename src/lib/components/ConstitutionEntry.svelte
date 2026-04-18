@@ -22,9 +22,9 @@
 -->
 <script lang="ts">
   import type { ConstitutionEntry } from '$lib/types';
-  import DateField from '$lib/components/atoms/DateField.svelte';
-  import ProvisionHistoryList from '$lib/components/atoms/ProvisionHistoryList.svelte';
-  import ConstitutionDatabaseSourceField from '$lib/components/atoms/ConstitutionDatabaseSourceField.svelte';
+  import DateField from '$lib/components/bib/DateField.svelte';
+  import ProvisionHistoryList from '$lib/components/bib/ProvisionHistoryList.svelte';
+  import ConstitutionDatabaseSourceField from '$lib/components/bib/ConstitutionDatabaseSourceField.svelte';
 
   interface Props {
     entry: ConstitutionEntry;
