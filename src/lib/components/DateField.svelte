@@ -1,163 +1,64 @@
 <!--
   DateField.svelte
-  Progressive-precision date editor for the core_types.ts `Date` struct.
 
-  UX model
-  ────────
-  Four precision levels, each revealed incrementally:
-    year    →  [YYYY]
-    day     →  [YYYY] · [Mo] [DD]
-    minute  →  [YYYY] · [Mo] [DD] · [HH]:[mm] [TZ]
-    second  →  [YYYY] · [Mo] [DD] · [HH]:[mm]:[ss] [TZ]
-
-  The + button on the rightmost active group expands to the next level.
-  The − button on each non-Year group collapses it and all finer levels.
-
-  Output
-  ──────
-  value.value     ISO 8601 string: "YYYY", "YYYY-MM-DD" (no year-month-only;
-                  day precision always produces full YYYY-MM-DD when both
-                  month and day are present)
-  value.timestamp "HH:mm TZ" or "HH:mm:ss TZ"; absent at year/day precision
+  Progressive-precision date editor. All parsing, assembly, and validation
+  logic lives in DateViewModel — this component is pure presentation.
 
   Props
   ─────
-  value     BibDate | undefined   bindable
+  model     DateViewModel   the reactive view-model; caller owns creation
+                            and serialization (model.toBibEntry())
   label     string
   required  boolean
   disabled  boolean
+
+  Typical usage
+  ─────────────
+    <script>
+      import { DateViewModel } from '$lib/models/DateViewModel.svelte';
+      const dateModel = DateViewModel.from(entry.date);
+    </script>
+    <DateField {model} label="Date" required />
+    <!-- on save: entry.date = dateModel.toBibEntry() -->
 -->
 <script lang="ts">
-  import type { Date as BibDate } from '$lib/types';
+  import { type DateViewModel, PRECISION_LEVELS } from '$lib/models/DateViewModel.svelte';
+  import type { Precision } from '$lib/models/DateViewModel.svelte';
 
-  type Precision = 'year' | 'day' | 'minute' | 'second';
-
-  const LEVELS: Precision[] = ['year', 'day', 'minute', 'second'];
-
-  interface Fields {
-    year: string;
-    month: string;
-    day: string;
-    hour: string;
-    minute: string;
-    second: string;
-    timezone: string;
-  }          
-  //                    > TZ
-  // year > month & day > hour & minute > second
   interface Props {
-    value?: BibDate;
+    model: DateViewModel;
     label?: string;
     required?: boolean;
     disabled?: boolean;
   }
 
-  let {
-    value = $bindable<BibDate | undefined>(),
-    label,
-    required = false,
-    disabled = false,
-  }: Props = $props();
+  let { model, label, required = false, disabled = false }: Props = $props();
 
-  // ── Parse the incoming BibDate into editable fields ─────────────────────
+  // ── Precision — UI concern; lives here, not on the model ────────────────
 
-  function parseFields(v: BibDate | undefined): Fields {
-    const dateParts = (v?.value ?? '').split('-');
-    const ts = v?.timestamp ?? '';
-    // timestamp format: "HH:mm TZ" or "HH:mm:ss TZ"
-    const tsBody = ts.replace(/\s+\S+$/, '');   // strip trailing TZ token
-    const tsParts = tsBody ? tsBody.split(':') : [];
-    const tzMatch = ts.match(/(\S+)$/);
-    return {
-      year:     dateParts[0] ?? '',
-      month:    dateParts[1] ?? '',
-      day:      dateParts[2] ?? '',
-      hour:     tsParts[0] ?? '',
-      minute:   tsParts[1] ?? '',
-      second:   tsParts[2] ?? '',
-      timezone: tzMatch?.[1] ?? '',
-    };
+  let levelIndex = $derived(PRECISION_LEVELS.indexOf(model.precision));
+  let canExpand  = $derived(levelIndex < PRECISION_LEVELS.length - 1);
+
+  let showDay    = $derived(levelIndex >= 1);
+  let showMinute = $derived(levelIndex >= 2);
+  let showSecond = $derived(levelIndex >= 3);
+
+  function expand(): void {
+    if (canExpand) model.precision = PRECISION_LEVELS[levelIndex + 1];
   }
 
-  function inferPrecision(v: BibDate | undefined): Precision {
-    if (!v?.value) return 'year';
-    if (!v.timestamp) {
-      return v.value.split('-').length >= 3 ? 'day' : 'year';
-    }
-    const tsBody = v.timestamp.replace(/\s+\S+$/, '');
-    return tsBody.split(':').length > 2 ? 'second' : 'minute';
+  function collapse(to: Precision): void {
+    model.clearBelow(to);   // data integrity: clears fields finer than `to`
+    model.precision = to;
   }
 
-  let f = $state<Fields>(parseFields(value));
-  let precision = $state<Precision>(inferPrecision(value));
+  // ── Input enable/disable ────────────────────────────────────────────────
+  // Readiness conditions live on the model; disabled prop is UI-only.
 
-  // ── Derived visibility flags ─────────────────────────────────────────────
-
-  let levelIdx   = $derived(LEVELS.indexOf(precision));
-  let showDay    = $derived(levelIdx >= 1);
-  let showMinute = $derived(levelIdx >= 2);
-  let showSecond = $derived(levelIdx >= 3);
-  let canExpand  = $derived(levelIdx < LEVELS.length - 1);
-  let dateDisabled = $derived(disabled || !f.year);
-  let hourDisabled = $derived(disabled || !f.day || !f.month);
-  let secondDisabled = $derived(disabled || !f.hour || !f.minute);
-  // ── Precision controls ───────────────────────────────────────────────────
-
-  function expand() {
-    if (canExpand) precision = LEVELS[levelIdx + 1];
-  }
-
-  function collapse(to: Precision) {
-    precision = to;
-    const toIdx = LEVELS.indexOf(to);
-    if (toIdx < 1) { f.month = ''; f.day = ''; }
-    if (toIdx < 2) { f.hour = ''; f.minute = ''; f.timezone = ''; }
-    if (toIdx < 3) { f.second = ''; }
-    emit();
-  }
-  // -- Date Functions for Day of Mo. Validation -----
-  let limitForDay = $derived.by(() => {
-    if (f.month === 2) {
-      if (f.year % 400 == 0) return 29;
-      if (f.year % 100 == 0) return 28;
-      if (f.year % 4 == 0)   return 29;
-      return 28;
-    }
-    const firstHalfOfYear = f.month <= 7;
-    const monthOdd = f.month % 2 == 0;
-
-    return firstHalfOfYear == monthOdd ? 30 : 31;
-  });
-  // ── Emit: assemble BibDate from fields + current precision ───────────────
-
-  function emit() {
-    const idx = LEVELS.indexOf(precision);
-
-    let date = f.year.trim();
-    if (idx >= 1 && date) {
-      const m = f.month.trim().padStart(2, '0');
-      const d = f.day.trim().padStart(2, '0');
-      if (m !== '00') date += `-${m}`;
-      if (d !== '00' && m !== '00') date += `-${d}`;
-    }
-
-    let ts: string | undefined;
-    if (idx >= 2) {
-      const hh = f.hour.trim().padStart(2, '0');
-      const mm = f.minute.trim().padStart(2, '0');
-      let t = `${hh}:${mm}`;
-      if (idx >= 3 && f.second.trim()) {
-        t += `:${f.second.trim().padStart(2, '0')}`;
-      }
-      if (f.timezone.trim()) t += ` ${f.timezone.trim()}`;
-      ts = t || undefined;
-    }
-
-    value = dateStr ? { value: dateStr, timestamp: ts } : undefined;
-  }
+  let dateDisabled   = $derived(disabled || !model.dayReady);
+  let hourDisabled   = $derived(disabled || !model.timeReady);
+  let secondDisabled = $derived(disabled || !model.secondReady);
 </script>
-
-<!-- ── Markup ─────────────────────────────────────────────────────────────── -->
 
 <div class="date-field space-y-1.5">
 
@@ -167,33 +68,36 @@
     </span>
   {/if}
 
-  <!--
-    Outer row wraps, but only at the boundary between the date group and the
-    time group. Each inner group is flex-nowrap + shrink-0 so it is always
-    kept together on one line. The loose · separator between the two groups
-    is the only point the browser will choose to break.
-  -->
   <div class="flex flex-wrap items-center gap-x-1 gap-y-2">
 
     <!-- ── Date group: year [· month day] — never breaks internally ──────── -->
     <div class="flex flex-nowrap items-center gap-1" style="flex-shrink: 0;">
 
-      <!-- Year -->
       <input
         class="input font-mono text-sm text-center"
+        class:input-error={!!model.errorFor('year')}
         style="width: 5rem;"
         type="number"
         placeholder="YYYY"
-        maxlength="4"
         aria-label="Year"
         aria-required={required}
         {disabled}
-        bind:value={f.year}
-        oninput={emit}
+        bind:value={model.year}
       />
 
+      <!-- BCE checkbox — sits with the year since it modifies the year's meaning -->
+      <label class="bce-label" title="Before Common Era">
+        <input
+          class="checkbox"
+          type="checkbox"
+          aria-label="BCE (Before Common Era)"
+          {disabled}
+          bind:checked={model.bce}
+        />
+        <span class="text-xs text-surface-400 select-none">BCE</span>
+      </label>
+
       {#if !showDay}
-        <!-- + to expand to day precision; sits inside date group -->
         <button
           class="prec-btn prec-expand"
           type="button"
@@ -203,44 +107,36 @@
           onclick={expand}
         >+</button>
       {:else}
-        <!-- · between year and month; inside the date group so it never orphans -->
         <span class="sep" aria-hidden="true">·</span>
 
         <input
           class="input font-mono text-sm text-center"
+          class:input-error={!!model.errorFor('month')}
           style="width: 4rem;"
           type="number"
           placeholder="Mo"
-          maxlength="2"
-          min="1"
-          max="12"
           aria-label="Month"
           disabled={dateDisabled}
-          bind:value={f.month}
-          oninput={emit}
+          bind:value={model.month}
         />
         <input
           class="input font-mono text-sm text-center"
+          class:input-error={!!model.errorFor('day')}
           style="width: 4rem;"
           type="number"
           placeholder="DD"
-          maxlength="2"
-          min="1"
-          max={limitForDay}
           aria-label="Day of month"
           disabled={dateDisabled}
-          bind:value={f.day}
-          oninput={emit}
+          bind:value={model.day}
         />
 
         {#if !showMinute}
-          <!-- +/− only when time group is not yet shown -->
           <button
             class="prec-btn prec-expand"
             type="button"
             title="Add time precision"
             aria-label="Add time precision"
-            disabled={disabled}
+            {disabled}
             onclick={expand}
           >+</button>
           <button
@@ -248,18 +144,15 @@
             type="button"
             title="Remove day precision"
             aria-label="Remove day precision"
-            disabled={disabled}
+            {disabled}
             onclick={() => collapse('year')}
           >−</button>
         {/if}
       {/if}
 
     </div>
-    <!-- ── end date group ────────────────────────────────────────────────── -->
 
-    <!-- Preferred break point: this loose · sits between the two groups.
-         When the line is too narrow the browser wraps here, keeping the
-         date group and time group each intact on their own line. -->
+    <!-- Preferred break point — loose separator between date and time groups -->
     {#if showMinute}
       <span class="sep" aria-hidden="true">·</span>
 
@@ -268,52 +161,46 @@
 
         <input
           class="input font-mono text-sm text-center"
+          class:input-error={!!model.errorFor('hour')}
           style="width: 4rem;"
           type="number"
           placeholder="HH"
-          maxlength="2"
           aria-label="Hour"
           disabled={hourDisabled}
-          bind:value={f.hour}
-          oninput={emit}
+          bind:value={model.hour}
         />
         <span class="font-mono text-sm text-surface-400 select-none" aria-hidden="true">:</span>
         <input
           class="input font-mono text-sm text-center"
+          class:input-error={!!model.errorFor('minute')}
           style="width: 4rem;"
           type="number"
           placeholder="mm"
-          maxlength="2"
           aria-label="Minute"
           disabled={hourDisabled}
-          bind:value={f.minute}
-          oninput={emit}
+          bind:value={model.minute}
         />
         <input
           class="input font-mono text-sm text-center"
           style="width: 3.5rem;"
           type="text"
           placeholder="TZ"
-          maxlength="8"
           aria-label="Timezone"
           disabled={hourDisabled}
-          bind:value={f.timezone}
-          oninput={emit}
+          bind:value={model.timezone}
         />
 
         {#if showSecond}
-          <!-- Seconds live inside the time group so the : never orphans -->
           <span class="font-mono text-sm text-surface-400 select-none" aria-hidden="true">:</span>
           <input
             class="input font-mono text-sm text-center"
+            class:input-error={!!model.errorFor('second')}
             style="width: 4rem;"
             type="number"
             placeholder="ss"
-            maxlength="2"
             aria-label="Second"
             disabled={secondDisabled}
-            bind:value={f.second}
-            oninput={emit}
+            bind:value={model.second}
           />
           <button
             class="prec-btn prec-collapse"
@@ -343,22 +230,40 @@
         {/if}
 
       </div>
-      <!-- ── end time group ──────────────────────────────────────────────── -->
     {/if}
 
   </div>
 
-  <!-- Active precision hint -->
-  <p class="text-xs text-surface-400 tabular-nums">
-    {#if !showDay}Year only — use + to add day precision{/if}
-    {#if showDay && !showMinute}Year · Month · Day{/if}
-    {#if showMinute && !showSecond}Year · Month · Day · Hour · Minute · TZ{/if}
-    {#if showSecond}Year · Month · Day · Hour · Minute · Second · TZ{/if}
-  </p>
+  <!-- Validation errors -->
+  {#if model.errors.length > 0}
+    <ul class="space-y-0.5">
+      {#each model.errors as err (err.field)}
+        <li class="text-xs text-error-500">{err.message}</li>
+      {/each}
+    </ul>
+  {/if}
+
+  <!-- Active precision hint (only when no errors) -->
+  {#if model.isValid}
+    <p class="text-xs text-surface-400 tabular-nums">
+      {#if !showDay}Year only — use + to add day precision{/if}
+      {#if showDay && !showMinute}Year · Month · Day{/if}
+      {#if showMinute && !showSecond}Year · Month · Day · Hour · Minute · TZ{/if}
+      {#if showSecond}Year · Month · Day · Hour · Minute · Second · TZ{/if}
+    </p>
+  {/if}
 
 </div>
 
 <style>
+  .bce-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
   .sep {
     color: rgb(var(--color-surface-400));
     font-size: 0.875rem;
