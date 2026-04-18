@@ -19,7 +19,7 @@
       const dateModel = DateViewModel.from(entry.date);
     </script>
     <DateField {model} label="Date" required />
-    <!-- on save: entry.date = dateModel.toBibEntry() -->
+    on save: entry.date = dateModel.toBibEntry()
 -->
 <script lang="ts">
   import { type DateViewModel, PRECISION_LEVELS } from '$lib/models/DateViewModel.svelte';
