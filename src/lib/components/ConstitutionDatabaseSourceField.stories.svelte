@@ -3,8 +3,8 @@
 -->
 <script module>
   import { defineMeta } from '@storybook/addon-svelte-csf';
-  import ConstitutionDatabaseSourceField from '$lib/components/ConstitutionDatabaseSourceField.svelte';
-
+  import ConstitutionDatabaseSourceField from './ConstitutionDatabaseSourceField.svelte';
+ 
   const { Story } = defineMeta({
     title: 'Atoms/ConstitutionDatabaseSourceField',
     component: ConstitutionDatabaseSourceField,
@@ -21,26 +21,36 @@
     },
   });
 </script>
-
+ 
 <!-- Off (no database source) -->
-<Story name="Off">
-  <ConstitutionDatabaseSourceField value={undefined} />
+<Story name="Off" args={{ value: undefined }}>
+  {#snippet template(args)}
+    <ConstitutionDatabaseSourceField {...args} />
+  {/snippet}
 </Story>
-
+ 
 <!-- On — fully populated (HeinOnline) -->
-<Story name="HeinOnline">
-  <ConstitutionDatabaseSourceField
-    value={{
+<Story
+  name="HeinOnline"
+  args={{
+    value: {
       database_name: 'HeinOnline',
       database_currency: 'through 2024 Supp.',
       publisher: 'William S. Hein & Co.',
-    }}
-  />
+    },
+  }}
+>
+  {#snippet template(args)}
+    <ConstitutionDatabaseSourceField {...args} />
+  {/snippet}
 </Story>
-
+ 
 <!-- On — mandatory fields only -->
-<Story name="Westlaw (mandatory fields only)">
-  <ConstitutionDatabaseSourceField
-    value={{ database_name: 'Westlaw', database_currency: 'current through Apr. 2025' }}
-  />
+<Story
+  name="Westlaw (mandatory fields only)"
+  args={{ value: { database_name: 'Westlaw', database_currency: 'current through Apr. 2025' } }}
+>
+  {#snippet template(args)}
+    <ConstitutionDatabaseSourceField {...args} />
+  {/snippet}
 </Story>
