@@ -45,9 +45,10 @@
    label: "Date" 
 }}>
   {#snippet template(args)}
-    <DateField {args}/>
+    <DateField {...args}/>
   {/snippet}
 </Story>
+
 
 <!-- Day precision -->
 <Story name="Day precision" args={{
@@ -82,7 +83,7 @@
 <!-- Validation errors visible — February 30th -->
 <Story name="Validation error (Feb 30)" args={{
   model: DateViewModel.from({ value: '2024-02-30' }),
-  label="Date"
+  label: "Date"
 }}>
   {#snippet template(args)}
     <DateField {...args}  />
@@ -100,8 +101,8 @@
 </Story>
 
 <!-- 1 BCE edge case — ISO 0000 -->
-<Story name="1 BCE (ISO 0000)" args={{
-  model: DateViewModel.from({ value: '0000' }),
+<Story name="With ISO 0000 (1 BCE)" args={{
+  model: DateViewModel.from({ value: '0000-00-00' }),
   label: "Date"
 }}>
   {#snippet template(args)}
