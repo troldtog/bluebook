@@ -22,9 +22,9 @@
 -->
 <script lang="ts">
   import type { ConstitutionEntry } from '$lib/types';
-  import DateField from '$lib/components/bib/DateField.svelte';
-  import ProvisionHistoryList from '$lib/components/bib/ProvisionHistoryList.svelte';
-  import ConstitutionDatabaseSourceField from '$lib/components/bib/ConstitutionDatabaseSourceField.svelte';
+  import DateField from '$lib/components/DateField.svelte';
+  import ProvisionHistoryList from '$lib/components/ProvisionHistoryList.svelte';
+  import ConstitutionDatabaseSourceField from '$lib/components/ConstitutionDatabaseSourceField.svelte';
 
   interface Props {
     entry: ConstitutionEntry;
@@ -124,9 +124,9 @@
 
   <!-- ── Provision histories ──────────────────────────────────────────── -->
   <section class="py-5">
-    <ProvisionHistoryList
+   <ProvisionHistoryList
       label="Provision histories"
-      bind:value={entry.provision_histories}
+  //    bind:value={entry.provision_histories}
     />
   </section>
 
