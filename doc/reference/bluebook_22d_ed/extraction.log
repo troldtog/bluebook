@@ -1,0 +1,470 @@
+2026-03-20 23:45:51,707  INFO      Starting extraction: 332 file(s) found
+2026-03-20 23:45:51,707  INFO      Target class: 'm-auto max-w-72ch pt-22 md:pt-24.5 pb-32'
+2026-03-20 23:45:51,707  INFO      Blacklist classes:  hidden fixed h-14.5 z-2 w-full left-0 bg-white-100 border-b border-blue-800 shadow-sm pl-45 sm:block md:pl-82.5 lg:pl-92.5 group top-42 md:top-27.5
+2026-03-20 23:45:51,707  INFO      Blacklist attrs:    data-v-28f11502, data-v-2a08a622
+2026-03-20 23:45:51,707  INFO      Blacklist tags:     svg
+2026-03-20 23:45:51,714  INFO      OK       bluepages/b1-structure-of-legal-citations/b1-1-citation-sentences-and-clauses.html
+2026-03-20 23:45:51,722  INFO      OK       bluepages/b1-structure-of-legal-citations/b1-2-introductory-signals.html
+2026-03-20 23:45:51,728  INFO      OK       bluepages/b1-structure-of-legal-citations/b1-3-explanatory-parentheticals.html
+2026-03-20 23:45:51,734  INFO      OK       bluepages/b1-structure-of-legal-citations/index.html
+2026-03-20 23:45:51,734  WARNING   BLACKLIST_MISS  bluepages/b1-structure-of-legal-citations/index.html  (tag 'svg' never encountered)
+2026-03-20 23:45:51,747  INFO      OK       bluepages/b10-cases/b10-1-full-citation.html
+2026-03-20 23:45:51,755  INFO      OK       bluepages/b10-cases/b10-2-short-form-citation.html
+2026-03-20 23:45:51,761  INFO      OK       bluepages/b10-cases/index.html
+2026-03-20 23:45:51,761  WARNING   BLACKLIST_MISS  bluepages/b10-cases/index.html  (tag 'svg' never encountered)
+2026-03-20 23:45:51,767  INFO      OK       bluepages/b11-constitutions.html
+2026-03-20 23:45:51,776  INFO      OK       bluepages/b12-statutes-rules-and-restatements/b12-1-full-citation.html
+2026-03-20 23:45:51,782  INFO      OK       bluepages/b12-statutes-rules-and-restatements/b12-2-short-form-citation.html
+2026-03-20 23:45:51,782  WARNING   BLACKLIST_MISS  bluepages/b12-statutes-rules-and-restatements/b12-2-short-form-citation.html  (tag 'svg' never encountered)
+2026-03-20 23:45:51,788  INFO      OK       bluepages/b12-statutes-rules-and-restatements/index.html
+2026-03-20 23:45:51,788  WARNING   BLACKLIST_MISS  bluepages/b12-statutes-rules-and-restatements/index.html  (tag 'svg' never encountered)
+2026-03-20 23:45:51,795  INFO      OK       bluepages/b13-legislative-materials.html
+2026-03-20 23:45:51,801  INFO      OK       bluepages/b14-administrative-and-executive-materials.html
+2026-03-20 23:45:51,808  INFO      OK       bluepages/b15-books-and-other-nonperiodic-materials/b15-1-full-citation.html
+2026-03-20 23:45:51,814  INFO      OK       bluepages/b15-books-and-other-nonperiodic-materials/b15-2-short-form-citation.html
+2026-03-20 23:45:51,820  INFO      OK       bluepages/b15-books-and-other-nonperiodic-materials/index.html
+2026-03-20 23:45:51,820  WARNING   BLACKLIST_MISS  bluepages/b15-books-and-other-nonperiodic-materials/index.html  (tag 'svg' never encountered)
+2026-03-20 23:45:51,827  INFO      OK       bluepages/b16-periodical-materials/b16-1-full-citation.html
+2026-03-20 23:45:51,833  INFO      OK       bluepages/b16-periodical-materials/b16-2-short-form-citation.html
+2026-03-20 23:45:51,839  INFO      OK       bluepages/b16-periodical-materials/index.html
+2026-03-20 23:45:51,839  WARNING   BLACKLIST_MISS  bluepages/b16-periodical-materials/index.html  (tag 'svg' never encountered)
+2026-03-20 23:45:51,847  INFO      OK       bluepages/b17-court-and-litigation-documents/b17-1-full-citation.html
+2026-03-20 23:45:51,853  INFO      OK       bluepages/b17-court-and-litigation-documents/b17-2-short-form-citation.html
+2026-03-20 23:45:51,859  INFO      OK       bluepages/b17-court-and-litigation-documents/index.html
+2026-03-20 23:45:51,859  WARNING   BLACKLIST_MISS  bluepages/b17-court-and-litigation-documents/index.html  (tag 'svg' never encountered)
+2026-03-20 23:45:51,865  INFO      OK       bluepages/b18-the-internet/b18-1-full-citation.html
+2026-03-20 23:45:51,871  INFO      OK       bluepages/b18-the-internet/b18-2-short-form-citation.html
+2026-03-20 23:45:51,877  INFO      OK       bluepages/b18-the-internet/index.html
+2026-03-20 23:45:51,877  WARNING   BLACKLIST_MISS  bluepages/b18-the-internet/index.html  (tag 'svg' never encountered)
+2026-03-20 23:45:51,883  INFO      OK       bluepages/b19-services.html
+2026-03-20 23:45:51,890  INFO      OK       bluepages/b2-typeface-for-court-documents/index.html
+2026-03-20 23:45:51,896  INFO      OK       bluepages/b20-foreign-materials.html
+2026-03-20 23:45:51,902  INFO      OK       bluepages/b21-international-materials.html
+2026-03-20 23:45:51,908  INFO      OK       bluepages/b22-tribal-nations/b22-1-tribal-nations-with-an-established-citation-format.html
+2026-03-20 23:45:51,914  INFO      OK       bluepages/b22-tribal-nations/b22-2-tribal-nations-without-an-established-citation-format.html
+2026-03-20 23:45:51,920  INFO      OK       bluepages/b22-tribal-nations/index.html
+2026-03-20 23:45:51,920  WARNING   BLACKLIST_MISS  bluepages/b22-tribal-nations/index.html  (tag 'svg' never encountered)
+2026-03-20 23:45:51,926  INFO      OK       bluepages/b23-archival-sources.html
+2026-03-20 23:45:51,932  INFO      OK       bluepages/b3-subdivisions.html
+2026-03-20 23:45:51,938  INFO      OK       bluepages/b4-short-citation-forms.html
+2026-03-20 23:45:51,938  WARNING   BLACKLIST_MISS  bluepages/b4-short-citation-forms.html  (tag 'svg' never encountered)
+2026-03-20 23:45:51,944  INFO      OK       bluepages/b5-quotations/b5-1-generally.html
+2026-03-20 23:45:51,950  INFO      OK       bluepages/b5-quotations/b5-2-block-quotations.html
+2026-03-20 23:45:51,950  WARNING   BLACKLIST_MISS  bluepages/b5-quotations/b5-2-block-quotations.html  (tag 'svg' never encountered)
+2026-03-20 23:45:51,956  INFO      OK       bluepages/b5-quotations/b5-3-modifying-quotations-and-citations-for-clarity.html
+2026-03-20 23:45:51,962  INFO      OK       bluepages/b5-quotations/index.html
+2026-03-20 23:45:51,962  WARNING   BLACKLIST_MISS  bluepages/b5-quotations/index.html  (tag 'svg' never encountered)
+2026-03-20 23:45:51,968  INFO      OK       bluepages/b6-abbreviations-numerals-and-symbols.html
+2026-03-20 23:45:51,968  WARNING   BLACKLIST_MISS  bluepages/b6-abbreviations-numerals-and-symbols.html  (tag 'svg' never encountered)
+2026-03-20 23:45:51,974  INFO      OK       bluepages/b7-italicization-for-style-and-in-unique-circumstances.html
+2026-03-20 23:45:51,974  WARNING   BLACKLIST_MISS  bluepages/b7-italicization-for-style-and-in-unique-circumstances.html  (tag 'svg' never encountered)
+2026-03-20 23:45:51,981  INFO      OK       bluepages/b8-capitalization.html
+2026-03-20 23:45:51,986  INFO      OK       bluepages/b9-titles-of-judges.html
+2026-03-20 23:45:51,986  WARNING   BLACKLIST_MISS  bluepages/b9-titles-of-judges.html  (tag 'svg' never encountered)
+2026-03-20 23:45:51,993  INFO      OK       bluepages/introduction.html
+2026-03-20 23:45:52,002  INFO      OK       bluetables/bt1-court-documents.html
+2026-03-20 23:45:52,002  WARNING   BLACKLIST_MISS  bluetables/bt1-court-documents.html  (tag 'svg' never encountered)
+2026-03-20 23:45:52,040  INFO      OK       bluetables/bt2-jurisdiction-specific-citation-rules-and-style-guides/bt2-1-federal-courts.html
+2026-03-20 23:45:52,075  INFO      OK       bluetables/bt2-jurisdiction-specific-citation-rules-and-style-guides/bt2-2-state-courts.html
+2026-03-20 23:45:52,083  INFO      OK       bluetables/bt2-jurisdiction-specific-citation-rules-and-style-guides/bt2-3-territories.html
+2026-03-20 23:45:52,090  INFO      OK       bluetables/bt2-jurisdiction-specific-citation-rules-and-style-guides/index.html
+2026-03-20 23:45:52,090  WARNING   BLACKLIST_MISS  bluetables/bt2-jurisdiction-specific-citation-rules-and-style-guides/index.html  (tag 'svg' never encountered)
+2026-03-20 23:45:52,093  WARNING   SKIPPED  index.html  (target div not found)
+2026-03-20 23:45:52,103  INFO      OK       rules/1-structure-and-use-of-citations/1-1-citation-sentences-and-clauses-in-law-reviews.html
+2026-03-20 23:45:52,114  INFO      OK       rules/1-structure-and-use-of-citations/1-2-introductory-signals.html
+2026-03-20 23:45:52,123  INFO      OK       rules/1-structure-and-use-of-citations/1-3-order-of-signals.html
+2026-03-20 23:45:52,132  INFO      OK       rules/1-structure-and-use-of-citations/1-4-order-of-authorities-within-each-signal.html
+2026-03-20 23:45:52,132  WARNING   BLACKLIST_MISS  rules/1-structure-and-use-of-citations/1-4-order-of-authorities-within-each-signal.html  (tag 'svg' never encountered)
+2026-03-20 23:45:52,143  INFO      OK       rules/1-structure-and-use-of-citations/1-5-parenthetical-information.html
+2026-03-20 23:45:52,154  INFO      OK       rules/1-structure-and-use-of-citations/1-6-related-authority.html
+2026-03-20 23:45:52,163  INFO      OK       rules/1-structure-and-use-of-citations/index.html
+2026-03-20 23:45:52,163  WARNING   BLACKLIST_MISS  rules/1-structure-and-use-of-citations/index.html  (tag 'svg' never encountered)
+2026-03-20 23:45:52,170  INFO      OK       rules/10-cases/10-1-basic-citation-forms.html
+2026-03-20 23:45:52,170  WARNING   BLACKLIST_MISS  rules/10-cases/10-1-basic-citation-forms.html  (tag 'svg' never encountered)
+2026-03-20 23:45:52,186  INFO      OK       rules/10-cases/10-2-case-names.html
+2026-03-20 23:45:52,195  INFO      OK       rules/10-cases/10-3-reporters-and-other-sources.html
+2026-03-20 23:45:52,204  INFO      OK       rules/10-cases/10-4-court-and-jurisdiction.html
+2026-03-20 23:45:52,211  INFO      OK       rules/10-cases/10-5-date-or-year.html
+2026-03-20 23:45:52,219  INFO      OK       rules/10-cases/10-6-parenthetical-information-regarding-cases.html
+2026-03-20 23:45:52,229  INFO      OK       rules/10-cases/10-7-prior-and-subsequent-history.html
+2026-03-20 23:45:52,239  INFO      OK       rules/10-cases/10-8-special-citation-forms.html
+2026-03-20 23:45:52,250  INFO      OK       rules/10-cases/10-9-short-forms-for-cases.html
+2026-03-20 23:45:52,257  INFO      OK       rules/10-cases/index.html
+2026-03-20 23:45:52,257  WARNING   BLACKLIST_MISS  rules/10-cases/index.html  (tag 'svg' never encountered)
+2026-03-20 23:45:52,261  INFO      OK       rules/10-cases/rule-10-9-pass2.html
+2026-03-20 23:45:52,261  WARNING   BLACKLIST_MISS  rules/10-cases/rule-10-9-pass2.html  (attr 'data-v-28f11502' never encountered)
+2026-03-20 23:45:52,261  WARNING   BLACKLIST_MISS  rules/10-cases/rule-10-9-pass2.html  (attr 'data-v-2a08a622' never encountered)
+2026-03-20 23:45:52,261  WARNING   BLACKLIST_MISS  rules/10-cases/rule-10-9-pass2.html  (class 'hidden fixed h-14.5 z-2 w-full left-0 bg-white-100 border-b border-blue-800 shadow-sm pl-45 sm:block md:pl-82.5 lg:pl-92.5 group top-42 md:top-27.5' never encountered)
+2026-03-20 23:45:52,261  WARNING   BLACKLIST_MISS  rules/10-cases/rule-10-9-pass2.html  (tag 'svg' never encountered)
+2026-03-20 23:45:52,269  INFO      OK       rules/11-constitutions.html
+2026-03-20 23:45:52,277  INFO      OK       rules/12-statutes/12-1-basic-citation-forms.html
+2026-03-20 23:45:52,277  WARNING   BLACKLIST_MISS  rules/12-statutes/12-1-basic-citation-forms.html  (tag 'svg' never encountered)
+2026-03-20 23:45:52,285  INFO      OK       rules/12-statutes/12-10-short-forms-for-statutes.html
+2026-03-20 23:45:52,293  INFO      OK       rules/12-statutes/12-2-choosing-the-proper-citation-form.html
+2026-03-20 23:45:52,302  INFO      OK       rules/12-statutes/12-3-current-official-and-unofficial-codes.html
+2026-03-20 23:45:52,311  INFO      OK       rules/12-statutes/12-4-session-laws.html
+2026-03-20 23:45:52,319  INFO      OK       rules/12-statutes/12-5-electronic-media-and-online-sources.html
+2026-03-20 23:45:52,326  INFO      OK       rules/12-statutes/12-6-other-secondary-sources.html
+2026-03-20 23:45:52,333  INFO      OK       rules/12-statutes/12-7-invalidation-repeal-amendment-and-prior-history.html
+2026-03-20 23:45:52,340  INFO      OK       rules/12-statutes/12-8-explanatory-parenthetical-phrases.html
+2026-03-20 23:45:52,352  INFO      OK       rules/12-statutes/12-9-special-citation-forms.html
+2026-03-20 23:45:52,359  INFO      OK       rules/12-statutes/index.html
+2026-03-20 23:45:52,359  WARNING   BLACKLIST_MISS  rules/12-statutes/index.html  (tag 'svg' never encountered)
+2026-03-20 23:45:52,366  INFO      OK       rules/13-legislative-materials/13-1-basic-citation-forms.html
+2026-03-20 23:45:52,366  WARNING   BLACKLIST_MISS  rules/13-legislative-materials/13-1-basic-citation-forms.html  (tag 'svg' never encountered)
+2026-03-20 23:45:52,374  INFO      OK       rules/13-legislative-materials/13-2-bills-and-resolutions.html
+2026-03-20 23:45:52,381  INFO      OK       rules/13-legislative-materials/13-3-hearings.html
+2026-03-20 23:45:52,388  INFO      OK       rules/13-legislative-materials/13-4-reports-documents-and-committee-prints.html
+2026-03-20 23:45:52,395  INFO      OK       rules/13-legislative-materials/13-5-debates.html
+2026-03-20 23:45:52,401  INFO      OK       rules/13-legislative-materials/13-6-separately-bound-legislative-histories.html
+2026-03-20 23:45:52,408  INFO      OK       rules/13-legislative-materials/13-7-electronic-media-and-online-sources.html
+2026-03-20 23:45:52,415  INFO      OK       rules/13-legislative-materials/13-8-short-forms-for-legislative-materials.html
+2026-03-20 23:45:52,421  INFO      OK       rules/13-legislative-materials/index.html
+2026-03-20 23:45:52,421  WARNING   BLACKLIST_MISS  rules/13-legislative-materials/index.html  (tag 'svg' never encountered)
+2026-03-20 23:45:52,428  INFO      OK       rules/14-administrative-and-executive-materials/14-1-basic-citation-forms.html
+2026-03-20 23:45:52,428  WARNING   BLACKLIST_MISS  rules/14-administrative-and-executive-materials/14-1-basic-citation-forms.html  (tag 'svg' never encountered)
+2026-03-20 23:45:52,436  INFO      OK       rules/14-administrative-and-executive-materials/14-2-rules-regulations-and-other-publications.html
+2026-03-20 23:45:52,444  INFO      OK       rules/14-administrative-and-executive-materials/14-3-administrative-adjudications-and-arbitrations.html
+2026-03-20 23:45:52,450  INFO      OK       rules/14-administrative-and-executive-materials/14-4-commercial-electronic-databases.html
+2026-03-20 23:45:52,457  INFO      OK       rules/14-administrative-and-executive-materials/14-4-state-materials.html
+2026-03-20 23:45:52,463  INFO      OK       rules/14-administrative-and-executive-materials/14-5-short-forms-for-regulations.html
+2026-03-20 23:45:52,463  WARNING   BLACKLIST_MISS  rules/14-administrative-and-executive-materials/14-5-short-forms-for-regulations.html  (tag 'svg' never encountered)
+2026-03-20 23:45:52,470  INFO      OK       rules/14-administrative-and-executive-materials/index.html
+2026-03-20 23:45:52,470  WARNING   BLACKLIST_MISS  rules/14-administrative-and-executive-materials/index.html  (tag 'svg' never encountered)
+2026-03-20 23:45:52,478  INFO      OK       rules/15-books-reports-and-other-nonperiodic-materials/15-1-author.html
+2026-03-20 23:45:52,486  INFO      OK       rules/15-books-reports-and-other-nonperiodic-materials/15-10-short-citation-forms.html
+2026-03-20 23:45:52,493  INFO      OK       rules/15-books-reports-and-other-nonperiodic-materials/15-2-editor-or-translator.html
+2026-03-20 23:45:52,499  INFO      OK       rules/15-books-reports-and-other-nonperiodic-materials/15-3-title.html
+2026-03-20 23:45:52,507  INFO      OK       rules/15-books-reports-and-other-nonperiodic-materials/15-4-edition-publisher-and-date.html
+2026-03-20 23:45:52,514  INFO      OK       rules/15-books-reports-and-other-nonperiodic-materials/15-5-shorter-works-in-collection.html
+2026-03-20 23:45:52,521  INFO      OK       rules/15-books-reports-and-other-nonperiodic-materials/15-6-prefaces-forewords-introductions-and-epilogues.html
+2026-03-20 23:45:52,527  INFO      OK       rules/15-books-reports-and-other-nonperiodic-materials/15-7-serial-number.html
+2026-03-20 23:45:52,536  INFO      OK       rules/15-books-reports-and-other-nonperiodic-materials/15-8-special-citation-forms.html
+2026-03-20 23:45:52,543  INFO      OK       rules/15-books-reports-and-other-nonperiodic-materials/15-9-electronic-media-and-online-sources.html
+2026-03-20 23:45:52,550  INFO      OK       rules/15-books-reports-and-other-nonperiodic-materials/index.html
+2026-03-20 23:45:52,550  WARNING   BLACKLIST_MISS  rules/15-books-reports-and-other-nonperiodic-materials/index.html  (tag 'svg' never encountered)
+2026-03-20 23:45:52,557  INFO      OK       rules/16-periodical-materials/16-1-basic-citation-forms.html
+2026-03-20 23:45:52,557  WARNING   BLACKLIST_MISS  rules/16-periodical-materials/16-1-basic-citation-forms.html  (tag 'svg' never encountered)
+2026-03-20 23:45:52,564  INFO      OK       rules/16-periodical-materials/16-2-author.html
+2026-03-20 23:45:52,570  INFO      OK       rules/16-periodical-materials/16-3-title.html
+2026-03-20 23:45:52,577  INFO      OK       rules/16-periodical-materials/16-4-consecutively-paginated-journals.html
+2026-03-20 23:45:52,583  INFO      OK       rules/16-periodical-materials/16-5-nonconsecutively-paginated-journals-and-magazines.html
+2026-03-20 23:45:52,592  INFO      OK       rules/16-periodical-materials/16-6-newspapers.html
+2026-03-20 23:45:52,602  INFO      OK       rules/16-periodical-materials/16-7-special-citation-forms.html
+2026-03-20 23:45:52,609  INFO      OK       rules/16-periodical-materials/16-8-electronic-media-and-online-sources.html
+2026-03-20 23:45:52,616  INFO      OK       rules/16-periodical-materials/16-9-short-citation-forms.html
+2026-03-20 23:45:52,622  INFO      OK       rules/16-periodical-materials/index.html
+2026-03-20 23:45:52,622  WARNING   BLACKLIST_MISS  rules/16-periodical-materials/index.html  (tag 'svg' never encountered)
+2026-03-20 23:45:52,630  INFO      OK       rules/17-unpublished-and-forthcoming-sources/17-1-basic-citation-forms.html
+2026-03-20 23:45:52,630  WARNING   BLACKLIST_MISS  rules/17-unpublished-and-forthcoming-sources/17-1-basic-citation-forms.html  (tag 'svg' never encountered)
+2026-03-20 23:45:52,639  INFO      OK       rules/17-unpublished-and-forthcoming-sources/17-2-unpublished-materials.html
+2026-03-20 23:45:52,646  INFO      OK       rules/17-unpublished-and-forthcoming-sources/17-3-forthcoming-publications.html
+2026-03-20 23:45:52,653  INFO      OK       rules/17-unpublished-and-forthcoming-sources/17-4-working-papers.html
+2026-03-20 23:45:52,661  INFO      OK       rules/17-unpublished-and-forthcoming-sources/17-5-electronic-media-and-online-sources.html
+2026-03-20 23:45:52,668  INFO      OK       rules/17-unpublished-and-forthcoming-sources/17-6-short-citation-forms.html
+2026-03-20 23:45:52,675  INFO      OK       rules/17-unpublished-and-forthcoming-sources/index.html
+2026-03-20 23:45:52,675  WARNING   BLACKLIST_MISS  rules/17-unpublished-and-forthcoming-sources/index.html  (tag 'svg' never encountered)
+2026-03-20 23:45:52,686  INFO      OK       rules/18-the-internet-electronic-media-and-other-nonprint-resources/18-1-basic-citation-forms.html
+2026-03-20 23:45:52,686  WARNING   BLACKLIST_MISS  rules/18-the-internet-electronic-media-and-other-nonprint-resources/18-1-basic-citation-forms.html  (tag 'svg' never encountered)
+2026-03-20 23:45:52,695  INFO      OK       rules/18-the-internet-electronic-media-and-other-nonprint-resources/18-10-social-media.html
+2026-03-20 23:45:52,703  INFO      OK       rules/18-the-internet-electronic-media-and-other-nonprint-resources/18-11-hardware-and-software.html
+2026-03-20 23:45:52,714  INFO      OK       rules/18-the-internet-electronic-media-and-other-nonprint-resources/18-2-the-internet.html
+2026-03-20 23:45:52,722  INFO      OK       rules/18-the-internet-electronic-media-and-other-nonprint-resources/18-3-ai-generated-content.html
+2026-03-20 23:45:52,728  INFO      OK       rules/18-the-internet-electronic-media-and-other-nonprint-resources/18-3-commercial-electronic-databases.html
+2026-03-20 23:45:52,728  WARNING   BLACKLIST_MISS  rules/18-the-internet-electronic-media-and-other-nonprint-resources/18-3-commercial-electronic-databases.html  (tag 'svg' never encountered)
+2026-03-20 23:45:52,735  INFO      OK       rules/18-the-internet-electronic-media-and-other-nonprint-resources/18-4-cd-rom-and-other-electronic-storage-media.html
+2026-03-20 23:45:52,741  INFO      OK       rules/18-the-internet-electronic-media-and-other-nonprint-resources/18-5-microform.html
+2026-03-20 23:45:52,749  INFO      OK       rules/18-the-internet-electronic-media-and-other-nonprint-resources/18-6-films-broadcasts-and-noncommercial-video-materials.html
+2026-03-20 23:45:52,757  INFO      OK       rules/18-the-internet-electronic-media-and-other-nonprint-resources/18-7-audio-recordings.html
+2026-03-20 23:45:52,764  INFO      OK       rules/18-the-internet-electronic-media-and-other-nonprint-resources/18-8-photographs-and-illustrations.html
+2026-03-20 23:45:52,773  INFO      OK       rules/18-the-internet-electronic-media-and-other-nonprint-resources/18-9-short-citation-forms.html
+2026-03-20 23:45:52,779  INFO      OK       rules/18-the-internet-electronic-media-and-other-nonprint-resources/index.html
+2026-03-20 23:45:52,779  WARNING   BLACKLIST_MISS  rules/18-the-internet-electronic-media-and-other-nonprint-resources/index.html  (tag 'svg' never encountered)
+2026-03-20 23:45:52,788  INFO      OK       rules/19-services/19-1-citation-form-for-services.html
+2026-03-20 23:45:52,796  INFO      OK       rules/19-services/19-2-short-citation-forms.html
+2026-03-20 23:45:52,802  INFO      OK       rules/19-services/index.html
+2026-03-20 23:45:52,802  WARNING   BLACKLIST_MISS  rules/19-services/index.html  (tag 'svg' never encountered)
+2026-03-20 23:45:52,814  INFO      OK       rules/2-typefaces-for-law-reviews/2-1-typeface-conventions-for-citations.html
+2026-03-20 23:45:52,825  INFO      OK       rules/2-typefaces-for-law-reviews/2-2-typeface-conventions-for-textual-material.html
+2026-03-20 23:45:52,834  INFO      OK       rules/2-typefaces-for-law-reviews/2-3-other-punctuation-conventions.html
+2026-03-20 23:45:52,834  WARNING   BLACKLIST_MISS  rules/2-typefaces-for-law-reviews/2-3-other-punctuation-conventions.html  (tag 'svg' never encountered)
+2026-03-20 23:45:52,844  INFO      OK       rules/2-typefaces-for-law-reviews/index.html
+2026-03-20 23:45:52,852  INFO      OK       rules/20-foreign-materials/20-1-jurisdiction.html
+2026-03-20 23:45:52,860  INFO      OK       rules/20-foreign-materials/20-2-non-english-language-documents.html
+2026-03-20 23:45:52,868  INFO      OK       rules/20-foreign-materials/20-3-cases.html
+2026-03-20 23:45:52,875  INFO      OK       rules/20-foreign-materials/20-4-constitutions.html
+2026-03-20 23:45:52,883  INFO      OK       rules/20-foreign-materials/20-5-statutes.html
+2026-03-20 23:45:52,891  INFO      OK       rules/20-foreign-materials/20-6-non-english-language-and-foreign-periodicals.html
+2026-03-20 23:45:52,898  INFO      OK       rules/20-foreign-materials/20-7-short-citation-forms.html
+2026-03-20 23:45:52,905  INFO      OK       rules/20-foreign-materials/index.html
+2026-03-20 23:45:52,905  WARNING   BLACKLIST_MISS  rules/20-foreign-materials/index.html  (tag 'svg' never encountered)
+2026-03-20 23:45:52,915  INFO      OK       rules/21-international-materials/21-1-basic-citation-forms.html
+2026-03-20 23:45:52,915  WARNING   BLACKLIST_MISS  rules/21-international-materials/21-1-basic-citation-forms.html  (tag 'svg' never encountered)
+2026-03-20 23:45:52,923  INFO      OK       rules/21-international-materials/21-10-council-of-europe.html
+2026-03-20 23:45:52,933  INFO      OK       rules/21-international-materials/21-11-world-trade-organization.html
+2026-03-20 23:45:52,942  INFO      OK       rules/21-international-materials/21-12-international-monetary-fund.html
+2026-03-20 23:45:52,951  INFO      OK       rules/21-international-materials/21-13-other-intergovernmental-organizations.html
+2026-03-20 23:45:52,959  INFO      OK       rules/21-international-materials/21-14-international-non-governmental-organizations-ng-os.html
+2026-03-20 23:45:52,967  INFO      OK       rules/21-international-materials/21-15-yearbooks.html
+2026-03-20 23:45:52,975  INFO      OK       rules/21-international-materials/21-16-digests.html
+2026-03-20 23:45:52,983  INFO      OK       rules/21-international-materials/21-17-short-citation-forms.html
+2026-03-20 23:45:52,991  INFO      OK       rules/21-international-materials/21-2-non-english-language-documents.html
+2026-03-20 23:45:52,991  WARNING   BLACKLIST_MISS  rules/21-international-materials/21-2-non-english-language-documents.html  (tag 'svg' never encountered)
+2026-03-20 23:45:52,999  INFO      OK       rules/21-international-materials/21-3-jurisdiction-not-evident-from-context.html
+2026-03-20 23:45:53,011  INFO      OK       rules/21-international-materials/21-4-treaties-and-other-international-agreements.html
+2026-03-20 23:45:53,028  INFO      OK       rules/21-international-materials/21-5-international-law-cases.html
+2026-03-20 23:45:53,036  INFO      OK       rules/21-international-materials/21-6-international-arbitrations-and-claims-commissions.html
+2026-03-20 23:45:53,050  INFO      OK       rules/21-international-materials/21-7-united-nations-sources.html
+2026-03-20 23:45:53,058  INFO      OK       rules/21-international-materials/21-8-league-of-nations.html
+2026-03-20 23:45:53,070  INFO      OK       rules/21-international-materials/21-9-european-union.html
+2026-03-20 23:45:53,078  INFO      OK       rules/21-international-materials/index.html
+2026-03-20 23:45:53,078  WARNING   BLACKLIST_MISS  rules/21-international-materials/index.html  (tag 'svg' never encountered)
+2026-03-20 23:45:53,086  INFO      OK       rules/22-tribal-nations/22-1-tribal-nations-with-an-established-citation-format.html
+2026-03-20 23:45:53,096  INFO      OK       rules/22-tribal-nations/22-2-tribal-nations-without-an-established-citation-format.html
+2026-03-20 23:45:53,103  INFO      OK       rules/22-tribal-nations/22-3-short-citations.html
+2026-03-20 23:45:53,103  WARNING   BLACKLIST_MISS  rules/22-tribal-nations/22-3-short-citations.html  (tag 'svg' never encountered)
+2026-03-20 23:45:53,111  INFO      OK       rules/22-tribal-nations/index.html
+2026-03-20 23:45:53,111  WARNING   BLACKLIST_MISS  rules/22-tribal-nations/index.html  (tag 'svg' never encountered)
+2026-03-20 23:45:53,118  INFO      OK       rules/23-archival-sources/23-1-basic-citation-formats.html
+2026-03-20 23:45:53,119  WARNING   BLACKLIST_MISS  rules/23-archival-sources/23-1-basic-citation-formats.html  (tag 'svg' never encountered)
+2026-03-20 23:45:53,127  INFO      OK       rules/23-archival-sources/23-10-handwritten-and-or-typewritten-documents.html
+2026-03-20 23:45:53,135  INFO      OK       rules/23-archival-sources/23-11-tangible-objects.html
+2026-03-20 23:45:53,143  INFO      OK       rules/23-archival-sources/23-12-short-citation-forms.html
+2026-03-20 23:45:53,151  INFO      OK       rules/23-archival-sources/23-2-author.html
+2026-03-20 23:45:53,159  INFO      OK       rules/23-archival-sources/23-3-title.html
+2026-03-20 23:45:53,167  INFO      OK       rules/23-archival-sources/23-4-institutional-affiliation.html
+2026-03-20 23:45:53,175  INFO      OK       rules/23-archival-sources/23-5-date.html
+2026-03-20 23:45:53,183  INFO      OK       rules/23-archival-sources/23-6-archival-information.html
+2026-03-20 23:45:53,192  INFO      OK       rules/23-archival-sources/23-7-case-materials.html
+2026-03-20 23:45:53,200  INFO      OK       rules/23-archival-sources/23-8-pre-1900-newspapers.html
+2026-03-20 23:45:53,208  INFO      OK       rules/23-archival-sources/23-9-databases-reprinting-primary-sources.html
+2026-03-20 23:45:53,216  INFO      OK       rules/23-archival-sources/index.html
+2026-03-20 23:45:53,216  WARNING   BLACKLIST_MISS  rules/23-archival-sources/index.html  (tag 'svg' never encountered)
+2026-03-20 23:45:53,223  INFO      OK       rules/3-subdivisions/3-1-volumes-parts-and-supplements.html
+2026-03-20 23:45:53,233  INFO      OK       rules/3-subdivisions/3-2-pages-footnotes-endnotes-and-graphical-materials.html
+2026-03-20 23:45:53,242  INFO      OK       rules/3-subdivisions/3-3-sections-and-paragraphs.html
+2026-03-20 23:45:53,249  INFO      OK       rules/3-subdivisions/3-4-appended-material.html
+2026-03-20 23:45:53,257  INFO      OK       rules/3-subdivisions/3-5-internal-cross-references.html
+2026-03-20 23:45:53,263  INFO      OK       rules/3-subdivisions/index.html
+2026-03-20 23:45:53,263  WARNING   BLACKLIST_MISS  rules/3-subdivisions/index.html  (tag 'svg' never encountered)
+2026-03-20 23:45:53,272  INFO      OK       rules/4-short-citation-forms/4-1-id.html
+2026-03-20 23:45:53,281  INFO      OK       rules/4-short-citation-forms/4-2-supra-and-hereinafter.html
+2026-03-20 23:45:53,288  INFO      OK       rules/4-short-citation-forms/index.html
+2026-03-20 23:45:53,288  WARNING   BLACKLIST_MISS  rules/4-short-citation-forms/index.html  (tag 'svg' never encountered)
+2026-03-20 23:45:53,295  INFO      OK       rules/5-quotations/5-1-formatting-of-quotations.html
+2026-03-20 23:45:53,302  INFO      OK       rules/5-quotations/5-2-alterations-and-quotations-within-quotations.html
+2026-03-20 23:45:53,310  INFO      OK       rules/5-quotations/5-3-omissions.html
+2026-03-20 23:45:53,316  INFO      OK       rules/5-quotations/index.html
+2026-03-20 23:45:53,316  WARNING   BLACKLIST_MISS  rules/5-quotations/index.html  (tag 'svg' never encountered)
+2026-03-20 23:45:53,324  INFO      OK       rules/6-abbreviations-numerals-and-symbols/6-1-abbreviations.html
+2026-03-20 23:45:53,331  INFO      OK       rules/6-abbreviations-numerals-and-symbols/6-2-numerals-and-symbols.html
+2026-03-20 23:45:53,337  INFO      OK       rules/6-abbreviations-numerals-and-symbols/index.html
+2026-03-20 23:45:53,337  WARNING   BLACKLIST_MISS  rules/6-abbreviations-numerals-and-symbols/index.html  (tag 'svg' never encountered)
+2026-03-20 23:45:53,346  INFO      OK       rules/7-italicization-for-style-and-in-unique-circumstances.html
+2026-03-20 23:45:53,356  INFO      OK       rules/8-capitalization.html
+2026-03-20 23:45:53,364  INFO      OK       rules/9-titles-of-judges-officials-and-terms-of-court.html
+2026-03-20 23:45:53,373  INFO      OK       tables/t1-united-states-jurisdictions/index.html
+2026-03-20 23:45:53,373  WARNING   BLACKLIST_MISS  tables/t1-united-states-jurisdictions/index.html  (tag 'svg' never encountered)
+2026-03-20 23:45:53,386  INFO      OK       tables/t1-united-states-jurisdictions/t1-1-federal-judicial-and-legislative-materials.html
+2026-03-20 23:45:53,394  INFO      OK       tables/t1-united-states-jurisdictions/t1-2-federal-administrative-and-executive-materials/armed-services-board-of-contract-appeals-asbca.html
+2026-03-20 23:45:53,402  INFO      OK       tables/t1-united-states-jurisdictions/t1-2-federal-administrative-and-executive-materials/civilian-board-of-contract-appeals-cbca.html
+2026-03-20 23:45:53,410  INFO      OK       tables/t1-united-states-jurisdictions/t1-2-federal-administrative-and-executive-materials/commodity-futures-trading-commission-cftc.html
+2026-03-20 23:45:53,418  INFO      OK       tables/t1-united-states-jurisdictions/t1-2-federal-administrative-and-executive-materials/consumer-financial-protection-bureau-cfpb.html
+2026-03-20 23:45:53,427  INFO      OK       tables/t1-united-states-jurisdictions/t1-2-federal-administrative-and-executive-materials/department-of-agriculture-usda.html
+2026-03-20 23:45:53,435  INFO      OK       tables/t1-united-states-jurisdictions/t1-2-federal-administrative-and-executive-materials/department-of-commerce-national-oceanic-and-atmospheric-administration-noaa.html
+2026-03-20 23:45:53,445  INFO      OK       tables/t1-united-states-jurisdictions/t1-2-federal-administrative-and-executive-materials/department-of-commerce-patent-and-trademark-office-uspto.html
+2026-03-20 23:45:53,453  INFO      OK       tables/t1-united-states-jurisdictions/t1-2-federal-administrative-and-executive-materials/department-of-education.html
+2026-03-20 23:45:53,460  INFO      OK       tables/t1-united-states-jurisdictions/t1-2-federal-administrative-and-executive-materials/department-of-homeland-security-bureau-of-customs-and-border-protection.html
+2026-03-20 23:45:53,460  WARNING   BLACKLIST_MISS  tables/t1-united-states-jurisdictions/t1-2-federal-administrative-and-executive-materials/department-of-homeland-security-bureau-of-customs-and-border-protection.html  (tag 'svg' never encountered)
+2026-03-20 23:45:53,469  INFO      OK       tables/t1-united-states-jurisdictions/t1-2-federal-administrative-and-executive-materials/department-of-justice.html
+2026-03-20 23:45:53,477  INFO      OK       tables/t1-united-states-jurisdictions/t1-2-federal-administrative-and-executive-materials/department-of-labor.html
+2026-03-20 23:45:53,484  INFO      OK       tables/t1-united-states-jurisdictions/t1-2-federal-administrative-and-executive-materials/department-of-state.html
+2026-03-20 23:45:53,492  INFO      OK       tables/t1-united-states-jurisdictions/t1-2-federal-administrative-and-executive-materials/department-of-the-interior.html
+2026-03-20 23:45:53,502  INFO      OK       tables/t1-united-states-jurisdictions/t1-2-federal-administrative-and-executive-materials/department-of-the-treasury.html
+2026-03-20 23:45:53,510  INFO      OK       tables/t1-united-states-jurisdictions/t1-2-federal-administrative-and-executive-materials/environmental-protection-agency-epa.html
+2026-03-20 23:45:53,518  INFO      OK       tables/t1-united-states-jurisdictions/t1-2-federal-administrative-and-executive-materials/equal-employment-opportunity-commission-eeoc.html
+2026-03-20 23:45:53,526  INFO      OK       tables/t1-united-states-jurisdictions/t1-2-federal-administrative-and-executive-materials/executive-office-of-the-president.html
+2026-03-20 23:45:53,534  INFO      OK       tables/t1-united-states-jurisdictions/t1-2-federal-administrative-and-executive-materials/federal-aviation-administration-faa.html
+2026-03-20 23:45:53,542  INFO      OK       tables/t1-united-states-jurisdictions/t1-2-federal-administrative-and-executive-materials/federal-communications-commission-fcc.html
+2026-03-20 23:45:53,542  WARNING   BLACKLIST_MISS  tables/t1-united-states-jurisdictions/t1-2-federal-administrative-and-executive-materials/federal-communications-commission-fcc.html  (tag 'svg' never encountered)
+2026-03-20 23:45:53,549  INFO      OK       tables/t1-united-states-jurisdictions/t1-2-federal-administrative-and-executive-materials/federal-energy-regulatory-commission-ferc.html
+2026-03-20 23:45:53,549  WARNING   BLACKLIST_MISS  tables/t1-united-states-jurisdictions/t1-2-federal-administrative-and-executive-materials/federal-energy-regulatory-commission-ferc.html  (tag 'svg' never encountered)
+2026-03-20 23:45:53,557  INFO      OK       tables/t1-united-states-jurisdictions/t1-2-federal-administrative-and-executive-materials/federal-labor-relations-authority-flra.html
+2026-03-20 23:45:53,557  WARNING   BLACKLIST_MISS  tables/t1-united-states-jurisdictions/t1-2-federal-administrative-and-executive-materials/federal-labor-relations-authority-flra.html  (tag 'svg' never encountered)
+2026-03-20 23:45:53,565  INFO      OK       tables/t1-united-states-jurisdictions/t1-2-federal-administrative-and-executive-materials/federal-mine-safety-and-health-review-commission-fmshrc.html
+2026-03-20 23:45:53,565  WARNING   BLACKLIST_MISS  tables/t1-united-states-jurisdictions/t1-2-federal-administrative-and-executive-materials/federal-mine-safety-and-health-review-commission-fmshrc.html  (tag 'svg' never encountered)
+2026-03-20 23:45:53,573  INFO      OK       tables/t1-united-states-jurisdictions/t1-2-federal-administrative-and-executive-materials/federal-reserve-system.html
+2026-03-20 23:45:53,580  INFO      OK       tables/t1-united-states-jurisdictions/t1-2-federal-administrative-and-executive-materials/federal-trade-commission-ftc.html
+2026-03-20 23:45:53,580  WARNING   BLACKLIST_MISS  tables/t1-united-states-jurisdictions/t1-2-federal-administrative-and-executive-materials/federal-trade-commission-ftc.html  (tag 'svg' never encountered)
+2026-03-20 23:45:53,588  INFO      OK       tables/t1-united-states-jurisdictions/t1-2-federal-administrative-and-executive-materials/government-accountability-office-gao.html
+2026-03-20 23:45:53,597  INFO      OK       tables/t1-united-states-jurisdictions/t1-2-federal-administrative-and-executive-materials/index.html
+2026-03-20 23:45:53,597  WARNING   BLACKLIST_MISS  tables/t1-united-states-jurisdictions/t1-2-federal-administrative-and-executive-materials/index.html  (tag 'svg' never encountered)
+2026-03-20 23:45:53,605  INFO      OK       tables/t1-united-states-jurisdictions/t1-2-federal-administrative-and-executive-materials/international-trade-commission-usitc.html
+2026-03-20 23:45:53,612  INFO      OK       tables/t1-united-states-jurisdictions/t1-2-federal-administrative-and-executive-materials/merit-systems-protection-board-mspb.html
+2026-03-20 23:45:53,613  WARNING   BLACKLIST_MISS  tables/t1-united-states-jurisdictions/t1-2-federal-administrative-and-executive-materials/merit-systems-protection-board-mspb.html  (tag 'svg' never encountered)
+2026-03-20 23:45:53,620  INFO      OK       tables/t1-united-states-jurisdictions/t1-2-federal-administrative-and-executive-materials/national-labor-relations-board-nlrb.html
+2026-03-20 23:45:53,620  WARNING   BLACKLIST_MISS  tables/t1-united-states-jurisdictions/t1-2-federal-administrative-and-executive-materials/national-labor-relations-board-nlrb.html  (tag 'svg' never encountered)
+2026-03-20 23:45:53,628  INFO      OK       tables/t1-united-states-jurisdictions/t1-2-federal-administrative-and-executive-materials/national-mediation-board-nmb.html
+2026-03-20 23:45:53,628  WARNING   BLACKLIST_MISS  tables/t1-united-states-jurisdictions/t1-2-federal-administrative-and-executive-materials/national-mediation-board-nmb.html  (tag 'svg' never encountered)
+2026-03-20 23:45:53,636  INFO      OK       tables/t1-united-states-jurisdictions/t1-2-federal-administrative-and-executive-materials/national-transportation-safety-board-ntsb.html
+2026-03-20 23:45:53,636  WARNING   BLACKLIST_MISS  tables/t1-united-states-jurisdictions/t1-2-federal-administrative-and-executive-materials/national-transportation-safety-board-ntsb.html  (tag 'svg' never encountered)
+2026-03-20 23:45:53,643  INFO      OK       tables/t1-united-states-jurisdictions/t1-2-federal-administrative-and-executive-materials/nuclear-regulatory-commission-nrc.html
+2026-03-20 23:45:53,643  WARNING   BLACKLIST_MISS  tables/t1-united-states-jurisdictions/t1-2-federal-administrative-and-executive-materials/nuclear-regulatory-commission-nrc.html  (tag 'svg' never encountered)
+2026-03-20 23:45:53,651  INFO      OK       tables/t1-united-states-jurisdictions/t1-2-federal-administrative-and-executive-materials/occupational-safety-and-health-review-commission-oshrc.html
+2026-03-20 23:45:53,660  INFO      OK       tables/t1-united-states-jurisdictions/t1-2-federal-administrative-and-executive-materials/securities-and-exchange-commission-sec.html
+2026-03-20 23:45:53,669  INFO      OK       tables/t1-united-states-jurisdictions/t1-2-federal-administrative-and-executive-materials/small-business-administration-sba.html
+2026-03-20 23:45:53,676  INFO      OK       tables/t1-united-states-jurisdictions/t1-2-federal-administrative-and-executive-materials/social-security-administration-ssa.html
+2026-03-20 23:45:53,684  INFO      OK       tables/t1-united-states-jurisdictions/t1-2-federal-administrative-and-executive-materials/surface-transportation-board-stb.html
+2026-03-20 23:45:53,684  WARNING   BLACKLIST_MISS  tables/t1-united-states-jurisdictions/t1-2-federal-administrative-and-executive-materials/surface-transportation-board-stb.html  (tag 'svg' never encountered)
+2026-03-20 23:45:53,694  INFO      OK       tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/alabama-ala.html
+2026-03-20 23:45:53,694  WARNING   BLACKLIST_MISS  tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/alabama-ala.html  (tag 'svg' never encountered)
+2026-03-20 23:45:53,703  INFO      OK       tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/alaska-alaska.html
+2026-03-20 23:45:53,704  WARNING   BLACKLIST_MISS  tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/alaska-alaska.html  (tag 'svg' never encountered)
+2026-03-20 23:45:53,713  INFO      OK       tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/arizona-ariz.html
+2026-03-20 23:45:53,713  WARNING   BLACKLIST_MISS  tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/arizona-ariz.html  (tag 'svg' never encountered)
+2026-03-20 23:45:53,723  INFO      OK       tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/arkansas-ark.html
+2026-03-20 23:45:53,734  INFO      OK       tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/california-cal.html
+2026-03-20 23:45:53,734  WARNING   BLACKLIST_MISS  tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/california-cal.html  (tag 'svg' never encountered)
+2026-03-20 23:45:53,744  INFO      OK       tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/colorado-colo.html
+2026-03-20 23:45:53,755  INFO      OK       tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/connecticut-conn.html
+2026-03-20 23:45:53,755  WARNING   BLACKLIST_MISS  tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/connecticut-conn.html  (tag 'svg' never encountered)
+2026-03-20 23:45:53,765  INFO      OK       tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/delaware-del.html
+2026-03-20 23:45:53,765  WARNING   BLACKLIST_MISS  tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/delaware-del.html  (tag 'svg' never encountered)
+2026-03-20 23:45:53,775  INFO      OK       tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/district-of-columbia-d-c.html
+2026-03-20 23:45:53,775  WARNING   BLACKLIST_MISS  tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/district-of-columbia-d-c.html  (tag 'svg' never encountered)
+2026-03-20 23:45:53,785  INFO      OK       tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/florida-fla.html
+2026-03-20 23:45:53,785  WARNING   BLACKLIST_MISS  tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/florida-fla.html  (tag 'svg' never encountered)
+2026-03-20 23:45:53,794  INFO      OK       tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/georgia-ga.html
+2026-03-20 23:45:53,794  WARNING   BLACKLIST_MISS  tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/georgia-ga.html  (tag 'svg' never encountered)
+2026-03-20 23:45:53,804  INFO      OK       tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/hawaii-haw.html
+2026-03-20 23:45:53,804  WARNING   BLACKLIST_MISS  tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/hawaii-haw.html  (tag 'svg' never encountered)
+2026-03-20 23:45:53,813  INFO      OK       tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/idaho-idaho.html
+2026-03-20 23:45:53,813  WARNING   BLACKLIST_MISS  tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/idaho-idaho.html  (tag 'svg' never encountered)
+2026-03-20 23:45:53,824  INFO      OK       tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/illinois-ill.html
+2026-03-20 23:45:53,833  INFO      OK       tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/indiana-ind.html
+2026-03-20 23:45:53,833  WARNING   BLACKLIST_MISS  tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/indiana-ind.html  (tag 'svg' never encountered)
+2026-03-20 23:45:53,843  INFO      OK       tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/iowa-iowa.html
+2026-03-20 23:45:53,843  WARNING   BLACKLIST_MISS  tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/iowa-iowa.html  (tag 'svg' never encountered)
+2026-03-20 23:45:53,852  INFO      OK       tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/kansas-kan.html
+2026-03-20 23:45:53,852  WARNING   BLACKLIST_MISS  tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/kansas-kan.html  (tag 'svg' never encountered)
+2026-03-20 23:45:53,863  INFO      OK       tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/kentucky-ky.html
+2026-03-20 23:45:53,863  WARNING   BLACKLIST_MISS  tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/kentucky-ky.html  (tag 'svg' never encountered)
+2026-03-20 23:45:53,873  INFO      OK       tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/louisiana-la.html
+2026-03-20 23:45:53,882  INFO      OK       tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/maine-me.html
+2026-03-20 23:45:53,893  INFO      OK       tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/maryland-md.html
+2026-03-20 23:45:53,894  WARNING   BLACKLIST_MISS  tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/maryland-md.html  (tag 'svg' never encountered)
+2026-03-20 23:45:53,904  INFO      OK       tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/massachusetts-mass.html
+2026-03-20 23:45:53,904  WARNING   BLACKLIST_MISS  tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/massachusetts-mass.html  (tag 'svg' never encountered)
+2026-03-20 23:45:53,914  INFO      OK       tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/michigan-mich.html
+2026-03-20 23:45:53,914  WARNING   BLACKLIST_MISS  tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/michigan-mich.html  (tag 'svg' never encountered)
+2026-03-20 23:45:53,923  INFO      OK       tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/minnesota-minn.html
+2026-03-20 23:45:53,923  WARNING   BLACKLIST_MISS  tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/minnesota-minn.html  (tag 'svg' never encountered)
+2026-03-20 23:45:53,933  INFO      OK       tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/mississippi-miss.html
+2026-03-20 23:45:53,942  INFO      OK       tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/missouri-mo.html
+2026-03-20 23:45:53,942  WARNING   BLACKLIST_MISS  tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/missouri-mo.html  (tag 'svg' never encountered)
+2026-03-20 23:45:53,951  INFO      OK       tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/montana-mont.html
+2026-03-20 23:45:53,960  INFO      OK       tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/nebraska-neb.html
+2026-03-20 23:45:53,960  WARNING   BLACKLIST_MISS  tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/nebraska-neb.html  (tag 'svg' never encountered)
+2026-03-20 23:45:53,970  INFO      OK       tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/nevada-nev.html
+2026-03-20 23:45:53,970  WARNING   BLACKLIST_MISS  tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/nevada-nev.html  (tag 'svg' never encountered)
+2026-03-20 23:45:53,979  INFO      OK       tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/new-hampshire-n-h.html
+2026-03-20 23:45:53,979  WARNING   BLACKLIST_MISS  tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/new-hampshire-n-h.html  (tag 'svg' never encountered)
+2026-03-20 23:45:53,989  INFO      OK       tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/new-jersey-n-j.html
+2026-03-20 23:45:53,989  WARNING   BLACKLIST_MISS  tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/new-jersey-n-j.html  (tag 'svg' never encountered)
+2026-03-20 23:45:53,999  INFO      OK       tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/new-mexico-n-m.html
+2026-03-20 23:45:54,016  INFO      OK       tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/new-york-n-y.html
+2026-03-20 23:45:54,016  WARNING   BLACKLIST_MISS  tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/new-york-n-y.html  (tag 'svg' never encountered)
+2026-03-20 23:45:54,027  INFO      OK       tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/north-carolina-n-c.html
+2026-03-20 23:45:54,027  WARNING   BLACKLIST_MISS  tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/north-carolina-n-c.html  (tag 'svg' never encountered)
+2026-03-20 23:45:54,036  INFO      OK       tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/north-dakota-n-d.html
+2026-03-20 23:45:54,047  INFO      OK       tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/ohio-ohio.html
+2026-03-20 23:45:54,057  INFO      OK       tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/oklahoma-okla.html
+2026-03-20 23:45:54,067  INFO      OK       tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/oregon-or.html
+2026-03-20 23:45:54,067  WARNING   BLACKLIST_MISS  tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/oregon-or.html  (tag 'svg' never encountered)
+2026-03-20 23:45:54,077  INFO      OK       tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/pennsylvania-pa.html
+2026-03-20 23:45:54,086  INFO      OK       tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/rhose-island-r-i.html
+2026-03-20 23:45:54,086  WARNING   BLACKLIST_MISS  tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/rhose-island-r-i.html  (tag 'svg' never encountered)
+2026-03-20 23:45:54,097  INFO      OK       tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/south-carolina-s-c.html
+2026-03-20 23:45:54,097  WARNING   BLACKLIST_MISS  tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/south-carolina-s-c.html  (tag 'svg' never encountered)
+2026-03-20 23:45:54,106  INFO      OK       tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/south-dakota-s-d.html
+2026-03-20 23:45:54,116  INFO      OK       tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/tennessee-tenn.html
+2026-03-20 23:45:54,116  WARNING   BLACKLIST_MISS  tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/tennessee-tenn.html  (tag 'svg' never encountered)
+2026-03-20 23:45:54,128  INFO      OK       tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/texas-tex.html
+2026-03-20 23:45:54,128  WARNING   BLACKLIST_MISS  tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/texas-tex.html  (tag 'svg' never encountered)
+2026-03-20 23:45:54,137  INFO      OK       tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/utah-utah.html
+2026-03-20 23:45:54,146  INFO      OK       tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/vermont-vt.html
+2026-03-20 23:45:54,156  INFO      OK       tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/virginia-va.html
+2026-03-20 23:45:54,156  WARNING   BLACKLIST_MISS  tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/virginia-va.html  (tag 'svg' never encountered)
+2026-03-20 23:45:54,165  INFO      OK       tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/washington-wash.html
+2026-03-20 23:45:54,165  WARNING   BLACKLIST_MISS  tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/washington-wash.html  (tag 'svg' never encountered)
+2026-03-20 23:45:54,174  INFO      OK       tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/west-virginia-w-va.html
+2026-03-20 23:45:54,174  WARNING   BLACKLIST_MISS  tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/west-virginia-w-va.html  (tag 'svg' never encountered)
+2026-03-20 23:45:54,184  INFO      OK       tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/wisconsin-wis.html
+2026-03-20 23:45:54,195  INFO      OK       tables/t1-united-states-jurisdictions/t1-3-states-and-the-district-of-columbia/wyoming-wyo.html
+2026-03-20 23:45:54,204  INFO      OK       tables/t1-united-states-jurisdictions/t1-4-other-united-states-jurisdictions/american-samoa.html
+2026-03-20 23:45:54,204  WARNING   BLACKLIST_MISS  tables/t1-united-states-jurisdictions/t1-4-other-united-states-jurisdictions/american-samoa.html  (tag 'svg' never encountered)
+2026-03-20 23:45:54,213  INFO      OK       tables/t1-united-states-jurisdictions/t1-4-other-united-states-jurisdictions/canal-zone-c-z.html
+2026-03-20 23:45:54,213  WARNING   BLACKLIST_MISS  tables/t1-united-states-jurisdictions/t1-4-other-united-states-jurisdictions/canal-zone-c-z.html  (tag 'svg' never encountered)
+2026-03-20 23:45:54,222  INFO      OK       tables/t1-united-states-jurisdictions/t1-4-other-united-states-jurisdictions/guam-guam.html
+2026-03-20 23:45:54,232  INFO      OK       tables/t1-united-states-jurisdictions/t1-4-other-united-states-jurisdictions/northern-mariana-islands-n-mar-i.html
+2026-03-20 23:45:54,241  INFO      OK       tables/t1-united-states-jurisdictions/t1-4-other-united-states-jurisdictions/puerto-rico-p-r.html
+2026-03-20 23:45:54,252  INFO      OK       tables/t1-united-states-jurisdictions/t1-4-other-united-states-jurisdictions/virgin-islands-v-i.html
+2026-03-20 23:45:54,276  INFO      OK       tables/t1-united-states-jurisdictions/t1-5-tribal-nations.html
+2026-03-20 23:45:54,276  WARNING   BLACKLIST_MISS  tables/t1-united-states-jurisdictions/t1-5-tribal-nations.html  (tag 'svg' never encountered)
+2026-03-20 23:45:54,282  INFO      OK       tables/t10-geographical-terms/index.html
+2026-03-20 23:45:54,282  WARNING   BLACKLIST_MISS  tables/t10-geographical-terms/index.html  (tag 'svg' never encountered)
+2026-03-20 23:45:54,293  INFO      OK       tables/t10-geographical-terms/t10-1-u-s-states-cities-and-territories.html
+2026-03-20 23:45:54,293  WARNING   BLACKLIST_MISS  tables/t10-geographical-terms/t10-1-u-s-states-cities-and-territories.html  (tag 'svg' never encountered)
+2026-03-20 23:45:54,301  INFO      OK       tables/t10-geographical-terms/t10-2-australian-states-and-canadian-provinces-and-territories.html
+2026-03-20 23:45:54,301  WARNING   BLACKLIST_MISS  tables/t10-geographical-terms/t10-2-australian-states-and-canadian-provinces-and-territories.html  (tag 'svg' never encountered)
+2026-03-20 23:45:54,314  INFO      OK       tables/t10-geographical-terms/t10-3-countries-and-regions.html
+2026-03-20 23:45:54,314  WARNING   BLACKLIST_MISS  tables/t10-geographical-terms/t10-3-countries-and-regions.html  (tag 'svg' never encountered)
+2026-03-20 23:45:54,321  INFO      OK       tables/t11-judges-and-officials.html
+2026-03-20 23:45:54,321  WARNING   BLACKLIST_MISS  tables/t11-judges-and-officials.html  (tag 'svg' never encountered)
+2026-03-20 23:45:54,328  INFO      OK       tables/t12-months.html
+2026-03-20 23:45:54,328  WARNING   BLACKLIST_MISS  tables/t12-months.html  (tag 'svg' never encountered)
+2026-03-20 23:45:54,338  INFO      OK       tables/t13-periodicals.html
+2026-03-20 23:45:54,346  INFO      OK       tables/t14-publishing-terms.html
+2026-03-20 23:45:54,346  WARNING   BLACKLIST_MISS  tables/t14-publishing-terms.html  (tag 'svg' never encountered)
+2026-03-20 23:45:54,358  INFO      OK       tables/t15-services.html
+2026-03-20 23:45:54,359  WARNING   BLACKLIST_MISS  tables/t15-services.html  (tag 'svg' never encountered)
+2026-03-20 23:45:54,367  INFO      OK       tables/t16-subdivisions.html
+2026-03-20 23:45:54,374  INFO      OK       tables/t3-intergovernmental-organizations/index.html
+2026-03-20 23:45:54,374  WARNING   BLACKLIST_MISS  tables/t3-intergovernmental-organizations/index.html  (tag 'svg' never encountered)
+2026-03-20 23:45:54,382  INFO      OK       tables/t3-intergovernmental-organizations/t3-1-united-nations.html
+2026-03-20 23:45:54,382  WARNING   BLACKLIST_MISS  tables/t3-intergovernmental-organizations/t3-1-united-nations.html  (tag 'svg' never encountered)
+2026-03-20 23:45:54,389  INFO      OK       tables/t3-intergovernmental-organizations/t3-2-league-of-nations.html
+2026-03-20 23:45:54,389  WARNING   BLACKLIST_MISS  tables/t3-intergovernmental-organizations/t3-2-league-of-nations.html  (tag 'svg' never encountered)
+2026-03-20 23:45:54,396  INFO      OK       tables/t3-intergovernmental-organizations/t3-3-european-union.html
+2026-03-20 23:45:54,396  WARNING   BLACKLIST_MISS  tables/t3-intergovernmental-organizations/t3-3-european-union.html  (tag 'svg' never encountered)
+2026-03-20 23:45:54,403  INFO      OK       tables/t3-intergovernmental-organizations/t3-4-european-commission-of-human-rights.html
+2026-03-20 23:45:54,403  WARNING   BLACKLIST_MISS  tables/t3-intergovernmental-organizations/t3-4-european-commission-of-human-rights.html  (tag 'svg' never encountered)
+2026-03-20 23:45:54,410  INFO      OK       tables/t3-intergovernmental-organizations/t3-5-european-court-of-human-rights.html
+2026-03-20 23:45:54,410  WARNING   BLACKLIST_MISS  tables/t3-intergovernmental-organizations/t3-5-european-court-of-human-rights.html  (tag 'svg' never encountered)
+2026-03-20 23:45:54,417  INFO      OK       tables/t3-intergovernmental-organizations/t3-6-inter-american-commission-on-human-rights.html
+2026-03-20 23:45:54,417  WARNING   BLACKLIST_MISS  tables/t3-intergovernmental-organizations/t3-6-inter-american-commission-on-human-rights.html  (tag 'svg' never encountered)
+2026-03-20 23:45:54,424  INFO      OK       tables/t3-intergovernmental-organizations/t3-7-inter-american-court-of-human-rights.html
+2026-03-20 23:45:54,424  WARNING   BLACKLIST_MISS  tables/t3-intergovernmental-organizations/t3-7-inter-american-court-of-human-rights.html  (tag 'svg' never encountered)
+2026-03-20 23:45:54,431  INFO      OK       tables/t3-intergovernmental-organizations/t3-8-international-tribunal-for-the-law-of-the-sea.html
+2026-03-20 23:45:54,431  WARNING   BLACKLIST_MISS  tables/t3-intergovernmental-organizations/t3-8-international-tribunal-for-the-law-of-the-sea.html  (tag 'svg' never encountered)
+2026-03-20 23:45:54,440  INFO      OK       tables/t3-intergovernmental-organizations/t3-9-intergovernmental-organizations.html
+2026-03-20 23:45:54,440  WARNING   BLACKLIST_MISS  tables/t3-intergovernmental-organizations/t3-9-intergovernmental-organizations.html  (tag 'svg' never encountered)
+2026-03-20 23:45:54,447  INFO      OK       tables/t4-treaty-sources/index.html
+2026-03-20 23:45:54,447  WARNING   BLACKLIST_MISS  tables/t4-treaty-sources/index.html  (tag 'svg' never encountered)
+2026-03-20 23:45:54,453  INFO      OK       tables/t4-treaty-sources/t4-1-official-u-s-sources.html
+2026-03-20 23:45:54,453  WARNING   BLACKLIST_MISS  tables/t4-treaty-sources/t4-1-official-u-s-sources.html  (tag 'svg' never encountered)
+2026-03-20 23:45:54,460  INFO      OK       tables/t4-treaty-sources/t4-2-intergovernmental-treaty-sources.html
+2026-03-20 23:45:54,460  WARNING   BLACKLIST_MISS  tables/t4-treaty-sources/t4-2-intergovernmental-treaty-sources.html  (tag 'svg' never encountered)
+2026-03-20 23:45:54,467  INFO      OK       tables/t4-treaty-sources/t4-3-unofficial-treaty-sources.html
+2026-03-20 23:45:54,467  WARNING   BLACKLIST_MISS  tables/t4-treaty-sources/t4-3-unofficial-treaty-sources.html  (tag 'svg' never encountered)
+2026-03-20 23:45:54,473  INFO      OK       tables/t5-arbitral-reporters.html
+2026-03-20 23:45:54,473  WARNING   BLACKLIST_MISS  tables/t5-arbitral-reporters.html  (tag 'svg' never encountered)
+2026-03-20 23:45:54,494  INFO      OK       tables/t6-case-names-and-institutional-authors-in-citations.html
+2026-03-20 23:45:54,494  WARNING   BLACKLIST_MISS  tables/t6-case-names-and-institutional-authors-in-citations.html  (tag 'svg' never encountered)
+2026-03-20 23:45:54,505  INFO      OK       tables/t7-court-names.html
+2026-03-20 23:45:54,505  WARNING   BLACKLIST_MISS  tables/t7-court-names.html  (tag 'svg' never encountered)
+2026-03-20 23:45:54,512  INFO      OK       tables/t8-explanatory-phrases.html
+2026-03-20 23:45:54,512  WARNING   BLACKLIST_MISS  tables/t8-explanatory-phrases.html  (tag 'svg' never encountered)
+2026-03-20 23:45:54,520  INFO      OK       tables/t9-legislative-documents.html
+2026-03-20 23:45:54,520  WARNING   BLACKLIST_MISS  tables/t9-legislative-documents.html  (tag 'svg' never encountered)
+2026-03-20 23:45:54,520  INFO      Done. 331 succeeded / 1 skipped (div absent) / 0 errors  |  log: /Users/thsantonsen/Desktop/bluebook-cleaned/extract_divs.log

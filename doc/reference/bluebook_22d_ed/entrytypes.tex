@@ -1,0 +1,248 @@
+\documentclass[tikz,border=14pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{positioning,fit,calc,backgrounds,arrows.meta}
+
+
+% ── Palette (mirrors arch diagram) ──────────────────────────────────
+\definecolor{teal600}{RGB}{15,110,86}
+\definecolor{blue600}{RGB}{24,95,165}
+\definecolor{purple600}{RGB}{83,74,183}
+\definecolor{amber600}{RGB}{186,117,23}
+\definecolor{coral600}{RGB}{153,60,29}
+\definecolor{green600}{RGB}{59,109,17}
+\definecolor{gray600}{RGB}{95,94,90}
+\definecolor{gray100}{RGB}{211,209,199}
+\definecolor{rose600}{RGB}{159,18,57}
+\definecolor{blue100}{RGB}{181,212,244}
+
+% ── Lengths ─────────────────────────────────────────────────────────
+\setlength\fboxsep{0pt}
+\newlength{\RW}\setlength{\RW}{4.3cm}   % rule block width
+
+% ── Content helpers ─────────────────────────────────────────────────
+% Rule-block header: #1=fill color, #2=label text
+\newcommand{\rh}[2]{%
+  \colorbox{#1}{\makebox[\linewidth][c]{\color{white}\small\bfseries #2}}}
+% Entry-type line
+\newcommand{\re}[1]{\\[1pt]\hspace{5pt}{\footnotesize\ttfamily #1}}
+
+% ── TikZ styles ─────────────────────────────────────────────────────
+\tikzset{
+  % Rule block: rb=<border-color>
+  rb/.style={draw=#1, rounded corners=4pt, fill=white,
+    text width=\RW, inner sep=4pt, anchor=north west, line width=0.8pt},
+  % General note box: notebox=<text-width>
+  notebox/.style={draw=gray600, rounded corners=4pt, fill=gray100,
+    text width=#1, inner sep=6pt, anchor=north west, line width=0.5pt},
+  % Cross-cutting fields box
+  ccbox/.style={draw=gray600, rounded corners=4pt, fill=gray100,
+    text width=#1, inner sep=7pt, anchor=north west, line width=0.7pt},
+  % Aliases box (dashed)
+  aliasbox/.style={draw=gray600, rounded corners=4pt, fill=gray100,
+    text width=#1, inner sep=7pt, anchor=north west, line width=0.7pt, dashed},
+  % Compound types box
+  ctbox/.style={draw=blue600, rounded corners=4pt, fill=blue100,
+    text width=#1, inner sep=7pt, anchor=north west, line width=0.7pt},
+}
+
+\begin{document}
+\begin{tikzpicture}
+
+%% ── Title ──────────────────────────────────────────────────────────
+\node[font=\large\bfseries\color{gray600}, anchor=north west]
+  at (0, 0.5) {Claude-Biber: Entry Types by Bluebook Rule};
+
+%% ═══════════════════════════════════════════════════════════════════
+%% Col A  x=0.0   R10 · R11
+%% ═══════════════════════════════════════════════════════════════════
+
+\node[rb=coral600] (r10) at (0.0,-0.5) {%
+  \rh{coral600}{R10 — Cases}%
+  \re{@case}%
+  \re{@courtfiling}%
+  \\[8pt]};
+
+\node[rb=purple600] (r11) at (0.0,-2.3) {%
+  \rh{purple600}{R11 — Constitutions}%
+  \re{@constitution}%
+  \\[8pt]};
+
+%% ═══════════════════════════════════════════════════════════════════
+%% Col B  x=5.0   R12 · R19
+%% ═══════════════════════════════════════════════════════════════════
+
+\node[rb=teal600] (r12) at (5.0,-0.5) {%
+  \rh{teal600}{R12 — Statutes}%
+  \re{@statute}%
+  \re{@rule}%
+  \re{@modelcode}%
+  \re{@ethicsopinion}%
+  \\[8pt]};
+
+\node[rb=teal600] (r19) at (5.0,-3.4) {%
+  \rh{teal600}{R19 — Services}%
+  \re{@service}%
+  \\[8pt]};
+
+\node[notebox=\RW] (r20) at (5.0,-5.0) {%
+  {\small\bfseries\color{gray600}R20 — Foreign \& Intl.}\\[2pt]
+  {\footnotesize No new entry types.\\
+  All rendering (non-English\\
+  names, jurisd.\ parentheticals,\\
+  \texttt{language} field, etc.)\\
+  uses cross-cutting fields.}};
+
+%% ═══════════════════════════════════════════════════════════════════
+%% Col C  x=10.0  R13 · R21
+%% ═══════════════════════════════════════════════════════════════════
+
+\node[rb=amber600] (r13) at (10.0,-0.5) {%
+  \rh{amber600}{R13 — Legislative}%
+  \re{@bill}%
+  \re{@hearing}%
+  \re{@report}%
+  \re{@committeeprint}%
+  \re{@congressionaljournal}%
+  \re{@debate}%
+  \\[8pt]};
+
+\node[rb=purple600] (r21) at (10.0,-4.5) {%
+  \rh{purple600}{R21 — Intl. Law}%
+  \re{@treaty}%
+  \\[3pt]\hspace{5pt}{\scriptsize\color{purple600}\itshape Intl.\ cases, jurisd.\ \&}%
+  \\[1pt]\hspace{5pt}{\scriptsize\color{purple600}\itshape non-English rules use}%
+  \\[1pt]\hspace{5pt}{\scriptsize\color{purple600}\itshape cross-cutting fields.}%
+  \\[8pt]};
+
+%% ═══════════════════════════════════════════════════════════════════
+%% Col D  x=15.0  R14 · R15
+%% ═══════════════════════════════════════════════════════════════════
+
+\node[rb=blue600] (r14) at (15.0,-0.5) {%
+  \rh{blue600}{R14 — Administrative}%
+  \re{@regulation}%
+  \re{@regulatorypetition}%
+  \re{@admincase}%
+  \\[8pt]};
+
+\node[rb=green600] (r15) at (15.0,-3.0) {%
+  \rh{green600}{R15 — Books}%
+  \re{@book}%
+  \re{@incollection}%
+  \re{@religioustext}%
+  \\[8pt]};
+
+%% ═══════════════════════════════════════════════════════════════════
+%% Col E  x=20.0  R16 · R17
+%% ═══════════════════════════════════════════════════════════════════
+
+\node[rb=green600] (r16) at (20.0,-0.5) {%
+  \rh{green600}{R16 — Periodicals}%
+  \re{@article}%
+  \re{@magazine}%
+  \re{@newspaper}%
+  \\[8pt]};
+
+\node[rb=gray600] (r17) at (20.0,-3.0) {%
+  \rh{gray600}{R17 — Unpublished}%
+  \re{@manuscript}%
+  \re{@correspondence}%
+  \re{@pressrelease}%
+  \re{@interview}%
+  \re{@speech}%
+  \re{@workingpaper}%
+  \\[8pt]};
+
+%% ═══════════════════════════════════════════════════════════════════
+%% Col F  x=25.0  R18
+%% ═══════════════════════════════════════════════════════════════════
+
+\node[rb=rose600] (r18) at (25.0,-0.5) {%
+  \rh{rose600}{R18 — Online \& Media}%
+  \re{@online}%
+  \re{@film}%
+  \re{@tvseries}%
+  \re{@onlinevideo}%
+  \re{@audio}%
+  \re{@image}%
+  \re{@emoji}%
+  \re{@socialmediapost}%
+  \re{@hardware}%
+  \re{@software}%
+  \\[8pt]};
+
+%% ═══════════════════════════════════════════════════════════════════
+%% Col G  x=30.0  R23 · R22
+%% ═══════════════════════════════════════════════════════════════════
+
+\node[rb=coral600] (r23) at (30.0,-0.5) {%
+  \rh{coral600}{R23 — Archival}%
+  \re{@archival}%
+  \re{@courtpaper}%
+  \re{@adminproceeding}%
+  \re{@tangibleobject}%
+  \\[8pt]};
+
+\node[notebox=\RW] (r22) at (30.0,-3.4) {%
+  {\small\bfseries\color{gray600}R22 — Tribal Nations}\\[3pt]
+  {\footnotesize No new entry types.\\
+  Uses existing types with\\
+  tribal-specific renderer notes.\\[2pt]
+  \texttt{tribal\_citation} cross-cutting\\
+  field available on all types.}};
+
+%% ═══════════════════════════════════════════════════════════════════
+%% Bottom section — starts at y = -6.8
+%% ═══════════════════════════════════════════════════════════════════
+
+%% ── Cross-cutting scalar fields (left) ─────────────────────────────
+\node[ccbox=20.5cm] (ccbox) at (0,-7.6) {%
+  {\small\bfseries\color{gray600}%
+    Cross-cutting scalar fields — present on \emph{all} entry types}\\[4pt]
+  {\footnotesize\ttfamily
+    hereinafter\enspace
+    archival\enspace
+    url\enspace
+    archival\_method\enspace
+    accessed\_via\enspace
+    related\_authority\enspace
+    database\_citations\\[1pt]
+    \hspace{5pt}tribal\_citation\enspace
+    language\enspace
+    name\_translation\enspace
+    org\_doc\_symbol\enspace
+    org\_sales\_number}\\[2pt]
+  {\scriptsize\color{gray600}\itshape
+    \texttt{forthcoming} applies only to R15 and R16 entry types}};
+
+%% ── Aliases (right, dashed border) ─────────────────────────────────
+\node[aliasbox=12.5cm] (aliasbox) at (21.3,-7.6) {%
+  {\small\bfseries\color{gray600}%
+    Aliases — parse-time resolution, no distinct schema}\\[4pt]
+  {\footnotesize
+    {\itshape\ttfamily @regulatorycomment}
+      $\to$ {\ttfamily @correspondence}
+      {\scriptsize\ttfamily (doctype=letter, url=filing URL)}\\[3pt]
+    {\itshape\ttfamily @agencypublication}
+      $\to$ {\ttfamily @book}
+      {\scriptsize\ttfamily (institutional author mandatory)}\\[3pt]
+    {\itshape\ttfamily @tribalresolution}
+      $\to$ {\ttfamily @bill}
+      {\scriptsize\ttfamily (level=tribal)}}};
+
+%% ── Cross-cutting compound types (full width) ──────────────────────
+\node[ctbox=33.8cm] (ctbox) at (0,-10.3) {%
+  {\small\bfseries\color{blue600}%
+    Cross-cutting compound types — referenced across multiple entry types}\\[4pt]
+  {\footnotesize\sffamily\itshape
+    Author $\cdot$ Individual $\cdot$ Institution $\cdot$ Relation
+    $\cdot$ Title $\cdot$ Date $\cdot$ Date3 $\cdot$ TreatyDate
+    $\cdot$ Locator $\cdot$ AccessedVia $\cdot$ RelatedAuthority
+    $\cdot$ DatabaseCitation $\cdot$ ReporterCitation
+    $\cdot$ StatuteCitation $\cdot$ RegulationCitation
+    $\cdot$ Parties $\cdot$ Party $\cdot$ Jurisdiction
+    $\cdot$ AlternativeName $\cdot$ Series $\cdot$ ArchivalLocation
+    $\cdot$ BillVersion $\cdot$ SectionHistory $\cdot$ Opinion}};
+
+\end{tikzpicture}
+\end{document}
