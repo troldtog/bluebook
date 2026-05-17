@@ -211,5 +211,75 @@ host is a fragment or a full work entry.
 | EP — episodic series | **probably not a relation** | no first_page; series reference field on work entry |
 | DSU — structural component | **no** — different character | identity-describing, not access-necessary; needs @StructuralComponent |
 
-The general relation type covers G, C5, C9, and I (as a connector variant).
+The general relation type covers G, C5, and C9.
 F, EP, and DSU require separate treatment.
+
+---
+
+## `@WillBePublishedIn` (working name)
+
+Prospective counterpart to the unnamed G/C5 relation. Records that a
+work is anticipated to appear in a given host but has not yet been
+paginated there. Covers R17.3 forthcoming publications, L1c session-law
+to anticipated U.S.C. location, R1b Fed. Reg. to anticipated C.F.R.
+location, R2 proposed rules, A16 slip opinions, and S2 looseleaf to
+anticipated bound form — all are the same forward-pointer structure.
+
+**BoundLocator edge case.** `first_page` is structurally absent for
+every instance of this type: the work has not yet been paginated within
+the host. This is not an unknown value — it is inherently unavailable
+at BIB time. The full UnboundLocator template-resolution cycle does not
+apply. Volume is carried as a plain string when already assigned; the
+BoundLocator slot machinery is bypassed entirely for this type.
+
+```
+workId:           key     MANDATORY -- the forthcoming work;
+                                         aliases BaseRelation.source
+
+hostId:           key     MANDATORY -- the anticipated publication host;
+                                         journal fragment, reporter fragment,
+                                         code fragment, or full work entry;
+                                         aliases BaseRelation.target
+
+volume:           string  OPTIONAL  -- volume number when already assigned;
+                                         omit when not yet available per R17.3;
+                                         stored as plain string — BoundLocator
+                                         slot machinery does not apply
+
+forthcoming_date: Date    OPTIONAL  -- anticipated publication date; month +
+                                         year when known, year alone when not;
+                                         rendered as "forthcoming [Month Year]"
+                                         in the date parenthetical per R17.3
+```
+
+The "forthcoming" marker in the date parenthetical is a rendering
+consequence of the relation type, not a stored field.
+
+---
+
+## `@EmulatedVia`
+
+Records that a software work runs via an emulator on a non-native
+platform. The emulated software is the primary citation target; the
+emulator is the access pathway. Both endpoints are constrained to
+`@software` entries. The only confirmed relation type in the schema
+where an edge carries a mandatory attribute field.
+
+Platform belongs to the emulation event, not to either software entry:
+the same emulator emulating the same title on a different platform is
+the same two endpoints with a different platform attribute.
+
+```
+workId:      @software key  MANDATORY -- the emulated software;
+                                           aliases BaseRelation.source
+
+emulatorId:  @software key  MANDATORY -- the emulator; constrained to
+                                           @software; aliases
+                                           BaseRelation.target
+
+platform:    string         MANDATORY -- host platform on which the
+                                           emulation runs; e.g.,
+                                           "MacOS", "Windows"; property
+                                           of the emulation event, not
+                                           of either software entry
+```

@@ -228,6 +228,13 @@ UnboundLocator is an open question; see §Open Questions.
 and recognized by the renderer without explicit declaration in a fragment
 or work entry. The renderer resolves these by scheme name alone.
 
+`manuscript` is a required addition to this registry. Unpublished and
+forthcoming works (R17.3) use manuscript page numbers as their pincite
+scheme; this scheme must survive into forthcoming-publication contexts so
+that `(manuscript at N)` surfaces alongside `(forthcoming [date])` when
+a pincite is needed. The WorkLocatorScheme open question below governs
+how the declaration is represented on the work entry.
+
 ### Renderer-internal locators
 
 Partially bound and fully bound locators are renderer-internal constructs.
