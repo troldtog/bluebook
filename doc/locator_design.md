@@ -185,6 +185,34 @@ The BoundLocator on a relation edge is a bib-file artifact that enables the
 transition from unbound to partially bound. It is not itself a partially
 bound locator — it is the edge's contribution to that transition.
 
+### Granularity ordering within partially bound locators
+
+For locator schemes with a granularity hierarchy (title → section →
+subsection → paragraph; statute → subdivision), slot filling is
+monotonically top-down. If a slot at granularity level N is present, all
+slots at levels 1 through N−1 must also be present.
+
+Practically: a BoundLocator may carry a title-level value without a
+section-level value, but never a section-level value without a title-level
+value. `26 U.S.C. ___` is a valid partially bound locator. `___ U.S.C. § 15`
+is structurally incoherent and does not occur.
+
+A partially bound locator of the form `26 U.S.C. ___` (title present,
+section absent) may arise from three distinct situations that are not
+distinguishable from the locator alone:
+
+- **Forthcoming**: section not yet assigned. Disambiguated by relation type
+  — a `@WillBePublishedIn` relation carries this form by definition.
+- **Scattered**: section definitionally absent because the codified material
+  is distributed across multiple sections. An assertion about the structure
+  of the codification, not a gap in knowledge. Disambiguated by a
+  `distribution` field on the hosting relation (see §@Codified subdivision
+  discussion in `temporal_lifecycle_relation_draft.md`), or by a future
+  `scattered` slot-value variant if locator-level expression is preferred.
+- **Bibliographer gap**: section not yet recorded. Indistinguishable from
+  scattered within the locator scheme alone; requires explicit relation-level
+  context to distinguish.
+
 ---
 
 ## Where Each Type Lives
