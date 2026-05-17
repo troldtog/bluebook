@@ -15,10 +15,11 @@ The `.bib` schema is the contract between the two halves and is the primary desi
 
 The `doc/` folder is authoritative. When schema or rendering questions arise, consult these documents before looking at code:
 
-- **`doc/entry_type_schema.md`** — the complete field-level schema for every entry type. Notation: `MANDATORY`, `OPTIONAL`, `COND`, `BIB`, `INVOKE`. This is the ground truth for what fields exist and what values they accept. Currently, however, under rennovation because the first draft was over-tangled in the ways it represented relations among citations.
+- **`doc/entry_type_schema.md`** — the complete field-level schema for every entry type. Notation: `MANDATORY`, `OPTIONAL`, `COND`, `BIB`, `INVOKE`. This is the ground truth for what fields exist and what values they accept. Currently under renovation because the first draft was over-tangled in the ways it represented relations among citations. The active renovation work lives in `doc/temporal_lifecycle_relation_draft.md`, `doc/authority_relation_schema_draft.md`, `doc/publication_location_relation_draft.md`, and `doc/locator_design.md`; consult these before `entry_type_schema.md` for any relation or locator question.
 - **`doc/architecture.tex`** — system architecture: TeX/Rust/LLM layer responsibilities, the two-stage LLM design (Stage 1 per-entry at bib-enrichment time; Stage 2 per-invocation at compile time), `.cbf` record design, and why the BibDesk replacement is intentionally kept minimal.
 - **`doc/banks/`** — worked citation examples organized by Bluebook rule chapter (R10–R23). Each file records inter-work relationship patterns, rendering edge cases, and cross-references. These are the empirical basis for schema decisions around the new @Relation types of the second entry type schema draft; consult before adding or modifying any field.
-- **`doc/impl_todo.md`** — open design decisions and prerequisites that gate downstream work. Check here before starting any implementation to avoid rework on unresolved design questions.
+- **`doc/impl_todo.md`** — open implementation prerequisites that gate downstream work. Check here before starting any implementation to avoid rework on unresolved engineering questions.
+- **`doc/Schema_ToDo.md`** — open schema design decisions that gate schema finalization. Parallel to `impl_todo.md` but for design-level questions. Check here before making schema decisions to avoid re-litigating resolved questions or acting on unresolved ones.
 - **`doc/reference/bluebook_22d_ed/`** — full copy of the Bluebook 22nd edition. The primary source for all rendering and schema decisions.
 
 ## Schema Design Principles
