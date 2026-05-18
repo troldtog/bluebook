@@ -164,3 +164,53 @@ the resolution for reference.
   `platform` is a property of the emulation event, not of either endpoint;
   same emulator + same title + different platform = same two endpoints with
   different attribute value.
+
+---
+
+## Stripped fields without a drafted relation
+
+Gaps identified by cross-referencing `entry_type_schema_stripped.md` against
+the three relation drafts. Each item below was a per-entry field stripped
+during the source-relation redesign whose semantic content is not yet
+captured by any drafted relation type.
+
+- [ ] **[OPEN] Book review aboutness relation (R16 Pattern K).** Replaces
+  the stripped `@article.reviewed_work` field. The R15-16 bank
+  (`doc/banks/relation_examples_r15-16.md:396-450`) confirms a distinct
+  "reviewing" aboutness relation is required — not a reuse of any
+  derivation or containment type. Structurally parallel to `@HeardIn`
+  (which carries the K-aboutness for bills→hearings): keyed secondary
+  entity, directed edge from the reviewing piece to the reviewed work.
+  Source constrained to `@article` (and possibly `@magazine`,
+  `@newspaper`); target unconstrained but typically `@book`. The "Book
+  Note" designation prefix (Pattern K2) needs a home — functions like
+  the section-type label on `@namedpart`. Suppression when the reviewed
+  work is named in the article title is INVOKE judgment, not a schema
+  field.
+
+- [ ] **[OPEN] Bankruptcy adversary-to-parent case relation.** Replaces
+  the stripped `@case.bankruptcy_parent` field. The R10 bank
+  (`doc/banks/relation_examples_r10.md:42-46`) confirms this is a
+  relation to a *different* case — distinct from the C1 dual-name
+  pattern (which is a single-entry dual-identifier issue). Not covered
+  by `@CaseHistory` (procedural chain — appeal/reversal/cert) and not
+  covered by `@Treatment` (independent later-authority engagement). The
+  shape is structural containment: an adversary proceeding formally
+  embedded within a parent nonadversary case. Both endpoints
+  constrained to `@case`. Open whether this generalizes to other forms
+  of case-within-case embedding or remains bankruptcy-specific.
+
+- [ ] **[OPEN] Filing-within-proceeding relation.** Replaces the
+  stripped `@courtfiling.case_key` field, and the structurally
+  identical string-field arrangement currently on `@courtpaper`. The
+  R23 bank (`doc/banks/relation_examples_r23.md:239-246, 390-395`)
+  reaches the sharpest rule-text confirmation that this relation is
+  genuinely directed and key-bearing, and prescribes a single typed
+  edge type shared across both entry types with rendering parameterized
+  by court tier (SCOTUS/federal → docket-primary, reporter suppressed;
+  other courts → reporter-primary per R10.4, docket as fallback).
+  `@adminproceeding`'s tribunal + case_number string fields are noted
+  as the same structural gap and may be subsumed by the same relation
+  type with the tribunal end carrying an `@admincase` or agency
+  reference. Source constrained to `@courtfiling` | `@courtpaper`
+  (| `@adminproceeding`); target a parent `@case` (| `@admincase`).
