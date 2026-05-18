@@ -81,6 +81,12 @@ relation and is absent in those cases.
                                            of [title]" in place of a section
                                            number; scattered_titles withheld
                                            pending a concrete example
+
+  amended:        bool      OPTIONAL  -- when true, forward connector is "codified
+                                           as amended at"; when absent or false,
+                                           connector is "codified at"; BIB judgment:
+                                           whether the current codified text reflects
+                                           amendments not present in the session law
 ```
 
 `positive_law` has been removed from this relation. It is a property of the
@@ -121,15 +127,13 @@ INVOKE decision.
 `currentId` is the primary citation target; renderer emits "originally enacted as"
 with the `priorId` citation.
 
-### Open questions
+### Closure — forward connector
 
-**[OPEN] "Codified as amended at" vs. "codified at."** The "as amended" qualifier
-acknowledges that the codified text may reflect subsequent amendments not present
-in the session law. Whether to always use "codified as amended at" or to distinguish
-"codified at" (session law and code text substantially identical) from "codified as
-amended at" (text diverged through subsequent amendment) as separate connector
-strings is a rendering decision not yet made. Previously tied to the `positive_law`
-and `status` fields; now decoupled since both have been removed from this relation.
+**[CLOSED] "Codified as amended at" vs. "codified at."** "As amended" is a factual
+assertion, not a hedge: it asserts that the current codified text differs from the
+session law text due to subsequent amendment. "Codified at" asserts congruence. Both
+are valid forms; the choice is a BIB judgment. Encoded as `amended: bool OPTIONAL`
+on the relation: absent or false → "codified at"; true → "codified as amended at."
 
 ---
 
@@ -359,14 +363,37 @@ the primary use case for the base-entry-as-primary-citation direction.
 
 ---
 
-## `@PhotoReprint` (status: open)
+## `@PhotoReprint`
 
-Possible pre-boiled subtype of `@Edition` for photoduplicated reprints, analogous
-to `@Translation`. Would validate that `edition` carries the standard format
-descriptor and potentially constrain `publisher` and `editors` as inapplicable.
-The case for a named subtype is weaker than for `@Translation` — the schema-level
-validation value is lower and the rendering difference from plain `@Edition` is
-minimal. Not drafted until the need is confirmed in practice.
+Pre-boiled subtype of `@Edition` for photoduplicated reprints. The type name
+is the photoreprint assertion; the renderer emits "photo. reprt." from the
+type, not from a stored field. `publisher` and `editors` are absent by
+constraint — photoduplication introduces neither. `date` is the only
+meaningful delta over `baseId` and is mandatory.
+
+```
+@PhotoReprint:
+  -- inherits all @Edition fields, with the following constraint changes:
+
+  date:        Date      MANDATORY -- reprint date; the defining publication
+                                        fact; parse-time error if absent
+
+  edition:     string    ABSENT    -- type name supplies the descriptor;
+                                        parse-time error if present
+
+  publisher:   string    ABSENT    -- no distinct publisher; parse-time
+                                        error if present
+
+  editors:     Author[]  ABSENT    -- no editorial apparatus; parse-time
+                                        error if present
+```
+
+### Canonical instance
+
+> Paul W. Gates, History of Public Land Law Development 1 (photo. reprt. 1979) (1968).
+
+`baseId`: Gates root entry; `date`: 1979. Root entry `date` supplies the
+trailing `(1968)`.
 
 ---
 

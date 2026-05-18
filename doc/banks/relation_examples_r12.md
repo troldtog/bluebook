@@ -337,8 +337,10 @@ former asserts historical substantive continuity across a
 recodification that may have altered text, structure, or both. Both
 connectors occupy the reverse-L1 citation position but encode
 different claims about the nature of the historical relationship.
-Whether the schema needs to distinguish them as separate typed edge
-values or as a flag on the reverse-L1 edge is an open design question.
+This is a specific instance of the open connector-string relation tracked
+in `Schema_ToDo.md`: a `BaseRelation` subtype with bibliographer-supplied
+`connector: string`, of which "corresponds to" is the conventional phrase
+for approximate historical lineage across a recodification boundary.
 
 ---
 
@@ -471,20 +473,18 @@ representable.
 
 ---
 
-## Observation — U.L.A. as access record for uniform acts (R12.9.4)
+## Observation — U.L.A. as `@PublishedIn` for uniform acts (R12.9.4)
 
 > Unif. Adoption Act § 10, 9 U.L.A. 45 (1988).
 
 When a uniform act is cited to the Uniform Laws Annotated, the U.L.A.
-occupies the access record position — volume, page, year of
-publication — on the primary uniform act entry. The uniform act is
-the citation target; the U.L.A. is a named compilation locating it,
-parallel to a database or reporter as access pathway. The U.L.A.
-citation is closer to L3b (reprinted in) than to L1 (codification):
-the U.L.A. reproduces the uniform act text verbatim rather than
-deriving a codified operative form from it. Whether it warrants its
-own access record subtype or folds into the existing J-type
-infrastructure is a design question for the redesign stage.
+is the publication venue, not an access record. The uniform act is the
+piece; the U.L.A. compilation is the host; volume (9) and first page (45)
+are edge-level data on a `@PublishedIn` relation. Removing the U.L.A.
+reference leaves the citation incomplete — it is constitutive of standard
+Bluebook form, not supplementary to it. The earlier characterization of
+this as an "access record" was incorrect; it is structurally and
+semantically identical to a case in a reporter or an article in a journal.
 
 ---
 
@@ -575,5 +575,5 @@ specific cited provision.
 
 **"Corresponds to" note.** Semantically weaker than "originally
 enacted as" — approximate historical lineage across a recodification
-boundary, not direct derivation. Whether this warrants a distinct edge
-type or a flag on the reverse-L1 edge is deferred.
+boundary, not direct derivation. This is a specific instance of the open connector-string relation
+tracked in `Schema_ToDo.md`.

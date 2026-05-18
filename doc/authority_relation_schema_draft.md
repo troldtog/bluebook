@@ -395,10 +395,17 @@ AccessCurrency:
 
 ## `@AccessedVia`
 
-Records an access pathway to a primary entry — the database, platform,
-or URL through which a work is retrieved. Multiple `@AccessedVia`
-entries may exist for a single primary entry, one per access pathway;
-each is a standalone relation entry inheriting from `BaseRelation`.
+Records a retrieval pathway to a primary entry — the named database or
+primary URL through which a work is accessed. Covers J1 (named repository
++ document identifier: Westlaw, LexisNexis, DIALOG, etc.) and J2 (primary
+URL). Multiple `@AccessedVia` entries may exist for a single primary entry,
+one per retrieval pathway; each is a standalone relation entry inheriting
+from `BaseRelation`.
+
+Scope is strictly retrieval: the primary entry is fully citable by its
+publication record without any `@AccessedVia` edge. Archival and
+preservation records (J3 perma.cc/DOI, J4 "on file with" custodians) are
+a distinct relation type; see `Schema_ToDo.md`.
 
 `source` names the accessed work. `target` is the platform fragment
 key when the platform carries metadata warranting a named fragment;
@@ -480,12 +487,32 @@ hostId:     key       MANDATORY -- the host container; always a full
                                      citable in its own right;
                                      aliases BaseRelation.target
 
-first_page: Locator   OPTIONAL  -- first page of the piece within the
-                                     host; edge-level datum; expected
-                                     whenever the host is paginated;
+first_page: BoundLocator OPTIONAL -- first page of the piece within the
+                                     host; edge-level datum; scheme: "page";
+                                     expected whenever the host is paginated;
                                      belongs on this relation, not on
                                      either endpoint entry
 ```
+
+### Canonical instances
+
+**Anthology / legislative history compilation:** the standard case. `workId`
+is the reprinted piece; `hostId` is the compilation; `first_page` locates the
+piece within the host.
+
+**Microform reproduction (R18.5):** "microformed on" is the connector; the
+Bluebook explicitly routes microform citations through R1.6 (related authority),
+the same framework as `@ReprintedIn`. `hostId` is the microform collection
+entry; `first_page` carries the fiche or document identifier (e.g.,
+`Fiche 143`, `CIS No. 89-H523-17`) as a Locator with scheme `fiche_id` or
+`collection_id`. The microform publisher appears on the host entry, not on
+the relation edge.
+
+> Cal. Code Regs. tit. 26, § 23-2631(g) (Barclay's 1990), microformed on
+> Cal. Code of Reg. 1990 Revised Format, Fiche 143 (Univ. Microforms Int'l).
+
+`workId`: Cal. Code Regs. entry; `hostId`: microform collection entry;
+`first_page`: Fiche 143.
 
 ---
 
@@ -519,4 +546,146 @@ url:          string  OPTIONAL  -- URL to the reproduced work;
                                      (Founders Online, Cambridge Works
                                      Online); absent for physical
                                      (Huntington Graphics poster)
+```
+
+---
+
+## `@HeardIn`
+
+Records the K-type aboutness relation between a bill and the congressional
+hearing at which it was considered. Multiple `@HeardIn` entries express the
+one-to-many structure naturally: one entry per bill-hearing pair, all sharing
+the same `hearingId`.
+
+The optional `first_page` locator doubles as the M1 access-aid parallel
+citation (R13.2(a)), where the hearing print is cited to help the reader
+locate the bill text. M1 is thereby resolved as a peer relation rather than
+J-type subordination: both endpoints are independently keyed, and the locator
+is an edge-level datum rather than a field on the bill entry. When
+`first_page` is absent the entry expresses pure K aboutness (R13.3); when
+present it additionally serves as the M1 parallel citation.
+
+```
+billId:     @bill | @statute key   MANDATORY  -- the bill under consideration;
+                                                   aliases BaseRelation.source
+
+hearingId:  @hearing key           MANDATORY  -- the hearing at which it was
+                                                   considered; aliases
+                                                   BaseRelation.target
+
+first_page: BoundLocator           OPTIONAL   -- first page of bill text within
+                                                   the hearing print; edge-level
+                                                   datum; scheme: "page"; present
+                                                   for M1 parallel citation use
+                                                   (R13.2(a)); absent for pure K
+                                                   aboutness use (R13.3)
+```
+
+---
+
+## `@ArchivedAt`
+
+Records physical custody of a unique object — the "on file with" parenthetical
+across its full range of specificity, from "on file with author" to the complete
+R23.6 three-component institutional hierarchy. Multiple `@ArchivedAt` entries
+may exist for the same work when multiple custody records are relevant (e.g.,
+an original held by one institution and a copy by another).
+
+The custodian field records only current physical responsibility, never a
+possessor or previous owner (R23.11). The distinction between creator,
+possessor, and custodian is confirmed by R23.11: creator goes in the
+author/creator field; possessor goes in a title string or explanatory
+parenthetical; custodian goes here and nowhere else.
+
+```
+workId:     key     MANDATORY  -- the archived work;
+                                    aliases BaseRelation.source
+
+custodian:  string  MANDATORY  -- institution or person with current physical
+                                    responsibility; abbreviated per T6/T7/T10/T13
+                                    for institutions; sentinel value "author" for
+                                    "on file with author" (citing author holds a
+                                    copy); never a possessor or former owner
+
+collection: string  OPTIONAL   -- principal archive name and subcollections,
+                                    largest to smallest, comma-separated;
+                                    present only for formally organized
+                                    institutional archives; absent for simple
+                                    "on file with [institution]" cases;
+                                    e.g., "Beinecke Rare Book & Manuscript
+                                    Library Repository, Abraham Lincoln
+                                    Collection"
+
+location:   string  OPTIONAL   -- filing location within the archive: box/folder
+                                    for paper, reel for microfiche, record group
+                                    number, or URL when the archive exists only
+                                    online (R23.8 Chronicling America case);
+                                    freeform; no fixed scheme; call numbers only
+                                    when sole available categorization; present
+                                    only when collection is present
+```
+
+---
+
+## `@PreservedAt`
+
+Records a digital persistence guarantee for a work — a permalink, DOI, or
+other stable identifier asserting that the work will remain accessible.
+Multiple `@PreservedAt` entries are valid when a work carries more than one
+preservation guarantee (e.g., both a DOI and a Perma.cc URL simultaneously).
+
+Anticipated primarily for `@online` entries. Not structurally constrained to
+primary work entries — may target `@AccessedVia` entries when the URL being
+preserved lives on an access record rather than the work entry itself, though
+this is not the primary anticipated use.
+
+```
+workId:  key     MANDATORY  -- the work being preserved; typically an @online
+                                  entry; aliases BaseRelation.source
+
+scheme:  enum    MANDATORY
+           perma_cc     -- bracketed permalink; renders as [https://perma.cc/...]
+                              after the primary URL
+           doi           -- Digital Object Identifier
+           web_archive   -- e.g., Wayback Machine
+           other         -- bibliographer-supplied; requires label field
+
+label:   string  COND      -- mandatory when scheme = other; bibliographer-supplied
+                                  scheme name; used by renderer in place of a
+                                  scheme-derived label
+
+value:   string  MANDATORY  -- the URL or identifier value
+```
+
+---
+
+## `@StatuteRelatesTo`
+
+Records an open-ended relation from a statute to any other keyed work,
+expressed via a bibliographer-supplied connector phrase. Covers the cases
+R12.7.4 and R12.8 leave explicitly open — connector phrases that do not
+fit any closed typed relation (`@Codified`, `@Repealed`, `@Amended`,
+`@InvalidatedBy`, etc.). The source constraint is encoded in the type name:
+only R12 entry types may carry this relation.
+
+Purely descriptive R12.8 parentheticals with no secondary work ("requiring
+agencies to publish notice of proposed rulemaking") are not instances of
+this type — they are annotation fields on the statute entry itself.
+`@StatuteRelatesTo` only applies when the parenthetical references another
+independently keyed work.
+
+```
+sourceId:  key     MANDATORY  -- the statute carrying the parenthetical;
+                                    constrained to @statute, @bill, @rule,
+                                    @modelcode, @ethicsopinion; schema error
+                                    if key resolves to any other entry type;
+                                    aliases BaseRelation.source
+
+targetId:  key     MANDATORY  -- the related work; unconstrained entry type;
+                                    aliases BaseRelation.target
+
+connector: string  MANDATORY  -- bibliographer-supplied connector phrase as
+                                    rendered in citation output; e.g.,
+                                    "corresponds to", "implementing",
+                                    "consistent with"
 ```

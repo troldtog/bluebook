@@ -220,11 +220,14 @@ distinguishable from the locator alone:
 ### BoundLocator
 
 On access and containment relation edges. Each edge that contributes slot
-values to a fragment's UnboundLocator carries a BoundLocator declaring
-which scheme it targets and what `edge_datum` values it supplies.
+values to a target's UnboundLocator — whether that target is a fragment
+(reporter, journal, jurisdiction) or a work entry — carries a BoundLocator
+declaring which scheme it targets and what `edge_datum` values it supplies.
 
-Examples: volume and first_page on an article-to-journal containment edge;
-volume, first_page, and report_number on a case-to-service access edge.
+Examples: volume and first_page on an article-to-journal containment edge
+(fragment target); volume, first_page, and report_number on a case-to-service
+access edge (fragment target); first_page on a `@HeardIn` edge (work entry
+target — pairs with `@hearing`'s page-scheme UnboundLocator).
 
 BoundLocators are not general-purpose fields on work entry types. A work
 entry field that happens to be a locator value (e.g., the first-pass
@@ -245,11 +248,29 @@ for jurisdictions that have adopted such a scheme. All slots are either
 jurisdiction fragment's UnboundLocator is resolved via the case's
 jurisdiction reference directly.
 
-**On work entries** — for works with canonical pincite schemes that survive
-collection context (Bekker numbers, chapter:verse, act_scene_line). All
-slots are `invoke_time`; `survives: true`. Whether this is a full
-UnboundLocator struct or a thin reference to a system-registered canonical
-UnboundLocator is an open question; see §Open Questions.
+**On work entries (TextLocator tier)** — for works with canonical pincite
+schemes that survive collection context (Bekker numbers, chapter:verse,
+act_scene_line). All slots are `invoke_time`; `survives: true`. Whether
+this is a full UnboundLocator struct or a thin reference to a
+system-registered canonical UnboundLocator is an open question; see
+§Open Questions.
+
+**On work entries (WorkLocator tier — named-part pagination zones)** —
+work entries that host independently citable named parts with distinct
+pagination may carry additional UnboundLocators describing those pagination
+zones. Canonical case: a `@book` with roman-numeral front matter carries
+a roman UnboundLocator alongside the default arabic one; the `@namedpart`
+entry's BoundLocator resolves against the scheme-matching UnboundLocator
+on the host.
+
+**Scheme uniqueness invariant (work entries)**: no work entry declares two
+UnboundLocators with the same scheme. A book may carry both `page` (arabic
+main text) and `roman` (front matter), but not two `page` UnboundLocators.
+The BoundLocator's `scheme` field is therefore a sufficient selector on
+work entries — no additional template-selecting metadata is needed. This
+contrasts with reporter and journal fragments, where multiple UnboundLocators
+sharing a base scheme may require template-selecting metadata (series
+renumbering, `single_case_volumes`) to disambiguate.
 
 **In the canonical scheme registry** — `act_scene_line`, `chapter_verse`,
 `bekker` — UnboundLocators whose slot structure is defined by the system

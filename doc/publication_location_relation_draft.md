@@ -1,9 +1,15 @@
-# Publication / Location Relation — Working Draft
+# `@PublishedIn` — Working Draft
 
-The relation type name is deliberately withheld pending resolution of the
-containment-vs-access framing question documented below. This draft records
-what is known about the structural shape of the relation and where it does
-and does not extend across the confirmed containment and access patterns.
+This relation type records the work's place in the published record: the
+host in which the work appears and through which it is located in standard
+citation form. The distinguishing criterion from `@AccessedVia` is
+constitutive vs. supplementary: removing a `@PublishedIn` edge leaves the
+primary entry without a complete standard-form citation; removing an
+`@AccessedVia` edge leaves it citable by its publication record alone.
+
+For print sources the publication venue and access pathway coincide — a
+case in a reporter is both published there and accessed there — and
+`@PublishedIn` covers both aspects without requiring a principled separation.
 
 ---
 
@@ -26,18 +32,18 @@ fire when the target is a `@newspaper` entry that does not.
 
 ---
 
-## Open: containment or access?
+## Resolved: containment-vs-access framing
 
-The pattern banks put C5 in **Access Machinery** on the reasoning that a case
-has independent legal identity — the reporter locates it but does not
-constitute it. The observation that a `@case`-to-`@Reporter` edge is
-structurally identical to a `@article`-to-journal edge (Pattern G, **Part-
-Whole / Containment**) suggests both could be the same relation type, with the
-target's type carrying the semantic distinction.
+The pattern banks put C5 in Access Machinery on the reasoning that a case has
+independent legal identity. But the same is true of an article — a journal
+does not constitute an article any more than a reporter constitutes a case.
+"Independent identity of the piece" does not distinguish C5 from G.
 
-Whether C5 is access or containment affects what other relation types it
-unifies with and what the struct is named. This question is deferred until the
-containment patterns are worked through below.
+The real distinction is constitutive vs. supplementary (see header). A
+reporter citation is `@PublishedIn` because it constitutes the case's place
+in the citable record — not because the case is "contained" in the reporter
+in any philosophical sense. For print sources, publication and access are the
+same fact and do not need to be separated.
 
 ---
 
@@ -89,6 +95,12 @@ on the other; rendering is date-parenthetical, not pincite-into-host.
 
 ---
 
+### Pattern F — resolved: `@Supplements` and `@supplement`
+
+See `@Supplements` and `@supplement` entries below.
+
+---
+
 ### Pattern I — Named functional section with distinct authorship
 
 Introduction, Preface, Foreword — functional designations, not titles. The
@@ -122,13 +134,12 @@ Episode belongs to a named series. `Strict Scrutiny: The Legality of...`;
 varies by entry type: colon-prefixed title for `@audio`, comma-separated for
 `@online`, small-caps series name for `@tvseries`.
 
-**Verdict: probably not a relation.** No `first_page` edge datum — the series
-does not paginate its episodes. The series membership appears to be a field
-on the work entry pointing to a series name or entry, not an edge carrying
-locator data. The varied rendering conventions are properties of the work
-entry type, not of a relation. Whether EP warrants a thin `series_key`
-reference field or is handled entirely by a `series_title` string on the
-work entry is open, but it does not fit the located-in shape.
+**Verdict: not a relation.** No `first_page` edge datum; the series does not
+paginate its episodes; rendering conventions are properties of the work entry
+type. Confirmed as a field-level concern on the entry type — `series_title`
+string or similar — not a schema relation. May re-emerge as a named fragment
+type (`SeriesFragment` or similar) in a post-first-pass schema revision if
+concrete cross-entry series identity needs arise, but not tracked until then.
 
 ---
 
@@ -157,8 +168,8 @@ Name is TBD pending resolution of the containment-vs-access framing. The
 struct follows `BaseRelation` conventions from `authority_relation_schema_draft.md`.
 
 ```
-@[ContainedIn / PublishedIn — name TBD]:
-  workId:   key           MANDATORY -- the piece or work being contained;
+@PublishedIn:
+  workId:   key           MANDATORY -- the piece or work being published;
                                          aliases BaseRelation.source;
                                          any entry type
 
@@ -200,56 +211,61 @@ host is a fragment or a full work entry.
 
 ## Summary
 
-| Pattern | Fits G/C5 shape? | Notes |
+| Pattern | Fits `@PublishedIn`? | Notes |
 |---------|-----------------|-------|
 | G — piece in host | **yes** — primary definition | first_page on edge; "in"/"on" connector |
 | C5 — case in reporter | **yes** — structurally identical to G | target type carries court/jurisdiction metadata and T1 tier |
 | C9 — case in newspaper | **yes** — same as C5, lowest T1 tier | folds into C5 per pattern_buckets.md |
+| U.L.A. — uniform act in compilation | **yes** | volume + first_page on edge; constitutive of standard Bluebook form; previously miscategorized as access record in r12 bank |
 | A — multivolume | **no** — already resolved | volume is work-identity field, not edge datum |
 | F — supplement | **no** — different shape | temporal extension; no first_page; needs @Supplements/@Extends |
 | I — named section | **no** — different semantic character | host is the subject of the piece, not merely its container; closer to K (aboutness); needs engagement-family type |
-| EP — episodic series | **probably not a relation** | no first_page; series reference field on work entry |
+| EP — episodic series | **not a relation** | series_title field on work entry; may resurface post-first-pass as SeriesFragment |
 | DSU — structural component | **no** — different character | identity-describing, not access-necessary; needs @StructuralComponent |
 
-The general relation type covers G, C5, and C9.
+`@PublishedIn` covers G, C5, C9, and U.L.A.
 F, EP, and DSU require separate treatment.
 
 ---
 
-## `@WillBePublishedIn` (working name)
+## `@WillBePublishedIn`
 
-Prospective counterpart to the unnamed G/C5 relation. Records that a
-work is anticipated to appear in a given host but has not yet been
-paginated there. Covers R17.3 forthcoming publications, L1c session-law
-to anticipated U.S.C. location, R1b Fed. Reg. to anticipated C.F.R.
+Prospective counterpart to `@PublishedIn`. Records that a work is
+anticipated to appear in a given host but has not yet been paginated
+there. Covers R17.3 forthcoming publications, L1c session-law to
+anticipated U.S.C. location, R1b Fed. Reg. to anticipated C.F.R.
 location, R2 proposed rules, A16 slip opinions, and S2 looseleaf to
 anticipated bound form — all are the same forward-pointer structure.
 
-**BoundLocator edge case.** `first_page` is structurally absent for
-every instance of this type: the work has not yet been paginated within
-the host. This is not an unknown value — it is inherently unavailable
-at BIB time. The full UnboundLocator template-resolution cycle does not
-apply. Volume is carried as a plain string when already assigned; the
-BoundLocator slot machinery is bypassed entirely for this type.
+**Partial BoundLocator.** The locator for this relation type is always
+incomplete at BIB time: `first_page` is structurally unavailable until
+the work is paginated; `volume` may or may not be known. The BoundLocator
+machinery is retained — structure and slot typing are preserved — but
+completeness validation is relaxed. A locator carrying only `volume`
+(no `first_page`) is valid for this type; a locator carrying neither is
+expressed by omitting the field entirely. The granularity ordering rule
+still holds: `volume` may be present without `first_page`, but not
+the reverse.
 
 ```
-workId:           key     MANDATORY -- the forthcoming work;
-                                         aliases BaseRelation.source
+workId:           key          MANDATORY -- the forthcoming work;
+                                              aliases BaseRelation.source
 
-hostId:           key     MANDATORY -- the anticipated publication host;
-                                         journal fragment, reporter fragment,
-                                         code fragment, or full work entry;
-                                         aliases BaseRelation.target
+hostId:           key          MANDATORY -- the anticipated publication host;
+                                              journal fragment, reporter fragment,
+                                              code fragment, or full work entry;
+                                              aliases BaseRelation.target
 
-volume:           string  OPTIONAL  -- volume number when already assigned;
-                                         omit when not yet available per R17.3;
-                                         stored as plain string — BoundLocator
-                                         slot machinery does not apply
+locator:          BoundLocator OPTIONAL  -- partial locator; may carry volume
+                                              alone when assigned, or be absent
+                                              when neither volume nor first_page
+                                              is yet known; first_page slot absent
+                                              by definition for this relation type
 
-forthcoming_date: Date    OPTIONAL  -- anticipated publication date; month +
-                                         year when known, year alone when not;
-                                         rendered as "forthcoming [Month Year]"
-                                         in the date parenthetical per R17.3
+forthcoming_date: Date         OPTIONAL  -- anticipated publication date; month +
+                                              year when known, year alone when not;
+                                              rendered as "forthcoming [Month Year]"
+                                              in the date parenthetical per R17.3
 ```
 
 The "forthcoming" marker in the date parenthetical is a rendering
@@ -282,4 +298,171 @@ platform:    string         MANDATORY -- host platform on which the
                                            "MacOS", "Windows"; property
                                            of the emulation event, not
                                            of either software entry
+```
+
+---
+
+## `@supplement` entry type
+
+A thin delta record representing one issued supplement to a base work.
+Carries only the fields that distinguish this supplement from its base;
+all other display fields (title, author/editor, publisher, series) are
+inherited from the base work via the mandatory `@Supplements` relation.
+A `@supplement` entry cannot exist without an accompanying `@Supplements`
+relation pointing to its base.
+
+To be formally integrated into `entry_type_schema.md` when R15 renovation
+is reached. Primary anticipated use: legal treatises and practice guides.
+Base works of other types are not excluded but are unconfirmed.
+
+```
+date:      Date    MANDATORY  -- date of this supplement issue; typically
+                                    year only; renders as "Supp. [year]"
+                                    in the conjunctive date parenthetical
+
+sequence:  string  OPTIONAL   -- sequential identifier when multiple
+                                    supplements are issued in the same
+                                    year; e.g., "I", "II"; renders as
+                                    part of the "Supp." parenthetical:
+                                    "Supp. 1991 I", "Supp. 1992 II"
+```
+
+---
+
+## `@Supplements`
+
+Records the extension of a base work by a supplement. The supplement is
+the source; the base work is the target. The base work and supplement
+are both independently key-bearing and independently pincitable.
+
+Rendering: the base work's edition and date appear with the supplement's
+date in a conjunctive parenthetical — `(4th ed. 1993 & Supp. 1999)` —
+derived from the base entry's edition/date fields and the supplement
+entry's `date` field. The `&` connector and "Supp." marker are rendering
+behaviors of this relation type.
+
+`baseId` is unconstrained pending real-world schema exercise; primary
+anticipated target type is `@book`.
+
+```
+supplementId:  key  MANDATORY  -- the supplement entry (@supplement);
+                                     aliases BaseRelation.source
+
+baseId:        key  MANDATORY  -- the base work being extended;
+                                     unconstrained entry type pending
+                                     schema exercise; aliases
+                                     BaseRelation.target
+```
+
+---
+
+## `@namedpart` entry type
+
+An independently citable named section of a work whose authorship is
+distinct from the host work's authorship. Canonical cases: Introduction,
+Foreword, Preface. The same-author collapse rule — when section author
+equals work author, cite as a plain `@book` with a front-matter pincite —
+means every `@namedpart` entry has an author distinct from the host author
+by definition; no entry is needed for the collapsed case.
+
+The host is the *subject* of the named part, not merely its container.
+"Introduction to Jacobs" means the piece frames and engages with Jacobs;
+the "to" connector (rendering behavior of this entry type) makes this
+explicit. This distinguishes `@namedpart` from Pattern G (`@PublishedIn`)
+where the host is a physical container only.
+
+`section_title` is a freeform string — not an enum — because named sections
+carry full titles that distinguish parallel sections within the same work:
+"Preface to the First Edition" and "Preface to the Second Edition" by
+different authors in the same treatise are distinct citable pieces.
+
+`first_page` is a `BoundLocator` that resolves against the host entry's
+pagination-zone UnboundLocator matching the declared scheme. Most named
+parts begin in arabic main-text pages; front matter in roman numerals
+requires the host `@book` to declare a roman-scheme UnboundLocator.
+Scheme uniqueness on work entries (see `locator_design.md`) means
+`BoundLocator.scheme` is a sufficient selector — no additional disambiguation
+field needed.
+
+`workId` is the optional base-work backpointer for cases where `hostId`
+is an edition entry. The renderer pulls the base-work title from here
+rather than from the edition entry; absent when `hostId` already is the
+base work.
+
+"to" connector and the section title label are rendering behaviors of this
+entry type. To be formally integrated into `entry_type_schema.md` when
+the relevant rule chapter is renovated.
+
+```
+@namedpart:
+  author:         Author        MANDATORY  -- section author; always distinct
+                                                from host work author by the
+                                                same-author collapse rule
+
+  section_title:  string        MANDATORY  -- title as it appears in the work;
+                                                e.g., "Introduction", "Foreword",
+                                                "Preface to the First Edition";
+                                                freeform string, not an enum
+
+  hostId:         key           MANDATORY  -- the work or edition containing
+                                                this section; unconstrained
+                                                pending schema exercise
+
+  first_page:     BoundLocator  MANDATORY  -- locates the section within the
+                                                host; resolves against the
+                                                scheme-matching UnboundLocator
+                                                on the host entry; entry-level
+                                                datum, not a pincite slot
+
+  workId:         key           OPTIONAL   -- base work when hostId is an
+                                                edition entry; renderer pulls
+                                                base title from here
+```
+
+---
+
+## `@StructuralComponent`
+
+Records that an independently registered instrument's full citation form
+requires naming its structural position within a parent treaty or
+institutional architecture. The two facts are distinct: the component
+has its own access record (its own U.N.T.S. registration, separate from
+the parent's), and separately its legal identity includes an explicit
+structural position within the parent.
+
+Confirmed case: the DSU (Dispute Settlement Understanding) is registered
+at `1869 U.N.T.S. 401` independently of the Marrakesh Agreement
+(`1867 U.N.T.S. 154`), yet its full citation requires
+`Marrakesh Agreement..., Annex 2`. The `@PublishedIn` edge to the
+U.N.T.S. entry is separate; `@StructuralComponent` carries only the
+identity-asserting parent reference and designation.
+
+Short form (`DSU art. 3.7`) does not surface this relation — the
+hereinafter establishes independent citation identity and the structural
+position is not required once a short form is in play.
+
+**Rendering**: renderer pulls the parent's title from the `parentId`
+bib entry; the bibliographer does not maintain a redundant name string.
+Parent title and designation appear as a comma-separated continuation
+between the component's own date and its `@PublishedIn` access record:
+`..., Apr. 15, 1994, Marrakesh Agreement..., Annex 2, 1869 U.N.T.S. 401`.
+
+Both endpoints unconstrained pending schema exercise; primary confirmed
+case is international treaty instruments.
+
+```
+@StructuralComponent:
+  componentId:   key     MANDATORY  -- the independently registered instrument;
+                                        aliases BaseRelation.source
+
+  parentId:      key     MANDATORY  -- the treaty or instrument in whose
+                                        architecture the component holds a named
+                                        structural position; aliases
+                                        BaseRelation.target; unconstrained
+                                        pending schema exercise
+
+  designation:   string  MANDATORY  -- structural position label; e.g., "Annex 2",
+                                        "Annex 1A"; property of the pairing, not
+                                        of either endpoint alone; plain string,
+                                        no typing needed
 ```

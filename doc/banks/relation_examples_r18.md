@@ -14,8 +14,21 @@ pincite is a new Locator scheme, not a relation), R18.11.2(c) (payment
 software — software cited inline as medium of transaction, not as a
 keyed relational entity), and R18.11.3 (blockchain transactions and
 smart contracts — network, sender, receiver, and hash are all string
-or identifier fields on single entries). R18.4 through R18.6 are
-deferred pending further review.
+or identifier fields on single entries).
+
+R18.4 (electronic storage media — USB, CD-ROM, cloud storage) contains
+no inter-work relations; these are single-entry citations with J4-type
+custodian access infrastructure ("on file with").
+
+R18.5 (microform) resolves as a canonical instance of `@ReprintedIn`.
+The Bluebook explicitly routes microform citations through R1.6 (related
+authority); the microform collection is the host, the fiche or document
+identifier is the edge-level locator. See `authority_relation_schema_draft.md`.
+
+R18.6 (videographic media): films and TV series are covered by existing
+entry types (`@film`, `@tvseries`, `@onlinevideo`). Live streaming
+(`@livestream` commercial and noncommercial) has no current entry type
+and is deferred — YAGNI until a concrete citation need arises.
 
 ---
 
@@ -121,10 +134,11 @@ plain strings — a descriptive site title has no equivalent
 representation. Probably not a practical problem since descriptive
 titles are a page-level phenomenon, but noted.
 
-Open question: whether the flat fields are sufficient depends on
-whether the renderer ever needs to treat the site or subdivision as
-an independently referenceable entity (e.g., for a supra to the site
-rather than the page). Holding open.
+**Closed: flat fields sufficient.** The Bluebook never shows a site or
+subdivision cited as an independent target; in every example they are
+contextual labels for the page citation. Short-form machinery operates
+at the page level. `site_title` and `subdivision_title` as plain strings
+on `@online` are adequate.
 
 ---
 
@@ -289,63 +303,25 @@ model: directed containment from piece to host.
 > [https://perma.cc/FH25-T3K3] (reposted from CNN Politics,
 > @CNNPolitics).
 
-A repost is a redistribution of content originally posted by a
-different account. The repost entry is a first-class citation target:
-it participates in document-order citation sequencing and generates
-its own supra. The original post is acknowledged in a trailing
-parenthetical by name and handle.
+A repost is a standard `@socialmediapost` citation with a
+`reposted_from` field indicating the original poster. The Bluebook
+requires only a parenthetical containing the original poster's name
+and handle (R18.10.1(d)); no full citation to the original post is
+required.
 
-The pattern is a hybrid of H and C, but the two analogies attach to
-*different ends* of the same edge:
+**Schema resolution.** `reposted_from` is a field on `@socialmediapost`
+accepting either an inline string or a key:
 
-**The repost end behaves like H.** The repost is an independently
-citable event with its own identity — when, by whom, and on what
-platform the redistribution occurred are all bibliographically
-meaningful. It participates in the citation graph, generates its own
-supra, and is not merely access infrastructure or a derivation note
-on the original.
+- **Inline string** (e.g., `"CNN Politics, @CNNPolitics"`): attribution
+  only; the original post has no independent bib entry. Renders as
+  "(reposted from [string])".
+- **Key** to a `@socialmediapost` entry: the original post is
+  independently cited elsewhere in the document. The renderer derives
+  name and handle from the referenced entry.
 
-**The original end behaves like C.** The original is acknowledged as
-the prior source in a parenthetical; whether it is independently
-cited elsewhere in the document is a BIB judgment. At minimum the
-acknowledgment is string attribution (name and handle). At maximum
-the original is itself a supra-eligible citation target with its own
-graph node. The acknowledgment form does not change between these two
-cases; what varies is whether the original also participates in the
-citation graph.
-
-This makes the repost the first confirmed pattern where the source
-end of an edge always participates in the citation graph but the
-target end's participation is variable — unlike H proper, where both
-ends are key-bearing by definition, and unlike C, where the original
-never independently participates in the same citation.
-
-**Attribution parenthetical survives into short form.** The supra
-form preserves the attribution parenthetical:
-
-> @dril, supra note 12 (reposted from President Ranier Wolfcastle,
-> @potuhs).
-
-Most supra forms drop parenthetical details. Here the attribution is
-load-bearing: it is part of what makes the repost a distinct citation
-target from the original. The edge is not decorative — it is part of
-the cited object's identity, and the renderer must carry it through
-short-form resolution.
-
-**BIB judgment scope.** The bibliographer judges: (1) whether the
-original post warrants independent citation treatment anywhere in the
-document; (2) whether the repost's significance lies precisely in the
-identity of who redistributed what — in which case both ends are
-citation targets — or whether the attribution parenthetical is merely
-provenance notation. The citation form is the same in either case;
-the graph structure is not.
-
-**Notes.** The Bluebook establishes the minimum acknowledgment form
-only. The relational character of the repost edge is richer than that
-minimum implies, and the schema must accommodate the full range from
-string-only attribution to fully graph-participating original without
-requiring the bibliographer to choose a different entry type or
-citation form.
+The BIB judgment is simply whether the original post warrants its own
+bib entry. The rendered parenthetical form is identical in both cases;
+no separate relation entry is needed.
 
 ---
 
@@ -422,9 +398,8 @@ mandatory attributed qualifier to be fully specified.
 the access pathway is unambiguously a citable work in its own right.
 Whether the emulator is independently cited elsewhere in the document
 — and therefore whether it participates in the citation graph beyond
-its role as access pathway — is a BIB judgment of the same kind as
-W8's variable target-end participation. The emulation relation is
-always structured; the emulator's independent graph participation is
+its role as access pathway — is a BIB judgment. The emulation relation
+is always structured; the emulator's independent graph participation is
 not always required.
 
 ---
@@ -583,20 +558,16 @@ simultaneously. The access record structure must be a list.
 | W4 — URL-absent citation | — | primary work | — | — |
 | W5 — Aggregation page | — | aggregate page | aggregated items | no (unstructured) |
 | W7 — Image in publication | containment | image | host publication | yes (keyed) |
-| W8 — Repost | attribution/derivation | repost event | original post | variable (see note) |
+| W8 — Repost | field on entry | repost post | original poster | inline string or key (BIB judgment) |
 | W9 — Platform subdivision | access/location | post | named subdivision | no (infrastructure) |
 | W10 — Emulation | mediation | emulated software | emulator software | yes (keyed); platform is edge attribute |
 | Federated instance (E1/E2) | access/location | post | instance | no (infrastructure) |
 
-**W8 note — variable target participation.** The repost end of the
-W8 edge always participates in the citation graph. The original
-end's participation is a BIB judgment: at minimum string attribution
-(name and handle only); at maximum a fully graph-participating entry
-with its own supra. The attribution parenthetical is load-bearing
-and survives into the short form regardless of whether the original
-holds its own graph node. W8 is the only confirmed pattern where
-source-end graph participation is mandatory but target-end graph
-participation is variable.
+**W8 note — field, not relation.** W8 resolves as a `reposted_from`
+field on `@socialmediapost`, not a separate relation entry. The field
+accepts an inline string (name + handle) or a key to an independently
+cited `@socialmediapost` entry. The rendered parenthetical is identical
+in both cases.
 
 **W10 note — attributed edge.** W10 is the only confirmed pattern
 where the edge itself carries a mandatory attribute (platform). All

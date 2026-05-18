@@ -434,10 +434,11 @@ attributes. Here earlier tiers are discarded, not retained alongside
 the official reporter. The BIB record converges to a single access
 record at the end of the publication lifecycle.
 
-**Schema note.** Whether the provisional character of the slip opinion
-access record warrants a `provisional: bool` flag, or whether the
-temporal collapse is simply a bibliographer update obligation, is a
-design question deferred to the redesign stage.
+**Schema note.** No `provisional` flag is warranted. The temporal
+collapse is a bibliographer update obligation: the bib file reflects
+the current state of the citation at the time it is maintained. The
+renderer emits whatever access records are present; lifecycle management
+is out of scope for the schema.
 
 ---
 
@@ -618,15 +619,24 @@ specific examples of those patterns.
 
 ## Open items
 
-**`@regulatorycomment` alias gap** — deferred to relation model
-redesign stage. The alias's `to_party: the agency` field captures the
-filing destination but not the K-type aboutness relation to the
-proposed rule. Whether a structured key-bearing relation field is
-warranted depends on whether subsequent review surfaces examples with
-the proposed rule cited as a structured parallel entry. Currently only
-K2 title-embedded mode is confirmed.
+**`@regulatorycomment` alias gap** — closed. No structured field for
+the proposed rule is warranted. The only confirmed Bluebook form is K2
+title-embedded: the proposed rule is named in the comment letter's own
+title and the title field absorbs the reference. The Bluebook never
+requires the proposed rule to be cited as a separate structured element
+alongside the comment. This distinguishes `@regulatorycomment` from the
+`@hearing.bills` gap (R13), where the bill number is rendered as an
+independent structured element in the hearing citation.
 
-**Provisional access records** — deferred to redesign stage. Whether
-the temporal collapse rule (A16) warrants a `provisional: bool` flag
-on access records or is simply a bibliographer update obligation is a
-design question without further textual basis to resolve it here.
+Note: the Bluebook does not require the formal Federal Register title
+of the proposed rule — a descriptive identifier in the comment title
+suffices. The `title` field therefore carries double responsibility: the
+comment's own identity and the only pointer to the regulation in
+question. A title like "Comments of the National Wildlife Federation" is
+schema-valid but leaves the regulation unidentified. Stage 1 gap-surfacing
+should verify that the title contains enough to identify the regulation
+and prompt the bibliographer if it does not.
+
+**Provisional access records** — closed. No `provisional: bool` flag
+warranted; temporal collapse is a bibliographer update obligation.
+See A16 schema note above.
