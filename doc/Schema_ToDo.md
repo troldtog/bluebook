@@ -12,7 +12,7 @@ the resolution for reference.
 ## Relation types
 
 - [x] **[CLOSED] Open relation between work and relevant other work.**
-  Resolved as `@StatuteRelatesTo` in `authority_relation_schema_draft.md`.
+  Resolved as `@StatuteRelatesTo` in `relational_schema.md`.
   Source constrained to R12 entry types (`@statute`, `@bill`, `@rule`,
   `@modelcode`, `@ethicsopinion`); target unconstrained. `connector: string`
   MANDATORY is the bibliographer-supplied phrase. R12.8 descriptive
@@ -22,7 +22,7 @@ the resolution for reference.
 
 - [x] **[CLOSED] Subdivide `@Codified` into semantically distinct types.**
   Resolved as three distinct types fully drafted in
-  `temporal_lifecycle_relation_draft.md`: `@Codified` (session law →
+  `relational_schema.md`: `@Codified` (session law →
   operative code, both ends live), `@Superseded` (prior form →
   superseding form, prior no longer operative), `@RedesignatedSuccessor`
   (treaty provision → redesignated provision in successor instrument).
@@ -40,13 +40,13 @@ the resolution for reference.
   concept).
 
 - [x] **[CLOSED] `@PhotoReprint` named subtype.** Drafted in
-  `temporal_lifecycle_relation_draft.md`. Type name is the photoreprint
+  `relational_schema.md`. Type name is the photoreprint
   assertion; renderer emits "photo. reprt." from the type. `date` is the
   only mandatory delta over `baseId`; `edition`, `publisher`, and `editors`
   are absent by constraint.
 
 - [x] **[CLOSED] Archival/preservation relation (J3/J4).** Resolved as two
-  distinct types in `authority_relation_schema_draft.md`. `@ArchivedAt` covers
+  distinct types in `relational_schema.md`. `@ArchivedAt` covers
   the full "on file with" custody spectrum: `custodian` (institution name or
   `"author"` sentinel) + optional `collection` + optional `location` for the
   R23.6 three-component hierarchy. `@PreservedAt` covers digital persistence
@@ -57,7 +57,7 @@ the resolution for reference.
   the `@online` entry, never both on the same node.
 
 - [x] **[CLOSED] `@Supplements` relation type and `@supplement` entry type
-  (Pattern F).** Resolved in `publication_location_relation_draft.md`.
+  (Pattern F).** Resolved in `relational_schema.md`.
   `@supplement` is a thin delta entry carrying only `date` (MANDATORY) and
   `sequence` (OPTIONAL — "I", "II" etc. for multiple supplements in the same
   year); all other fields inherited from the base via the mandatory `@Supplements`
@@ -69,7 +69,7 @@ the resolution for reference.
   renovation.
 
 - [x] **[CLOSED] `@namedpart` entry type for named sections (Pattern I).**
-  Fully drafted in `publication_location_relation_draft.md`. Resolved as
+  Fully drafted in `relational_schema.md`. Resolved as
   an entry type (not a relation), same pattern as `@webcomment`. Fields:
   `author` MANDATORY (always distinct from host author by same-author
   collapse rule), `section_title: string` MANDATORY (freeform — not enum;
@@ -85,7 +85,7 @@ the resolution for reference.
   `entry_type_schema.md` at relevant rule chapter renovation.
 
 - [x] **[CLOSED] `@StructuralComponent` relation type (Pattern DSU).**
-  Fully drafted in `publication_location_relation_draft.md`. Records
+  Fully drafted in `relational_schema.md`. Records
   that an independently registered instrument's full citation form
   requires naming its structural position within a parent treaty or
   institutional architecture — identity-asserting, not access-necessary.
@@ -129,7 +129,7 @@ the resolution for reference.
   rendering behaviors of the entry type, not schema fields.
 
 - [x] **[CLOSED] Hearing-to-bills one-to-many relation (R13).** Resolved as
-  `@HeardIn` in `authority_relation_schema_draft.md`. Source = bill, target =
+  `@HeardIn` in `relational_schema.md`. Source = bill, target =
   hearing ("Bill HeardIn Hearing"). One entry per bill-hearing pair; multiple
   entries sharing the same `hearingId` express the one-to-many structure. Optional
   `first_page` locator covers the M1 access-aid case simultaneously (see below).
@@ -147,7 +147,7 @@ the resolution for reference.
 ## Drafted types awaiting review
 
 - [x] **[CLOSED] `@WillBePublishedIn`.** Fully drafted in
-  `publication_location_relation_draft.md`. Covers prospective publication
+  `relational_schema.md`. Covers prospective publication
   pointers across all contexts: L1c (session law → anticipated U.S.C.),
   R1b (Fed. Reg. → anticipated C.F.R.), R2 (proposed rules), A16 (slip
   opinions), R17.3 (forthcoming publications). `locator: BoundLocator OPTIONAL`
@@ -158,7 +158,7 @@ the resolution for reference.
   the relation type, not a stored field.
 
 - [x] **[CLOSED] `@EmulatedVia`.** Fully drafted in
-  `publication_location_relation_draft.md`. Records that a software work
+  `relational_schema.md`. Records that a software work
   runs via an emulator on a non-native platform; the only confirmed relation
   type where the edge carries a mandatory attribute field (`platform`).
   `platform` is a property of the emulation event, not of either endpoint;
@@ -174,43 +174,58 @@ the three relation drafts. Each item below was a per-entry field stripped
 during the source-relation redesign whose semantic content is not yet
 captured by any drafted relation type.
 
-- [ ] **[OPEN] Book review aboutness relation (R16 Pattern K).** Replaces
-  the stripped `@article.reviewed_work` field. The R15-16 bank
+- [x] **[CLOSED] `@Reviewing` — book review aboutness relation (R16 Pattern K).**
+  Replaces the stripped `@article.reviewed_work` field. The R15-16 bank
   (`doc/banks/relation_examples_r15-16.md:396-450`) confirms a distinct
-  "reviewing" aboutness relation is required — not a reuse of any
-  derivation or containment type. Structurally parallel to `@HeardIn`
-  (which carries the K-aboutness for bills→hearings): keyed secondary
-  entity, directed edge from the reviewing piece to the reviewed work.
+  aboutness relation is required — not a reuse of any derivation or
+  containment type. Name matches the Bluebook's own connector phrase.
+  Structurally parallel to `@HeardIn`: keyed secondary entity, directed
+  edge from the reviewing piece (source) to the reviewed work (target).
   Source constrained to `@article` (and possibly `@magazine`,
-  `@newspaper`); target unconstrained but typically `@book`. The "Book
-  Note" designation prefix (Pattern K2) needs a home — functions like
-  the section-type label on `@namedpart`. Suppression when the reviewed
+  `@newspaper`); target unconstrained but typically `@book`. No
+  `polarity`, `degree`, or `connector` field needed. The "Book Note"
+  designation prefix (Pattern K2) needs a home — functions like the
+  section-type label on `@namedpart`. Suppression when the reviewed
   work is named in the article title is INVOKE judgment, not a schema
   field.
 
-- [ ] **[OPEN] Bankruptcy adversary-to-parent case relation.** Replaces
-  the stripped `@case.bankruptcy_parent` field. The R10 bank
-  (`doc/banks/relation_examples_r10.md:42-46`) confirms this is a
-  relation to a *different* case — distinct from the C1 dual-name
-  pattern (which is a single-entry dual-identifier issue). Not covered
-  by `@CaseHistory` (procedural chain — appeal/reversal/cert) and not
-  covered by `@Treatment` (independent later-authority engagement). The
-  shape is structural containment: an adversary proceeding formally
-  embedded within a parent nonadversary case. Both endpoints
-  constrained to `@case`. Open whether this generalizes to other forms
-  of case-within-case embedding or remains bankruptcy-specific.
+- [x] **[CLOSED] Bankruptcy adversary-to-parent case relation.** Replaces
+  the stripped `@case.bankruptcy_parent` field. Resolved by splitting the
+  original problem into two structurally distinct schema concerns:
 
-- [ ] **[OPEN] Filing-within-proceeding relation.** Replaces the
-  stripped `@courtfiling.case_key` field, and the structurally
-  identical string-field arrangement currently on `@courtpaper`. The
-  R23 bank (`doc/banks/relation_examples_r23.md:239-246, 390-395`)
-  reaches the sharpest rule-text confirmation that this relation is
-  genuinely directed and key-bearing, and prescribes a single typed
-  edge type shared across both entry types with rendering parameterized
-  by court tier (SCOTUS/federal → docket-primary, reporter suppressed;
-  other courts → reporter-primary per R10.4, docket as fallback).
-  `@adminproceeding`'s tribunal + case_number string fields are noted
-  as the same structural gap and may be subsumed by the same relation
-  type with the tribunal end carrying an `@admincase` or agency
-  reference. Source constrained to `@courtfiling` | `@courtpaper`
-  (| `@adminproceeding`); target a parent `@case` (| `@admincase`).
+  **Within a single opinion (R10.2 / R10.8.1(b)).** Brown v. Sachs (In re
+  Brown), with dual name and dual docket, is one citation atom — one reporter,
+  one date, one court. Handled within-entry: extend `Parties` to carry the
+  nonadversary name component, extend `docket` on `@case` to allow a parallel
+  main-case docket alongside the adversary docket. No relation involved. The
+  Bluebook's empirical pattern — no adversary-only citation with a `Bankr.`
+  parenthetical exists anywhere in the audited corpus — supports the within-
+  entry framing. To be wired up at `@case` renovation.
+
+  **Across opinions in the same proceeding.** The 1990 In re Drexel Burnham
+  opinion and the 1992 Cohen v. Drexel Burnham opinion are two independently
+  citable entries from the same underlying bankruptcy. Their proceeding-
+  membership relationship is captured by `@LinkedCases`, a set-valued relation
+  entry drafted in `relational_schema.md`. Pure BIB context
+  record; not auto-surfaced; passed to Stage 2 as context when any member is
+  cited. Constrained to `@case` and `@admincase` linkedIds. First relation
+  type to depart from the `BaseRelation` source/target shape.
+
+- [x] **[CLOSED] `@FiledIn` — filing-within-proceeding relation.** Fully
+  drafted in `relational_schema.md`. Replaces the stripped
+  `@courtfiling.case_key` field and the structurally identical string-field
+  arrangement on `@courtpaper`. Source constrained to `@courtfiling` |
+  `@courtpaper`; target constrained to `@case` | `@admincase`. Optional
+  `document_number: string` edge field carries the PACER per-document
+  docket identifier (distinct from the case docket number on the parent
+  `@case` entry and from `@AccessedVia.document_id`). Rendering
+  parameterized by two independent signals not on the relation: parent
+  case publication state (for `@courtfiling`) and `court_tier` (for
+  `@courtpaper`). See `doc/banks/relation_examples_courtfiling.md` for
+  worked examples from R10.8.3 and R14.3.
+
+- [x] **[CLOSED] `@adminproceeding` upgrade to `@FiledIn`.** R14.3's routing
+  of all administrative-case filings through R10 is dispositive. `@adminproceeding`
+  added as a third valid `filingId` source type in `@FiledIn`; `@admincase`
+  is the natural `proceedingId` target. The `tribunal` and `case_number` string
+  fields on `@adminproceeding` are superseded by the keyed edge.
