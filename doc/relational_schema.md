@@ -351,10 +351,32 @@ and entry B links {op2, op3} but op1↔op3 is implicit.
 **Scope.** `@LinkedCases` is for case opinions only. Court filings and court
 papers express their proceeding membership via `@FiledIn` directly. The
 proceeding-wide docket number (e.g., "Ch. 7 Case No. 84-00170-G") is not a
-field on this relation — every linked opinion has its own independently filed
-docket on its own entry, and the dual-docket form on a single citation (the
-Brown v. Sachs case under R10.8.1(b)) is a within-entry concern on the cited
-opinion, not an edge datum here.
+field on this relation — every linked entry has its own independently filed
+docket on its own `@case` entry.
+
+**Render-time composition (R10.2 / R10.8.1(b) dual-name and dual-docket
+forms).** Where the Bluebook surfaces a dual-name or dual-docket form on a
+single citation — the canonical example being `Brown v. Sachs (In re Brown),
+Ch. 7 Case No. 84-00170-G, Adv. No. 85-1190, slip op. at 5 (E.D. Mich. Jan.
+24, 1986)` — the composition is performed by the Rust render layer from two
+independently stored `@case` entries linked by `@LinkedCases`, not by any
+within-entry compound field on a single `@case`. The bibliographer enters:
+
+- A main-bankruptcy `@case` entry: single-party (debtor), petition-form name
+  ("In re Brown"), Ch. 7 docket; possibly no `opinions` populated if no
+  reported opinion has issued from the main case.
+- An adversary `@case` entry: two-party adversarial name (Brown v. Sachs),
+  Adv. docket, the slip opinion at issue.
+- A `@LinkedCases` entry connecting them.
+
+The renderer infers role by structure (single-party with "In re" procedural
+phrase = main case; two-party "X v. Y" = adversary) and does chronological
+composition at cite time: a citation to the adversary slip surfaces the dual
+form; a citation to a pre-adversary main-case order surfaces only the bare
+`In re Brown`; subsequent history that joins the two surfaces both. This is
+an experimental allocation — first-pass Rust-layer responsibility — and may
+move into a within-entry concern if render-time composition proves
+insufficient in practice.
 
 ---
 
@@ -1397,15 +1419,19 @@ named fragment type if concrete cross-entry series identity needs arise.
 **ULC/uniform act → state enactment.** Independent citations per R12.9.4; not
 a relation.
 
-**C1 — Adversary/nonadversary dual name (R10.2).** Distinct from the stripped
-`bankruptcy_parent`. The dual name is intrinsic to a single entry — both
-names describe the same proceeding's printed citation. Handled within-entry:
-extend `Parties` to carry the nonadversary name component. The dual docket
-form under R10.8.1(b) (Brown v. Sachs) is the same single-entry concern:
-extend `docket` on `@case` to carry a parallel main-case docket. The
+**C1 — Adversary/nonadversary dual name and R10.8.1(b) dual docket.**
+Distinct from the stripped `bankruptcy_parent`. Resolved by render-time
+composition rather than within-entry compound fields: the main bankruptcy
+case and the adversary proceeding are entered as two separate `@case` entries
+(main-case = single-party petition-form; adversary = two-party `X v. Y`
+form), connected by `@LinkedCases`. The Rust render layer composes the dual
+form at cite time from the two entries' own fields, parameterizing on
+temporal context (pre-adversary citation of main case alone vs. adversary
+slip with composed dual form vs. subsequent history joining both). The
 Bluebook's empirical pattern — no adversary-only citation with a `Bankr.`
-parenthetical exists in the audited corpus — supports the within-entry
-framing.
+parenthetical exists in the audited corpus — is consistent with this
+composition framing. See `@LinkedCases` for the render-time composition
+specification.
 
 **C2 — Consolidation suppression.** Citation convention retains only the
 first-listed action and suppresses all others. No schema mechanism to surface

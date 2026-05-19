@@ -190,26 +190,24 @@ captured by any drafted relation type.
   field.
 
 - [x] **[CLOSED] Bankruptcy adversary-to-parent case relation.** Replaces
-  the stripped `@case.bankruptcy_parent` field. Resolved by splitting the
-  original problem into two structurally distinct schema concerns:
+  the stripped `@case.bankruptcy_parent` field. Resolved by `@LinkedCases`
+  plus render-time composition in the Rust layer — no within-entry compound
+  fields on `@case` required.
 
-  **Within a single opinion (R10.2 / R10.8.1(b)).** Brown v. Sachs (In re
-  Brown), with dual name and dual docket, is one citation atom — one reporter,
-  one date, one court. Handled within-entry: extend `Parties` to carry the
-  nonadversary name component, extend `docket` on `@case` to allow a parallel
-  main-case docket alongside the adversary docket. No relation involved. The
-  Bluebook's empirical pattern — no adversary-only citation with a `Bankr.`
-  parenthetical exists anywhere in the audited corpus — supports the within-
-  entry framing. To be wired up at `@case` renovation.
+  The main bankruptcy case and the adversary proceeding are entered as two
+  separate `@case` entries (main-case = single-party petition-form; adversary
+  = two-party `X v. Y` form), connected by a `@LinkedCases` entry. The Rust
+  render layer composes the dual-name and dual-docket forms at cite time from
+  the two entries' own fields, parameterizing on temporal context:
+  pre-adversary citation of the main case alone surfaces bare `In re Brown`;
+  citation of the adversary slip surfaces the composed dual form (`Brown v.
+  Sachs (In re Brown), Ch. 7 Case No. ..., Adv. No. ..., slip op. at 5 ...`);
+  subsequent history joining the two surfaces both.
 
-  **Across opinions in the same proceeding.** The 1990 In re Drexel Burnham
-  opinion and the 1992 Cohen v. Drexel Burnham opinion are two independently
-  citable entries from the same underlying bankruptcy. Their proceeding-
-  membership relationship is captured by `@LinkedCases`, a set-valued relation
-  entry drafted in `relational_schema.md`. Pure BIB context
-  record; not auto-surfaced; passed to Stage 2 as context when any member is
-  cited. Constrained to `@case` and `@admincase` linkedIds. First relation
-  type to depart from the `BaseRelation` source/target shape.
+  Experimental allocation — first-pass Rust-layer responsibility — and may
+  move into a within-entry concern on `@case` if render-time composition
+  proves insufficient in practice. See `@LinkedCases` in `relational_schema.md`
+  for the composition specification.
 
 - [x] **[CLOSED] `@FiledIn` — filing-within-proceeding relation.** Fully
   drafted in `relational_schema.md`. Replaces the stripped
@@ -229,3 +227,44 @@ captured by any drafted relation type.
   added as a third valid `filingId` source type in `@FiledIn`; `@admincase`
   is the natural `proceedingId` target. The `tribunal` and `case_number` string
   fields on `@adminproceeding` are superseded by the keyed edge.
+
+---
+
+## Multi-part and multi-volume works
+
+- [ ] **[OPEN] Multi-part articles spanning multiple journal volumes (R16.7.5).**
+  R16.7.5 covers articles published in installments across separate journal
+  volumes, each installment with its own volume, first page, and date:
+
+  ```
+  Harlan F. Stone, The Equitable Rights and Liabilities of Strangers to a
+  Contract (pts. 1 & 2), 18 Colum. L. Rev. 291 (1918), 19 Colum. L. Rev.
+  177 (1919).
+
+  L.L. Fuller, Legal Fictions (pts. 1–3), 25 Ill. L. Rev. 363, 513, 877
+  (1930–1931).
+
+  L.L. Fuller, Legal Fictions (pt. 2), 25 Ill. L. Rev. 513, 514 (1931).
+  ```
+
+  **Candidate design:** one `@article` entry + multiple `@PublishedIn` edges,
+  each edge carrying a `BoundLocator` (volume + first_page) and a per-part
+  `date`. The "(pts. 1–3)" label and the date range parenthetical would be
+  rendering consequences of the edge count and edge dates, not stored fields.
+
+  **Open questions:**
+  1. `@article.date` is currently MANDATORY as a top-level field. Multi-part
+     articles have per-part dates, not a single entry-level date. Options:
+     (a) demote `date` to OPTIONAL on `@article` when `@PublishedIn` edges
+     carry per-part dates; (b) populate `date` with the first-part date as a
+     summary; (c) date lives only on the `@PublishedIn` edge for all
+     `@article` entries, not just multi-part ones.
+  2. The same-journal constraint: Stone pt. 1 is Colum. L. Rev. 18 and pt. 2
+     is Colum. L. Rev. 19 — same journal, consecutive volumes. Fuller
+     pts. 1–3 are all Ill. L. Rev. 25. Whether the renderer should enforce
+     same-journal identity across `@PublishedIn` edges or merely assert it
+     is a rendering concern, not a schema constraint.
+  3. Whether `@magazine` and `@newspaper` can carry the same multi-part
+     pattern is unconfirmed; R16.7.5 addresses law review articles only.
+  4. Part numbering ("pt. 1", "pts. 1–3", "pts. 1 & 2") is purely rendered
+     from edge ordinality; no `part_number` field needed on the edge or entry.
