@@ -399,30 +399,58 @@ the prior end and at the current end frequently differ — the Taft-Hartley
 § 301(a) vs. 29 U.S.C. § 185(a) case is the canonical instance — and both
 must be representable as independent datums on the relation.
 
-The `positive_law` flag has been removed from this relation. It is a property
-of the target statute entry, not of the codification edge. See `Schema_ToDo.md`.
+**Endpoint kinds are slippery.** The typical statute case has `priorId` as an
+`@statute` work entry (the session-law-shaped form) and `currentId` as a
+publication fragment (the USC fragment for federal codifications, a state-code
+fragment for state codifications). Either endpoint may also be a work entry of
+another shape — a town council ordinance codified into an `@online` entry has
+`currentId` pointing at that work, not at a fragment. The locators bind to
+whatever UnboundLocator the targeted entity declares: `priorLocator` typically
+binds to a work-intrinsic section scheme on the `@statute` (parallel to how
+Bekker binds on an `@book`); `currentLocator` typically binds to the fragment's
+title+section UnboundLocator.
+
+**`positive_law` is the relation-side escape hatch** in the two-layer
+positive-law placement scheme. Fragments hosting codified citations carry
+`positive_law_policy` (the fragment-side authoritative source); per-subdivision
+metadata (per-Title for USC) fills in for fragments with policy `deferred`.
+`@Codified.positive_law` is consulted only when no fragment-side data covers
+the codification's location, and is a parse-time error when fragment data
+does cover it. See `Schema_ToDo.md` for the full resolution rules.
 
 ```
 @Codified:
-  priorId:        key       MANDATORY -- the prior/historical form: session
-                                           law (Pub. L. No. ..., ch. ...) or
-                                           Fed. Reg. publication;
+  priorId:        key       MANDATORY -- the prior/historical form. Typically
+                                           an @statute or @bill work entry
+                                           (the session-law-shaped form);
+                                           may also be other work shapes;
                                            aliases BaseRelation.source
 
-  currentId:      key       MANDATORY -- the current operative form: U.S.C.
-                                           provision or C.F.R. section;
-                                           aliases BaseRelation.target
+  currentId:      key       MANDATORY -- the current operative form. Typically
+                                           a publication fragment (USC, CFR,
+                                           state-code fragment); may also be
+                                           a work entry (e.g., an @online
+                                           town code); aliases
+                                           BaseRelation.target
 
-  priorLocator:   Locator   OPTIONAL  -- section at the prior end; independent
-                                           of currentLocator; expected whenever
+  priorLocator:   Locator   OPTIONAL  -- bound locator at the prior end.
+                                           Typically binds to a work-intrinsic
+                                           section scheme on `priorId` (e.g.,
+                                           `statute_section` for @statute
+                                           entries); independent of
+                                           currentLocator; expected whenever
                                            the cited provision is identified
                                            at the section level at the prior
                                            end
 
-  currentLocator: Locator   OPTIONAL  -- section at the current end;
-                                           independent of priorLocator; may be
-                                           partially bound when distribution
-                                           is scattered_sections
+  currentLocator: Locator   OPTIONAL  -- bound locator at the current end.
+                                           Typically binds to a fragment-level
+                                           UnboundLocator on `currentId`
+                                           (e.g., USC's title+section
+                                           scheme); independent of
+                                           priorLocator; may be partially
+                                           bound when distribution is
+                                           scattered_sections
 
   distribution:   enum      OPTIONAL  -- absent: single current provision
                                            (default)
@@ -436,6 +464,12 @@ of the target statute entry, not of the codification edge. See `Schema_ToDo.md`.
                                            "codified as amended at"; when
                                            absent or false, connector is
                                            "codified at"; BIB judgment
+
+  positive_law:   bool      OPTIONAL  -- relation-side escape hatch for
+                                           statutory positive-law status; see
+                                           description above for the
+                                           mutual-exclusion rules with
+                                           fragment-side `positive_law_policy`
 ```
 
 **Rendering by traversal direction.**
@@ -520,6 +554,81 @@ citation])" is not confirmed by example.
 
 **Canonical instance.** EC Treaty renumbering (R21.9(c)):
 > EC Treaty art. 49 (as in effect 2005) (now TFEU art. 56).
+
+---
+
+### `@WillBeCodified`
+
+Prospective counterpart to `@Codified`. Records that a prior form of a law —
+session law or Federal Register publication — will be codified into a current
+operative form whose codified location is not yet fully assigned. Covers L1c
+(session law to anticipated U.S.C. location), R1b (Fed. Reg. to anticipated
+C.F.R. location), and R2 (proposed rules to anticipated C.F.R. location) —
+cases previously bundled into `@WillBePublishedIn` but structurally
+codification-shaped (asymmetric endpoint kinds; prior-end work-intrinsic
+section scheme; positive-law-status applicable) rather than
+publication-shaped.
+
+Structurally parallel to `@Codified`: same `priorId`/`currentId` endpoint
+slipperiness (work for prior, typically fragment for current); same
+work-intrinsic section binding on `priorLocator`; same fragment-level
+UnboundLocator binding on `currentLocator`; same `positive_law` escape-hatch
+semantics with mutual exclusion against fragment-side `positive_law_policy`.
+Difference: relaxed completeness on `currentLocator`. The section slot at
+the current end is structurally unavailable until codification completes;
+`title` may or may not be known in advance. A locator carrying only `title`
+(no `section`) is valid; a locator carrying neither is expressed by omitting
+the field entirely. The granularity ordering rule still holds.
+
+```
+@WillBeCodified:
+  priorId:          key          MANDATORY -- the prior/historical form; same
+                                                shape and conventions as
+                                                @Codified.priorId; aliases
+                                                BaseRelation.source
+
+  currentId:        key          MANDATORY -- the anticipated codified form;
+                                                same shape as
+                                                @Codified.currentId; aliases
+                                                BaseRelation.target
+
+  priorLocator:     Locator      OPTIONAL  -- bound locator at the prior end;
+                                                same conventions as
+                                                @Codified.priorLocator
+
+  currentLocator:   Locator      OPTIONAL  -- partial bound locator at the
+                                                current end; may carry title
+                                                alone when assigned; section
+                                                slot absent by definition
+                                                until codification completes
+
+  forthcoming_date: Date         OPTIONAL  -- anticipated codification date;
+                                                month + year when known, year
+                                                alone when not; rendered as
+                                                "to be codified at" or
+                                                "forthcoming" per context
+
+  distribution:     enum         OPTIONAL  -- same conventions as
+                                                @Codified.distribution
+                      scattered_sections   -- anticipated scattered codification;
+                                                currentLocator carries title only
+
+  amended:          bool         OPTIONAL  -- same conventions as
+                                                @Codified.amended; relevant
+                                                when the prior form has been
+                                                further amended after the
+                                                referenced version
+
+  positive_law:     bool         OPTIONAL  -- relation-side escape hatch for
+                                                statutory positive-law status;
+                                                same mutual-exclusion rules
+                                                with fragment-side
+                                                `positive_law_policy` as on
+                                                @Codified.positive_law
+```
+
+The "forthcoming" or "to be codified" marker is a rendering consequence of
+the relation type, not a stored field.
 
 ---
 
@@ -769,10 +878,17 @@ The ordering is a property of what the host is, not of the edge.
 
 Prospective counterpart to `@PublishedIn`. Records that a work is anticipated
 to appear in a given host but has not yet been paginated there. Covers R17.3
-forthcoming publications, L1c session-law to anticipated U.S.C. location, R1b
-Fed. Reg. to anticipated C.F.R. location, R2 proposed rules, A16 slip
-opinions, and S2 looseleaf to anticipated bound form — all the same
-forward-pointer structure.
+forthcoming publications, A16 slip opinions, and S2 looseleaf to anticipated
+bound form — same-work-different-publication cases where the eventual
+pagination is the missing datum.
+
+The codification-shaped prospective cases — L1c (session law to anticipated
+U.S.C. location), R1b (Fed. Reg. to anticipated C.F.R. location), and R2
+(proposed rules to anticipated C.F.R. location) — moved to
+`@WillBeCodified` in section 3. Those cases are structurally codification
+(asymmetric endpoint kinds, prior-end work-intrinsic section locator,
+positive-law-status applicable), not publication, and conflating them here
+muddied both relations.
 
 **Partial BoundLocator.** The locator is always incomplete at BIB time:
 `first_page` is structurally unavailable until the work is paginated; `volume`
@@ -1531,13 +1647,9 @@ work.
 
 ## Status of remaining open items
 
-See `Schema_ToDo.md` for the live list. Resolved items are recorded as
-[CLOSED] for trace; open items affect this schema's eventual final form:
-
-- `positive_law` placement (on `@statute` entry, not on `@Codified` relation)
-  — deliberately deferred pending hands-on schema usage experience
-- Locator system open questions (WorkLocatorScheme, court hierarchy on
-  JurisdictionFragment, book-and-section survival in collection context,
-  `@service` rendering convention, UnboundLocator registry) — see
-  `locator_design.md`
-- Reporter and journal fragment specifications (not yet drafted)
+See `Schema_ToDo.md` for the canonical live list of open and deferred items
+affecting this schema's final form. As of schema draft 2 prep, no items are
+open and blocking; five deferred items ride along into the test drive and can
+move back to open if test-driving surfaces forcing cases. Resolved items in
+`Schema_ToDo.md` are recorded as [CLOSED] for trace; the prior stale list
+maintained here has been removed in favor of a single canonical source.
