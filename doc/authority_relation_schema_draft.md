@@ -367,6 +367,75 @@ meta                --                    @Recognized
 
 ---
 
+## `@LinkedCases`
+
+A set-valued relation entry recording that a group of independently citable
+case opinions all belong to the same underlying proceeding. Departs from the
+`BaseRelation` source/target template — the relation is symmetric and n-ary,
+with no designated endpoints.
+
+Pure BIB context record. The set is passed to the Stage 2 LLM as context when
+any member is cited; no automatic rendering of related-case parentheticals
+follows from the relation itself. Whether to surface the linked-context at any
+particular cite site is a pure INVOKE judgment.
+
+Anticipated primary use: bankruptcy proceedings producing multiple separately
+reported opinions over time — e.g., a main-case confirmation order and a later
+adversary-proceeding decision both citable in their own right (the 1990 and
+1992 Drexel Burnham opinions are the worked example). Generalization to
+multidistrict litigation, large class actions, or RICO matters is not
+anticipated; the type's existence does not preclude such use.
+
+```
+@LinkedCases:
+  id:              string      OPTIONAL  -- user override of synthetic key;
+                                              when absent, generated from
+                                              alphabetically-first linkedId
+                                              plus "--linked" suffix; the
+                                              entry is addressable as a cite
+                                              target by this id, though
+                                              citing the set as a whole is
+                                              not an anticipated use
+
+  linkedIds:       list<key>   MANDATORY -- two or more keys; entries must
+                                              resolve to @case or @admincase;
+                                              order-irrelevant; schema error
+                                              if any key resolves to another
+                                              entry type or if the list has
+                                              fewer than two members
+
+  descriptionLong: string      OPTIONAL  -- bibliographer notes about the
+                                              shared proceeding (e.g., "Drexel
+                                              Burnham Lambert Chapter 11
+                                              reorganization"); not rendered
+                                              in citation output; passed to
+                                              Stage 2 LLM as context when any
+                                              member is cited
+```
+
+**Membership uniqueness invariant.** Each `@case` or `@admincase` key may
+appear in at most one `@LinkedCases` entry. If a bibliographer creates a second
+entry containing an already-linked key, the schema errors and demands they
+merge — preventing the transitive ambiguity where entry A links {op1, op2}
+and entry B links {op2, op3} but the op1↔op3 relationship is implicit.
+
+**Scope.** `@LinkedCases` is for case opinions only. Court filings and court
+papers (`@courtfiling`, `@courtpaper`) express their proceeding membership via
+`@FiledIn` directly; conflating the two would muddy the design. The
+proceeding-wide docket number (e.g., "Ch. 7 Case No. 84-00170-G") is not a
+field on this relation — every linked opinion has its own independently filed
+docket on its own entry, and the dual-docket form on a single citation (the
+Brown v. Sachs case under R10.8.1(b)) is a within-entry concern on the cited
+opinion, not an edge datum here.
+
+**Departure from `BaseRelation`.** `@LinkedCases` is the first relation entry
+type that does not follow the directed source/target shape. The shared
+relation-entry properties (`id`, `descriptionLong`, addressable-as-cite-target)
+survive; the source/target convention does not. Future relation types in the
+set or clique family inherit this same departure.
+
+---
+
 ## `AccessCurrency`
 
 Compound type recording the currency of an access record's content
@@ -579,6 +648,103 @@ first_page: BoundLocator           OPTIONAL   -- first page of bill text within
                                                    for M1 parallel citation use
                                                    (R13.2(a)); absent for pure K
                                                    aboutness use (R13.3)
+```
+
+---
+
+## `@Reviewing`
+
+Records the K-type aboutness relation between a book review or book note and
+the work it reviews. The name matches the Bluebook's own connector phrase
+("reviewing [Author, Title (Date)]"). Source is the reviewing piece; target
+is the reviewed work.
+
+The relation is always semantically present in a book review, but whether to
+surface the "reviewing" parenthetical is INVOKE judgment: when the reviewed
+work is named in the article title, the parenthetical is redundant and
+suppressed (R16). The `@Reviewing` edge is stored regardless — the BIB record
+is complete; the renderer decides whether to emit it.
+
+The "Book Note" designation prefix (Pattern K2, e.g., "Book Note, Leaving the
+Law Behind") belongs on `@article.designation`, not on this relation. That
+field is already in the stripped schema and is the correct home for any
+functional label taken verbatim from the publication.
+
+```
+@Reviewing:
+  reviewId:  key  MANDATORY -- the reviewing piece; constrained to @article,
+                                  @magazine, @newspaper; schema error if key
+                                  resolves to any other entry type;
+                                  aliases BaseRelation.source
+
+  subjectId: key  MANDATORY -- the reviewed work; unconstrained entry type;
+                                  typically @book but any independently keyed
+                                  work is valid; aliases BaseRelation.target
+```
+
+No `polarity`, `degree`, or `connector` field. The "reviewing" connector and
+the parenthetical structure are rendering behaviors of the type.
+
+---
+
+## `@FiledIn`
+
+Records that a document was filed within a case or administrative proceeding.
+The filed document is the source; the parent proceeding is the target. Covers
+R10.8.3 (court filings and transcripts) and R14.3 (administrative-case
+filings, which R14.3 explicitly routes through R10).
+
+The optional `document_number` field carries the court-assigned per-document
+docket identifier (e.g., PACER's "Dkt. No. 14"). It is an edge-level datum:
+meaningful only in the context of the specific proceeding, with no value
+independent of `proceedingId`. It is distinct from two similar-looking things:
+the case docket number on the parent `@case` entry (which identifies the case
+as a whole, not a document within it) and `@AccessedVia.document_id` (which
+is a database-assigned retrieval identifier such as a Westlaw WL number, not
+a court-assigned docket position).
+
+**Rendering** is parameterized by two independent signals, neither of which
+is a field on this relation:
+
+- For `@courtfiling` sources: whether the parent `@case` carries a
+  `@PublishedIn` reporter access record determines the form. Decided case:
+  reporter citation primary, docket parenthetical — `[doc], [case cite]
+  (No. ...)`. Pending case: docket primary, court and filing date
+  parenthetical — `[doc], [case name], No. ... ([court] [date])`.
+- For `@courtpaper` sources: `court_tier` on the filing entry determines
+  the form. SCOTUS/federal: case name + docket primary, reporter suppressed
+  unless unavailable. Other courts: reporter citation primary per R10.4,
+  docket as fallback.
+
+R14.3 is explicit that filings in administrative cases conform to R10, making
+`@adminproceeding` a third valid source type alongside `@courtfiling` and
+`@courtpaper`. The `@admincase` entry type is the natural target for
+`@adminproceeding` sources — the same relation, same structure, with the
+tribunal and case_number string fields on `@adminproceeding` superseded by
+the keyed `proceedingId` edge.
+
+```
+@FiledIn:
+  filingId:        key     MANDATORY -- the filed document; constrained to
+                                          @courtfiling | @courtpaper |
+                                          @adminproceeding; schema error if
+                                          key resolves to any other entry
+                                          type; aliases BaseRelation.source
+
+  proceedingId:    key     MANDATORY -- the parent case or proceeding;
+                                          constrained to @case | @admincase;
+                                          schema error if key resolves to
+                                          any other entry type;
+                                          aliases BaseRelation.target
+
+  document_number: string  OPTIONAL  -- court-assigned per-document identifier
+                                          within the proceeding's docket;
+                                          e.g., "Dkt. No. 14" (PACER);
+                                          edge-level datum: no meaning without
+                                          proceedingId; not the case docket
+                                          number (a @case field); not a
+                                          database retrieval identifier
+                                          (@AccessedVia.document_id)
 ```
 
 ---
