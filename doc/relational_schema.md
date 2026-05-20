@@ -1,24 +1,28 @@
 # Claude-Biber Relational Schema
-## Working draft — consolidated from `authority_relation_schema_draft.md`,
-## `temporal_lifecycle_relation_draft.md`, and `publication_location_relation_draft.md`
+## [DEPRECATED] Canonical contracts moved to `entry_type_schema_draft2.md`
 
-Records the relation entry types and their supporting compound types. Pairs
-with `entry_type_schema_stripped.md` (which holds the work-entry types) and
-`locator_design.md` (which holds the locator type system and fragment
-specifications). Notation follows `entry_type_schema_stripped.md` conventions.
+The relation entry types drafted here have been folded into
+`entry_type_schema_draft2.md`, which is now the single source of truth for the
+full schema (work entry types + relation entry types + fragments + locator
+system). This file is retained for the design rationale and as a historical
+record of the consolidation work; **for the live contracts, consult the new
+draft**.
+
+Each `### @RelationName` section below is annotated `[MOVED → draft 2 §...]`
+at its head. The narrative discussion around each contract — pattern-analysis,
+canonical instances, render-time composition notes — remains useful background;
+where the new draft preserves a passage verbatim, the version in the new draft
+is authoritative.
 
 The example banks (`doc/banks/relation_examples_r*.md` and
-`doc/banks/relation_examples_courtfiling.md`) record the worked examples and
-pattern-analysis that drove the schema decisions here; this document captures
-the resolutions, not the deliberation. Citations are reproduced inline as
-illustrative comments; the banks remain the authoritative source for analytical
-context.
+`doc/banks/relation_examples_courtfiling.md`) remain the authoritative source
+for the worked examples and pattern-analysis that drove these decisions.
 
 ---
 
 ## 1. Foundation
 
-### `BaseRelation`
+### `BaseRelation` [MOVED → draft 2 §Relation entry types]
 
 Abstract base for directed relation entry types. Concrete edge types provide
 semantically named aliases for `source` and `target` appropriate to their
@@ -85,7 +89,7 @@ relation types in the set or clique family inherit this departure.
 
 ## 2. Case-to-case relations
 
-### `@CaseHistory`
+### `@CaseHistory` [MOVED → draft 2 §Case-to-case relations]
 
 Records a step in the direct procedural chain of a case — appeal, affirmance,
 reversal, remand, cert. proceedings. Both ends are constrained to `@case`
@@ -169,7 +173,7 @@ strengthening" and true neutrality does not warrant a separate enum value.
 
 ---
 
-### `@Treatment`
+### `@Treatment` [MOVED → draft 2 §Case-to-case relations]
 
 Records how one authority has treated another — typically an independent,
 later authority engaging with an earlier one. No entry type constraint on
@@ -295,7 +299,7 @@ meta                --                    @Recognized
 
 ---
 
-### `@LinkedCases`
+### `@LinkedCases` [MOVED → draft 2 §Case-to-case relations]
 
 A set-valued relation entry recording that a group of independently citable
 case opinions all belong to the same underlying proceeding. Departs from the
@@ -385,7 +389,7 @@ insufficient in practice.
 These three relation types share an L1-shaped structure (prior form ↔ current
 form), with distinct semantics for what the "prior" status means.
 
-### `@Codified`
+### `@Codified` [MOVED → draft 2 §Codification and succession]
 
 Records the codification relation between a prior form of a law — session law,
 Federal Register publication, or historical treaty provision — and its current
@@ -499,7 +503,7 @@ L1a reverse — Code primary, backward pointer:
 
 ---
 
-### `@Superseded`
+### `@Superseded` [MOVED → draft 2 §Codification and succession]
 
 Records that a prior form of a law has been replaced by a current operative
 form and is no longer independently effective. Structurally parallel to
@@ -531,7 +535,7 @@ L1b — Session law primary, superseded form:
 
 ---
 
-### `@RedesignatedSuccessor`
+### `@RedesignatedSuccessor` [MOVED → draft 2 §Codification and succession]
 
 Records that a provision of one instrument has been redesignated as a
 provision of a successor instrument, with substantive continuity across the
@@ -557,7 +561,7 @@ citation])" is not confirmed by example.
 
 ---
 
-### `@WillBeCodified`
+### `@WillBeCodified` [MOVED → draft 2 §Codification and succession]
 
 Prospective counterpart to `@Codified`. Records that a prior form of a law —
 session law or Federal Register publication — will be codified into a current
@@ -634,7 +638,7 @@ the relation type, not a stored field.
 
 ## 4. Editions and reprints
 
-### `@Edition`
+### `@Edition` [MOVED → draft 2 §Editions and reprints]
 
 Records that a work entry is a derived form of a base work — reprint by a
 different publisher, new edition, translated version, photoduplicated
@@ -695,7 +699,7 @@ Pattern D — Photoduplicated reprint:
 
 ---
 
-### `@Translation`
+### `@Translation` [MOVED → draft 2 §Editions and reprints]
 
 Pre-boiled subtype of `@Edition`. Structurally identical but signals explicit
 translation intent and enforces at parse time that `translators` is populated.
@@ -717,7 +721,7 @@ the primary use case for the base-entry-as-primary-citation direction.
 
 ---
 
-### `@PhotoReprint`
+### `@PhotoReprint` [MOVED → draft 2 §Editions and reprints]
 
 Pre-boiled subtype of `@Edition` for photoduplicated reprints. The type name
 is the photoreprint assertion; the renderer emits "photo. reprt." from the
@@ -737,7 +741,7 @@ meaningful delta over `baseId`.
 
 ---
 
-### `@ReprintedIn`
+### `@ReprintedIn` [MOVED → draft 2 §Editions and reprints]
 
 Records a verbatim reprint of a work within a physically distinct host
 container — an anthology, legislative history compilation, U.S.C.C.A.N., or
@@ -781,7 +785,7 @@ identifier as a Locator with scheme `fiche_id` or `collection_id`.
 
 ---
 
-### `@ReprintedBy`
+### `@ReprintedBy` [MOVED → draft 2 §Editions and reprints]
 
 Records reproduction of a work by a named entity — digital platform, commercial
 publisher, graphics distributor, or similar. The reproducer is always keyed;
@@ -818,7 +822,7 @@ present for digital reproduction; absent for physical.
 
 ## 5. Publication and access
 
-### `@PublishedIn`
+### `@PublishedIn` [MOVED → draft 2 §Publication and access]
 
 Records the work's place in the published record: the host in which the work
 appears and through which it is located in standard citation form. The
@@ -874,7 +878,7 @@ The ordering is a property of what the host is, not of the edge.
 
 ---
 
-### `@WillBePublishedIn`
+### `@WillBePublishedIn` [MOVED → draft 2 §Publication and access]
 
 Prospective counterpart to `@PublishedIn`. Records that a work is anticipated
 to appear in a given host but has not yet been paginated there. Covers R17.3
@@ -926,7 +930,7 @@ a stored field.
 
 ---
 
-### `AccessCurrency`
+### `AccessCurrency` [MOVED → draft 2 §Compound types]
 
 Compound type recording the currency of an access record's content relative to
 the current state of the law or database. Used by `@AccessedVia`.
@@ -947,7 +951,7 @@ AccessCurrency:
 
 ---
 
-### `@AccessedVia`
+### `@AccessedVia` [MOVED → draft 2 §Publication and access]
 
 Records a retrieval pathway to a primary entry — the named database or primary
 URL through which a work is accessed. Covers J1 (named repository + document
@@ -1014,7 +1018,7 @@ fragment table, never persisted to the .bib file.
 
 ## 6. Custody and preservation
 
-### `@ArchivedAt`
+### `@ArchivedAt` [MOVED → draft 2 §Custody and preservation]
 
 Records physical custody of a unique object — the "on file with" parenthetical
 across its full range of specificity, from "on file with author" to the
@@ -1059,7 +1063,7 @@ custodian goes here and nowhere else.
 
 ---
 
-### `@PreservedAt`
+### `@PreservedAt` [MOVED → draft 2 §Custody and preservation]
 
 Records a digital persistence guarantee for a work — a permalink, DOI, or
 other stable identifier asserting the work will remain accessible. Multiple
@@ -1092,7 +1096,7 @@ preserved lives on an access record rather than the work entry itself.
 
 ## 7. Aboutness
 
-### `@HeardIn`
+### `@HeardIn` [MOVED → draft 2 §Aboutness]
 
 Records the K-type aboutness relation between a bill and the congressional
 hearing at which it was considered. Multiple `@HeardIn` entries express the
@@ -1128,7 +1132,7 @@ citation.
 
 ---
 
-### `@Reviewing`
+### `@Reviewing` [MOVED → draft 2 §Aboutness]
 
 Records the K-type aboutness relation between a book review or book note and
 the work it reviews. Name matches the Bluebook's own connector phrase
@@ -1168,7 +1172,7 @@ parenthetical structure are rendering behaviors of the type.
 
 ## 8. Filing within proceeding
 
-### `@FiledIn`
+### `@FiledIn` [MOVED → draft 2 §Filing within proceeding]
 
 Records that a document was filed within a case or administrative proceeding.
 The filed document is the source; the parent proceeding is the target. Covers
@@ -1249,7 +1253,7 @@ Composes with `@AccessedVia`:
 
 ## 9. Structural and extension
 
-### `@Supplements`
+### `@Supplements` [MOVED → draft 2 §Structural and extension]
 
 Records the extension of a base work by a supplement. The supplement is the
 source; the base work is the target. Both are independently key-bearing and
@@ -1278,7 +1282,7 @@ anticipated target type is `@book`.
 
 ---
 
-### `@StructuralComponent`
+### `@StructuralComponent` [MOVED → draft 2 §Structural and extension]
 
 Records that an independently registered instrument's full citation form
 requires naming its structural position within a parent treaty or
@@ -1329,7 +1333,7 @@ integration into `entry_type_schema_stripped.md` at the relevant rule chapter
 renovation. They are not relations themselves but are tightly coupled to the
 relations that introduced them.
 
-### `@supplement`
+### `@supplement` [MOVED → draft 2 §R15 — Books]
 
 A thin delta record representing one issued supplement to a base work.
 Carries only the fields that distinguish this supplement from its base; all
@@ -1359,7 +1363,7 @@ renovation.
 
 ---
 
-### `@namedpart`
+### `@namedpart` [MOVED → draft 2 §R15 — Books]
 
 An independently citable named section of a work whose authorship is distinct
 from the host work's authorship. Canonical cases: Introduction, Foreword,
@@ -1426,7 +1430,7 @@ relevant rule chapter is renovated.
 
 ## 11. Software-specific
 
-### `@EmulatedVia`
+### `@EmulatedVia` [MOVED → draft 2 §Software-specific]
 
 Records that a software work runs via an emulator on a non-native platform.
 The emulated software is the primary citation target; the emulator is the
@@ -1458,7 +1462,7 @@ two endpoints with a different platform attribute.
 
 ## 12. Open-ended
 
-### `@StatuteRelatesTo`
+### `@StatuteRelatesTo` [MOVED → draft 2 §Open-ended]
 
 Records an open-ended relation from a statute to any other keyed work,
 expressed via a bibliographer-supplied connector phrase. Covers the cases
