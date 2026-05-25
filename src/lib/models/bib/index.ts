@@ -25,7 +25,6 @@ export type {
 	// Dates
 	Date,
 	DateCertainty,
-	Date3,
 	// Locator
 	LocatorScheme,
 	Locator,

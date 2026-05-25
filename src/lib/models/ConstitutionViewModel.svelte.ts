@@ -13,7 +13,7 @@
  * with the Rust backend / .bib file.
  */
 
-import type { ArchivalLocation, BibKey, ConstitutionEntry, Date as BibDate } from './bib';
+import type { BibKey, ConstitutionEntry, Date as BibDate } from './bib';
 import { DateViewModel } from './DateViewModel.svelte';
 
 export interface ValidationError {
@@ -45,9 +45,6 @@ export class ConstitutionViewModel implements ConstitutionEntry {
 
 	// ── Cross-cutting ──────────────────────────────────────────────────────
 	hereinafter = $state('');
-	archival = $state<ArchivalLocation | undefined>(undefined);
-	url = $state('');
-	archival_method = $state<'tool' | 'on_file' | undefined>(undefined);
 	tribal_citation = $state('');
 	language = $state('');
 	name_translation = $state('');
@@ -61,11 +58,6 @@ export class ConstitutionViewModel implements ConstitutionEntry {
 		return !this.in_force;
 	}
 
-	/** Cross-cutting: archival_method mandatory when url is populated. */
-	get requiresArchivalMethod(): boolean {
-		return !!this.url.trim();
-	}
-
 	// ── Validation ─────────────────────────────────────────────────────────
 
 	get errors(): ValidationError[] {
@@ -77,12 +69,6 @@ export class ConstitutionViewModel implements ConstitutionEntry {
 			errs.push({
 				field: 'adoption_year',
 				message: 'Adoption year is required when the constitution is no longer in force'
-			});
-		}
-		if (this.requiresArchivalMethod && !this.archival_method) {
-			errs.push({
-				field: 'archival_method',
-				message: 'Archival method is required when URL is populated'
 			});
 		}
 		for (const e of this.adoptionYearVM.errors) {
@@ -119,9 +105,6 @@ export class ConstitutionViewModel implements ConstitutionEntry {
 		Object.assign(vm.provisionYearVM, DateViewModel.from(raw.provision_year));
 
 		vm.hereinafter = raw.hereinafter ?? '';
-		vm.archival = raw.archival;
-		vm.url = raw.url ?? '';
-		vm.archival_method = raw.archival_method;
 		vm.tribal_citation = raw.tribal_citation ?? '';
 		vm.language = raw.language ?? '';
 		vm.name_translation = raw.name_translation ?? '';
@@ -152,9 +135,6 @@ export class ConstitutionViewModel implements ConstitutionEntry {
 		if (provision) snap.provision_year = provision;
 
 		if (this.hereinafter.trim()) snap.hereinafter = this.hereinafter;
-		if (this.archival) snap.archival = this.archival;
-		if (this.url.trim()) snap.url = this.url;
-		if (this.archival_method) snap.archival_method = this.archival_method;
 		if (this.tribal_citation.trim()) snap.tribal_citation = this.tribal_citation;
 		if (this.language.trim()) snap.language = this.language;
 		if (this.name_translation.trim()) snap.name_translation = this.name_translation;

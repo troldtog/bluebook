@@ -111,23 +111,21 @@ export interface Title {
 // Dates
 // ---------------------------------------------------------------------------
 
+export type DateCertainty = 'certain' | 'approximate' | 'unavailable';
+
 export interface Date {
-	/** ISO 8601: year only, year-month, or full date as precision warrants. */
-	value: string;
+	/** ISO 8601: year only, year-month, or full date as precision warrants. Omit when certainty = "unavailable". */
+	value?: string;
 	/**
 	 * 24-hour format with time zone designation. Mandatory for listserv and
 	 * social media comments; recommended for online sources.
 	 */
 	timestamp?: string;
-}
-
-export type DateCertainty = 'certain' | 'approximate' | 'unavailable';
-
-/** Used for R23 sources where date certainty is itself a datum. */
-export interface Date3 {
-	/** ISO 8601; omit when certainty = "unavailable". */
-	value?: string;
-	certainty: DateCertainty;
+	/**
+	 * When absent, value is rendered as-is. For R23 sources, certainty is
+	 * mandatory. "unavailable" emits "n.d." regardless of value.
+	 */
+	certainty?: DateCertainty;
 }
 
 // ---------------------------------------------------------------------------
@@ -502,30 +500,14 @@ export type ProvisionHistory = SectionHistory;
 // ---------------------------------------------------------------------------
 
 /**
- * Fields available on all entry types, including inline entries within
- * AccessedVia.host.
+ * Fields available on all work entry types (draft-2 subset).
+ *
+ * Removed from v1: archival, url, archival_method (→ @ArchivedAt relation),
+ * accessed_via, reported_by, related_authority, database_citations
+ * (→ dedicated relation entry types), forthcoming (→ @PublishedIn).
  */
 export interface CrossCuttingFields extends Identifiable {
 	hereinafter?: string;
-	archival?: ArchivalLocation;
-	url?: string;
-	/**
-	 * Mandatory when url is populated.
-	 * - "tool":    archive URL appended in brackets after primary URL.
-	 * - "on_file": saved copy location in parenthetical after URL.
-	 */
-	archival_method?: 'tool' | 'on_file';
-	accessed_via?: AccessedVia[];
-	/**
-	 * Location infrastructure through which this source is accessible.
-	 * Parallel to accessed_via but for compilation hosts without
-	 * independent citational identity. See ReportedBy.
-	 */
-	reported_by?: ReportedBy[];
-	related_authority?: RelatedAuthority[];
-	database_citations?: DatabaseCitation[];
-	/** R15 and R16 types only. */
-	forthcoming?: boolean;
 	/**
 	 * Tribal Nation's own citation format.  When populated, renders as primary
 	 * citation with Bluebook form in square brackets following.

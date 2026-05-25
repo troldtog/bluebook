@@ -603,3 +603,115 @@ captured by any drafted relation type.
 
   To be formally integrated into `relational_schema.md` when relation
   drafting work resumes.
+
+---
+
+## Cross-cutting fields
+
+- [ ] **[OPEN] Drop superseded cross-cutting fields.** Four cross-cutting
+  fields on all work entry types are redundant with relation types that now
+  cover their semantics. They should be removed from the schema and from
+  all ViewModels:
+
+  - `archival: ArchivalLocation` — superseded by `@ArchivedAt`; already
+    flagged as legacy in the draft 2 comment.
+  - `url: string` + `archival_method: enum` — superseded by `@AccessedVia`
+    (J2 pattern) + `@PreservedAt` (J3 pattern); the inline url field is a
+    simplified version of the full relation machinery and should give way to
+    it.
+  - `forthcoming: bool` — superseded by `@WillBePublishedIn` /
+    `@WillBeCodified`; already flagged as prefer-the-relation in the draft 2
+    comment.
+
+  Removing these four fields (three logical cross-cutting concerns) takes
+  the cross-cutting block from 9 fields to 5: `hereinafter`,
+  `tribal_citation`, `language`, `name_translation`, `org_doc_symbol`,
+  `org_sales_number`.
+
+- [ ] **[OPEN] `tribal_citation` — promote from `string` to
+  `TribalCitationRef` and introduce `TribalCitationFragment`.**
+
+  `tribal_citation: string` as a flat cross-cutting field cannot support
+  pinciting into a tribal source. A bibliographer who needs `[Tribal
+  Citation] at § 4.2` to resolve at cite time has no mechanism for it under
+  the current schema. Promoting to a structured type unlocks the locator
+  machinery.
+
+  **`TribalCitationRef`** — the new type of the cross-cutting field. Parallel
+  to `@AccessedVia`'s inline-vs-fragment-keyed pattern:
+
+  ```
+  TribalCitationRef:
+    fragment:  TribalCitationFragment key  OPTIONAL  -- structured, pincitable
+    citation:  string                      COND      -- inline; mandatory when
+                                                         fragment absent; records
+                                                         the tribal format as a
+                                                         string with no pincite
+                                                         capability
+    locator:   BoundLocator               OPTIONAL  -- only meaningful when
+                                                         fragment present; supplies
+                                                         edge_datum slot values for
+                                                         the fragment's UnboundLocator
+  ```
+
+  **`TribalCitationFragment`** — a user-declared fragment type. Never
+  pre-populated: T1.5 lists 574 federally recognized Tribal Nations and
+  instructs bibliographers to check whether the nation has its own format
+  (R22.1), but defines no formats. The bibliographer working in tribal law
+  declares the fragment once and references it across their tribal-source
+  entries.
+
+  ```
+  TribalCitationFragment:
+    nation:    string           MANDATORY  -- full tribal nation name; never
+                                               abbreviated per R22 general rule
+    template:  string           MANDATORY  -- LaTeX template string; #name
+                                               markers (see below) must match
+                                               slot names declared in locator
+    locator:   UnboundLocator   MANDATORY  -- slot declarations; slot names are
+                                               the authoritative source for marker
+                                               names used in template
+  ```
+
+  **Template marker syntax.** Substitution markers use `#name` notation,
+  mimicking TeX argument notation. The renderer (Rust layer) substitutes
+  `#name` tokens with resolved slot values before handing the output to TeX.
+  Because substitution happens before TeX processing, the markers are never
+  seen by TeX's parameter machinery. A literal `#` in the citation output is
+  written as `\#` in the template, which the Rust substitution pass leaves
+  untouched (it does not match the `#identifier` pattern) and TeX renders as
+  a hash sign.
+
+  **Parse-time validation.** Every `#name` token in `template` (where `name`
+  is an identifier not preceded by `\`) must match a slot name in `locator`,
+  and every slot name in `locator` must appear as a `#name` token in
+  `template`. Mismatch in either direction is a parse-time error.
+
+  **Semantics.** `tribal_citation` is a presentational directive ("render this
+  citation in this format first; Bluebook form in brackets following"), not a
+  publication or access relation. It does not belong in the Publication and
+  access relation family. It remains a cross-cutting field on the work entry,
+  with its type changed from `string` to `TribalCitationRef`.
+
+- [ ] **[OPEN] Templated fragment composition in `TribalCitationFragment`.**
+
+  A bibliographer working extensively in tribal law may separately declare a
+  `JurisdictionFragment` for the Navajo Nation, a `ReporterFragment` for the
+  Navajo Nation Reporter, and a `TribalCitationFragment` assembling citations
+  from those sources. The question is whether the `TribalCitationFragment`'s
+  `UnboundLocator` slots can reference fields on those other fragments rather
+  than only fields on the work entry.
+
+  Current `LocatorSlot.source` values (`work_field`, `edge_datum`,
+  `invoke_time`) do not include a `fragment_field` source type. Fixed strings
+  that come from another fragment — the reporter abbreviation "Nav. R.", for
+  instance — can be hardcoded directly into the `template` string rather than
+  declared as slots, since they do not vary per-cite. This is acceptable for
+  the abbreviation case.
+
+  The open question is whether a more general `fragment_field` slot source —
+  allowing a slot to pull its value from a named field on a referenced
+  fragment — is needed, or whether hardcoding fixed strings in the template is
+  sufficient for all anticipated tribal citation assembly patterns. Resolve
+  during test-drive of the `TribalCitationFragment` design against real
+  tribal-law bibliography scenarios. If no forcing case arises, close as YAGNI.

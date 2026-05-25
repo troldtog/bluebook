@@ -8,7 +8,7 @@
 import type {
   CrossCuttingFields,
   Author,
-  Date3,
+  Date,
   Title,
 } from "./core_types";
 
@@ -26,7 +26,7 @@ export interface ArchivalEntry extends CrossCuttingFields {
   type: "archival";
   author?: Author;
   title?: Title;
-  date: Date3;
+  date: Date;
   prepared_for?: string;
 }
 
@@ -38,7 +38,7 @@ export interface CourtPaperEntry extends CrossCuttingFields {
   case_citation?: string;
   law_clerk?: boolean;
   title: string;
-  date: Date3;
+  date: Date;
 }
 
 export interface AdminProceedingEntry extends CrossCuttingFields {
@@ -46,7 +46,7 @@ export interface AdminProceedingEntry extends CrossCuttingFields {
   title: string;
   tribunal: string;
   case_number: string;
-  date: Date3;
+  date: Date;
 }
 
 export interface TangibleObjectEntry extends CrossCuttingFields {
@@ -54,5 +54,5 @@ export interface TangibleObjectEntry extends CrossCuttingFields {
   title?: Title;
   creator?: string;
   type_label?: string;
-  date: Date3;
+  date: Date;
 }

@@ -110,31 +110,6 @@
 		</label>
 
 		<label class="label text-sm">
-			<span>URL</span>
-			<input
-				class="input font-mono text-sm"
-				type="text"
-				placeholder="https://"
-				bind:value={viewModel.url}
-			/>
-		</label>
-
-		{#if viewModel.requiresArchivalMethod}
-			<label class="label border-l-2 border-warning-500/40 pl-4 text-sm">
-				<span>
-					Archival method
-					<span class="text-error-500" aria-hidden="true">*</span>
-					<span class="font-normal text-surface-400">— required when URL is populated</span>
-				</span>
-				<select class="select text-sm" bind:value={viewModel.archival_method}>
-					<option value={undefined}>Select method…</option>
-					<option value="tool">tool — archive URL appended in brackets</option>
-					<option value="on_file">on_file — saved copy location parenthetical</option>
-				</select>
-			</label>
-		{/if}
-
-		<label class="label text-sm">
 			<span>Language <span class="font-normal text-surface-400">(ISO 639-1)</span></span>
 			<input
 				class="input font-mono text-sm"

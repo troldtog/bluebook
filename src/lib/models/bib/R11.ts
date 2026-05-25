@@ -8,7 +8,7 @@
  * respectively; see doc/relational_schema.md and doc/entry_type_schema_draft2.md.
  */
 
-import type { ArchivalLocation, BibKey, Date } from './core_types';
+import type { BibKey, Date } from './core_types';
 
 // ---------------------------------------------------------------------------
 // Entry type
@@ -42,18 +42,6 @@ export interface ConstitutionEntry {
 	// ── Cross-cutting (draft-2 subset) ───────────────────────────────────────
 
 	hereinafter?: string;
-
-	/** Legacy slot; prefer @ArchivedAt relation for new entries. */
-	archival?: ArchivalLocation;
-
-	url?: string;
-
-	/**
-	 * Mandatory when url is populated.
-	 *  - "tool":    archive URL appended in brackets after primary URL.
-	 *  - "on_file": saved copy location in parenthetical after URL.
-	 */
-	archival_method?: 'tool' | 'on_file';
 
 	/**
 	 * Tribal Nation's own citation format.  When populated, renders as primary

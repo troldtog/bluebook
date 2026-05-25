@@ -27,7 +27,7 @@
  *   entry.date = dateModel.toBibEntry();
  */
 
-import type { Date as BibDate } from '$lib/types';
+import type { Date as BibDate, DateCertainty } from '$lib/models/bib';
 
 // ---------------------------------------------------------------------------
 // Precision
@@ -68,6 +68,7 @@ export class DateViewModel implements BibDate {
   timezone  = $state('');
   precision = $state<Precision>('year');
   bce       = $state(false);
+  certainty = $state<DateCertainty | undefined>(undefined);
 
   // ── BibDate interface satisfaction ─────────────────────────────────────
   //
@@ -212,7 +213,11 @@ export class DateViewModel implements BibDate {
    */
   static from(raw?: BibDate): DateViewModel {
     const vm = new DateViewModel();
-    if (!raw?.value) return vm;
+    if (!raw) return vm;
+
+    if (raw.certainty) vm.certainty = raw.certainty;
+
+    if (!raw.value) return vm;
 
     // Detect BCE: string starts with '-' (e.g. "-0043") or is exactly "0000" (1 BCE).
     // A leading '-' means split gives ['', 'NNNN', ...] so we strip it first.
@@ -260,7 +265,15 @@ export class DateViewModel implements BibDate {
    * schema distinction between "not populated" and "empty".
    */
   toSnapshot(): BibDate | undefined {
+    if (this.certainty === 'unavailable') {
+      const snap: BibDate = { certainty: 'unavailable' };
+      if (this.timestamp) snap.timestamp = this.timestamp;
+      return snap;
+    }
     if (!this.value) return undefined;
-    return { value: this.value, timestamp: this.timestamp };
+    const snap: BibDate = { value: this.value };
+    if (this.timestamp) snap.timestamp = this.timestamp;
+    if (this.certainty) snap.certainty = this.certainty;
+    return snap;
   }
 }

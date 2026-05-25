@@ -59,8 +59,8 @@ compound type has been retired in favor of `JurisdictionFragment` (see
 
 ### `Author`
 
-The standard author representation. Used for all author, editor,
-translator, and party fields. What is mandatory within the struct
+The standard author representation. Used for all author, editor, and
+translator fields. What is mandatory within the struct
 is determined by the containing field's rules, not by this definition.
 
 `parties` accepts either a flat list of `Individual` entries (coequal,
@@ -94,7 +94,7 @@ Author:
                                             list<Individual> to encode
                                             "individual(s) on behalf of
                                             institution" — see above
-  et_al_override:  bool      OPTIONAL  -- force et al. even when ≤3 authors;
+  et_al_override:  bool      OPTIONAL  -- suppress et al. even when >3 authors;
                                             BIB option when full list not
                                             particularly relevant
 
@@ -181,24 +181,15 @@ Date:
                               -- 24-hour format with time zone designation;
                                    mandatory for listserv and social media
                                    comments; recommended for online sources
-```
-
-For R23 sources where date certainty is itself a datum, use `Date3`.
-
----
-
-### `Date3`
-
-```
-Date3:
-  value:       string    OPTIONAL  -- ISO 8601; omit when certainty = unavailable
-  certainty:   enum      MANDATORY
+  certainty:   enum      OPTIONAL
                  certain      -- emit value as-is
                  approximate  -- prefix "c." before value
                  unavailable  -- emit "n.d." regardless of value
+
 ```
 
----
+For R23 sources where date certainty is itself a datum, `certainty` is mandatory.
+
 
 ### `TreatyDate`
 
@@ -739,19 +730,6 @@ Available on all work entry types.
 id                  string              MANDATORY -- an identifier for use with complex pincites.
                                                       Auto populated based on abbreviation or bibkey.
 hereinafter:        string              OPTIONAL
-archival:           ArchivalLocation    OPTIONAL  -- legacy slot; for new entries
-                                                      prefer the @ArchivedAt
-                                                      relation (see §Custody
-                                                      and preservation)
-url:                string              OPTIONAL
-archival_method:    enum                COND      -- mandatory when url populated
-                      tool    -- archive URL in brackets after url
-                      on_file -- saved copy location in parenthetical after url
-forthcoming:        bool               OPTIONAL  -- R15 and R16 types only;
-                                                      prefer @WillBePublishedIn
-                                                      or @WillBeCodified when
-                                                      the anticipated host is
-                                                      independently keyed
 tribal_citation:    string             OPTIONAL  -- Tribal Nation's own citation
                                                       format for this source;
                                                       freeform; when populated,
@@ -1875,7 +1853,7 @@ map onto existing types: `@constitution`, `@statute`, `@bill`
 ```
 author:       Author    OPTIONAL
 title:        Title     OPTIONAL
-date:         Date3     MANDATORY
+date:         Date     MANDATORY
 prepared_for: string    OPTIONAL
 ```
 
@@ -1894,7 +1872,7 @@ court_tier:    enum      MANDATORY  scotus_federal | other
 docket:        string    COND
 law_clerk:     bool      OPTIONAL
 title:         string    MANDATORY
-date:          Date3     MANDATORY
+date:          Date     MANDATORY
 ```
 
 Required relation: exactly one `@FiledIn` edge with `filingId =
@@ -1912,7 +1890,7 @@ are accordingly absent.
 
 ```
 title:        string    MANDATORY
-date:         Date3     MANDATORY
+date:         Date     MANDATORY
 ```
 
 Required relation: exactly one `@FiledIn` edge with `filingId =
@@ -1926,7 +1904,7 @@ Required relation: exactly one `@FiledIn` edge with `filingId =
 title:    Title     OPTIONAL
 creator:  string    OPTIONAL
 type:     string    OPTIONAL
-date:     Date3     MANDATORY
+date:     Date     MANDATORY
 ```
 
 ---
@@ -3337,6 +3315,8 @@ inference required.
                                                1–3", "pts. 1 & 2" rendered
                                                from list order; no part_number
                                                field on parts or rollup
+  title:            string      OPTIONAL -- title of the overall work, if omitted will 
+                                               attempt to be filled by inference from the parts   
   description_long: string      OPTIONAL  -- bibliographer notes
 ```
 
@@ -3344,7 +3324,7 @@ inference required.
 share an entry type. Parse-time validation; no mixing `@article`
 parts with `@book` parts in one rollup.
 
-**Metadata: just the parts list.** No project-level title, date,
+**Metadata: just the parts list.** No project-level date,
 host, or other fields — all derivable from the parts. Project-level
 dates are rejected as YAGNI; per-part dates live naturally on each
 part's own entry.
@@ -3428,7 +3408,14 @@ AlternativeName @case
 
 Title (struct)  @manuscript, @online, @image, @archival, @tangibleobject
 
-Date            all types except those using Date3
+Date            With certainty optional:  @book, @supplement, @article, @magazine,
+                @newspaper, @manuscript, @correspondence, @pressrelease, @speech,
+                @interview, @workingpaper, @online, @webcomment, @film, @tvseries,
+                @onlinevideo, @audio, @image, @socialmediapost, @case, @courtfiling,
+                @PublishedIn, @modelcode, @ethicsopinion, @bill, @hearing, @report,
+                @committeeprint, @debate, @regulatorypetition, @admincase, @WillBeCodified,
+                @Edition, @PhotoReprint
+                With certainty mandatory: @archival, @courtpaper, @adminproceeding, @tangibleobject
 
 BoundLocator    @PublishedIn (locator), @WillBePublishedIn (locator),
                 @ReprintedIn (first_page), @HeardIn (first_page),
@@ -3445,8 +3432,6 @@ UnboundLocator  ReporterFragment, JournalFragment, JurisdictionFragment
                 via pincite_scheme reference
 
 AccessCurrency  @AccessedVia (currency)
-
-Date3           @archival, @courtpaper, @adminproceeding, @tangibleobject
 
 ArchivalLocation all types (cross-cutting, legacy; prefer @ArchivedAt
                 for new entries)

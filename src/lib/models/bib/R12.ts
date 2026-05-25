@@ -14,7 +14,6 @@
  */
 
 import type {
-	ArchivalLocation,
 	Author,
 	CrossCuttingFields,
 	Date,
@@ -111,15 +110,6 @@ export interface StatuteEntry {
 	// ── Cross-cutting (draft-2 subset) ───────────────────────────────────────
 
 	hereinafter?: string;
-	/** Legacy slot; prefer @ArchivedAt relation for new entries. */
-	archival?: ArchivalLocation;
-	url?: string;
-	/**
-	 * Mandatory when url is populated.
-	 *  - "tool":    archive URL appended in brackets after primary URL.
-	 *  - "on_file": saved copy location in parenthetical after URL.
-	 */
-	archival_method?: 'tool' | 'on_file';
 	tribal_citation?: string;
 	language?: string;
 	name_translation?: string;
