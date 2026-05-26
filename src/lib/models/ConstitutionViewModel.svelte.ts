@@ -3,37 +3,28 @@
  *
  * View-model for the draft-2 `ConstitutionEntry` work entry.
  *
- * Implements `ConstitutionEntry` so a TypeScript compile error is the first
- * signal that the schema interface has drifted from this class.  Mandatory
- * field drift → compile error; optional field drift → visible omission in
- * the UI.
- *
- * Mirrors the `DateViewModel` shape: reactive $state fields, $derived getters
- * for COND validity, `from(raw)` factory and `toSnapshot()` for round-trip
- * with the Rust backend / .bib file.
+ * Cross-cutting fields (id, hereinafter, tribal_citation, language,
+ * name_translation, org_doc_symbol, org_sales_number) live in the base class.
+ * Only R11-specific fields and logic appear here.
  */
 
 import type { BibKey, ConstitutionEntry, Date as BibDate } from './bib';
+import { CrossCuttingViewModel } from './CrossCuttingViewModel.svelte';
 import { DateViewModel } from './DateViewModel.svelte';
 
-export interface ValidationError {
-	field: string;
-	message: string;
-}
+export type { ValidationError } from './CrossCuttingViewModel.svelte';
 
-export class ConstitutionViewModel implements ConstitutionEntry {
+export class ConstitutionViewModel extends CrossCuttingViewModel implements ConstitutionEntry {
 	readonly type = 'constitution' as const;
 
 	// ── Mandatory ──────────────────────────────────────────────────────────
-	id = $state('');
 	jurisdiction = $state<BibKey>('');
-	in_force = $state(true);
+	in_force     = $state(true);
 
 	// ── Optional / COND ────────────────────────────────────────────────────
 	nongovernmental = $state<boolean | undefined>(undefined);
 
-	/** Nested date view-models; their toSnapshot() result feeds the getters below. */
-	readonly adoptionYearVM = new DateViewModel();
+	readonly adoptionYearVM  = new DateViewModel();
 	readonly provisionYearVM = new DateViewModel();
 
 	get adoption_year(): BibDate | undefined {
@@ -43,25 +34,16 @@ export class ConstitutionViewModel implements ConstitutionEntry {
 		return this.provisionYearVM.toSnapshot();
 	}
 
-	// ── Cross-cutting ──────────────────────────────────────────────────────
-	hereinafter = $state('');
-	tribal_citation = $state('');
-	language = $state('');
-	name_translation = $state('');
-	org_doc_symbol = $state('');
-	org_sales_number = $state('');
-
 	// ── Derived COND ───────────────────────────────────────────────────────
 
-	/** R11: adoption_year mandatory when in_force = false. */
 	get requiresAdoptionYear(): boolean {
 		return !this.in_force;
 	}
 
 	// ── Validation ─────────────────────────────────────────────────────────
 
-	get errors(): ValidationError[] {
-		const errs: ValidationError[] = [];
+	override get errors() {
+		const errs = super.errors;
 		if (!this.jurisdiction.trim()) {
 			errs.push({ field: 'jurisdiction', message: 'Jurisdiction is required' });
 		}
@@ -80,66 +62,37 @@ export class ConstitutionViewModel implements ConstitutionEntry {
 		return errs;
 	}
 
-	get isValid(): boolean {
-		return this.errors.length === 0;
-	}
-
-	errorFor(field: string): string | undefined {
-		return this.errors.find((e) => e.field === field)?.message;
-	}
-
 	// ── Factory ────────────────────────────────────────────────────────────
 
 	static from(raw?: ConstitutionEntry): ConstitutionViewModel {
-		const vm = new ConstitutionViewModel();
+		const vm = super.from(raw) as ConstitutionViewModel;
 		if (!raw) return vm;
 
-		vm.id = raw.id;
 		vm.jurisdiction = raw.jurisdiction;
-		vm.in_force = raw.in_force;
-
+		vm.in_force     = raw.in_force;
 		if (raw.nongovernmental !== undefined) vm.nongovernmental = raw.nongovernmental;
 
-		// Nested dates — reassign via DateViewModel.from
-		Object.assign(vm.adoptionYearVM, DateViewModel.from(raw.adoption_year));
+		Object.assign(vm.adoptionYearVM,  DateViewModel.from(raw.adoption_year));
 		Object.assign(vm.provisionYearVM, DateViewModel.from(raw.provision_year));
-
-		vm.hereinafter = raw.hereinafter ?? '';
-		vm.tribal_citation = raw.tribal_citation ?? '';
-		vm.language = raw.language ?? '';
-		vm.name_translation = raw.name_translation ?? '';
-		vm.org_doc_symbol = raw.org_doc_symbol ?? '';
-		vm.org_sales_number = raw.org_sales_number ?? '';
 
 		return vm;
 	}
 
 	// ── Serialization ──────────────────────────────────────────────────────
 
-	/**
-	 * Returns a draft-2 ConstitutionEntry, omitting any optional field that
-	 * is empty / unset.  Schema distinguishes "absent" from "empty"; the
-	 * snapshot honors that.
-	 */
 	toSnapshot(): ConstitutionEntry {
 		const snap: ConstitutionEntry = {
-			type: 'constitution',
-			id: this.id,
+			type:         'constitution',
+			id:           this.id,
 			jurisdiction: this.jurisdiction,
-			in_force: this.in_force
+			in_force:     this.in_force
 		};
 		if (this.nongovernmental !== undefined) snap.nongovernmental = this.nongovernmental;
 		const adoption = this.adoptionYearVM.toSnapshot();
-		if (adoption) snap.adoption_year = adoption;
+		if (adoption)  snap.adoption_year  = adoption;
 		const provision = this.provisionYearVM.toSnapshot();
 		if (provision) snap.provision_year = provision;
-
-		if (this.hereinafter.trim()) snap.hereinafter = this.hereinafter;
-		if (this.tribal_citation.trim()) snap.tribal_citation = this.tribal_citation;
-		if (this.language.trim()) snap.language = this.language;
-		if (this.name_translation.trim()) snap.name_translation = this.name_translation;
-		if (this.org_doc_symbol.trim()) snap.org_doc_symbol = this.org_doc_symbol;
-		if (this.org_sales_number.trim()) snap.org_sales_number = this.org_sales_number;
+		this.snapCrossCutting(snap);
 		return snap;
 	}
 }

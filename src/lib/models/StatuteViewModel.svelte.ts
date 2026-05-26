@@ -3,68 +3,37 @@
  *
  * View-model for the draft-2 `StatuteEntry` work entry.
  *
- * Implements `StatuteEntry` for compile-time drift detection (see
- * ConstitutionViewModel for the rationale).  No nested date — statute
- * entries don't carry a work-intrinsic date; enactment / effective dates
- * are properties of @PublishedIn or @Codified relation edges.
+ * Cross-cutting fields live in the base class.  No nested date — statute
+ * entries don't carry a work-intrinsic date; enactment / effective dates are
+ * properties of @PublishedIn or @Codified relation edges.
  *
- * `pincite_scheme` is held as `BibKey | undefined` (the bare-reference form
- * of `SchemeRef`).  The `{ scheme, survives }` override form is a follow-up;
- * stories needing the override would round-trip via `from(raw)` /
- * `toSnapshot()` once that form lands.
+ * `pincite_scheme` is held as `BibKey | undefined` (bare-reference form of
+ * `SchemeRef`).  The `{ scheme, survives }` override form is a follow-up.
  */
 
 import type { BibKey, StatuteEntry } from './bib';
+import { CrossCuttingViewModel } from './CrossCuttingViewModel.svelte';
 
-export interface ValidationError {
-	field: string;
-	message: string;
-}
+export type { ValidationError } from './CrossCuttingViewModel.svelte';
 
-export class StatuteViewModel implements StatuteEntry {
+export class StatuteViewModel extends CrossCuttingViewModel implements StatuteEntry {
 	readonly type = 'statute' as const;
 
-	// ── Mandatory ──────────────────────────────────────────────────────────
-	id = $state('');
-
 	// ── Optional ───────────────────────────────────────────────────────────
-	statute_name = $state('');
+	statute_name         = $state('');
 	statute_abbreviation = $state('');
-	cite_by_name = $state<boolean | undefined>(undefined);
+	cite_by_name         = $state<boolean | undefined>(undefined);
 
 	/** Bare-reference form only; override form is a follow-up. */
 	pincite_scheme = $state<BibKey | undefined>(undefined);
 
-	// ── Cross-cutting ──────────────────────────────────────────────────────
-	hereinafter = $state('');
-	tribal_citation = $state('');
-	language = $state('');
-	name_translation = $state('');
-	org_doc_symbol = $state('');
-	org_sales_number = $state('');
-
-	// ── Validation ─────────────────────────────────────────────────────────
-
-	get errors(): ValidationError[] {
-		return [];
-	}
-
-	get isValid(): boolean {
-		return this.errors.length === 0;
-	}
-
-	errorFor(field: string): string | undefined {
-		return this.errors.find((e) => e.field === field)?.message;
-	}
-
 	// ── Factory ────────────────────────────────────────────────────────────
 
 	static from(raw?: StatuteEntry): StatuteViewModel {
-		const vm = new StatuteViewModel();
+		const vm = super.from(raw) as StatuteViewModel;
 		if (!raw) return vm;
 
-		vm.id = raw.id;
-		vm.statute_name = raw.statute_name ?? '';
+		vm.statute_name         = raw.statute_name         ?? '';
 		vm.statute_abbreviation = raw.statute_abbreviation ?? '';
 		if (raw.cite_by_name !== undefined) vm.cite_by_name = raw.cite_by_name;
 
@@ -76,34 +45,18 @@ export class StatuteViewModel implements StatuteEntry {
 			vm.pincite_scheme = raw.pincite_scheme.scheme;
 		}
 
-		vm.hereinafter = raw.hereinafter ?? '';
-		vm.tribal_citation = raw.tribal_citation ?? '';
-		vm.language = raw.language ?? '';
-		vm.name_translation = raw.name_translation ?? '';
-		vm.org_doc_symbol = raw.org_doc_symbol ?? '';
-		vm.org_sales_number = raw.org_sales_number ?? '';
-
 		return vm;
 	}
 
 	// ── Serialization ──────────────────────────────────────────────────────
 
 	toSnapshot(): StatuteEntry {
-		const snap: StatuteEntry = {
-			type: 'statute',
-			id: this.id
-		};
-		if (this.statute_name.trim()) snap.statute_name = this.statute_name;
+		const snap: StatuteEntry = { type: 'statute', id: this.id };
+		if (this.statute_name.trim())         snap.statute_name         = this.statute_name;
 		if (this.statute_abbreviation.trim()) snap.statute_abbreviation = this.statute_abbreviation;
-		if (this.cite_by_name !== undefined) snap.cite_by_name = this.cite_by_name;
-		if (this.pincite_scheme) snap.pincite_scheme = this.pincite_scheme;
-
-		if (this.hereinafter.trim()) snap.hereinafter = this.hereinafter;
-		if (this.tribal_citation.trim()) snap.tribal_citation = this.tribal_citation;
-		if (this.language.trim()) snap.language = this.language;
-		if (this.name_translation.trim()) snap.name_translation = this.name_translation;
-		if (this.org_doc_symbol.trim()) snap.org_doc_symbol = this.org_doc_symbol;
-		if (this.org_sales_number.trim()) snap.org_sales_number = this.org_sales_number;
+		if (this.cite_by_name !== undefined)  snap.cite_by_name         = this.cite_by_name;
+		if (this.pincite_scheme)              snap.pincite_scheme       = this.pincite_scheme;
+		this.snapCrossCutting(snap);
 		return snap;
 	}
 }
