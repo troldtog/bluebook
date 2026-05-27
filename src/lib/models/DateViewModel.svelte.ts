@@ -211,6 +211,8 @@ export class DateViewModel implements BibDate {
    * bib entry). Returns a new DateViewModel at year precision if raw is
    * absent or has no value.
    */
+  static empty(): DateViewModel { return new DateViewModel(); }
+
   static from(raw?: BibDate): DateViewModel {
     const vm = new DateViewModel();
     if (!raw) return vm;

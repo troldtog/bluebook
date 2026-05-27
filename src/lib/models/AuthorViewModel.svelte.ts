@@ -61,6 +61,8 @@ export class IndividualViewModel implements Individual {
 		this.attribution_confidence = raw.attribution_confidence;
 	}
 
+	static empty(): IndividualViewModel { return new IndividualViewModel(); }
+
 	static from(raw?: Individual): IndividualViewModel {
 		const vm = new IndividualViewModel();
 		if (raw) vm.hydrateFrom(raw);
@@ -96,6 +98,8 @@ export class RelationViewModel {
 		];
 	}
 
+	static empty(): RelationViewModel { return new RelationViewModel(); }
+
 	hydrate(raw: Relation): void {
 		this.fromPartyVM.hydrateFrom(raw.from_party);
 		this.connector = raw.connector;
@@ -115,6 +119,8 @@ export class RelationViewModel {
 export class InstitutionViewModel {
 	subdivisions = $state<string[]>([]);
 	abbreviation = $state('');
+
+	static empty(): InstitutionViewModel { return new InstitutionViewModel(); }
 
 	hydrate(raw: Institution): void {
 		this.subdivisions = [...raw.subdivisions];
@@ -198,6 +204,8 @@ export class AuthorViewModel implements Author {
 		}
 		if (raw.et_al_override !== undefined) this.et_al_override = raw.et_al_override;
 	}
+
+	static empty(): AuthorViewModel { return new AuthorViewModel(); }
 
 	static from(raw?: Author): AuthorViewModel {
 		const vm = new AuthorViewModel();

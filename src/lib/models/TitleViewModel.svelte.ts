@@ -16,6 +16,8 @@ export class TitleViewModel implements Title {
 	real     = $state(true);
 	subtitle = $state('');
 
+	static empty(): TitleViewModel { return new TitleViewModel(); }
+
 	static from(raw?: Title): TitleViewModel {
 		const vm = new TitleViewModel();
 		if (!raw) return vm;
