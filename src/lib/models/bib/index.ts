@@ -205,6 +205,23 @@ export type {
 } from './R23';
 
 // ---------------------------------------------------------------------------
+// Snapshot — honest return type for ViewModel.toSnapshot()
+// ---------------------------------------------------------------------------
+
+/**
+ * Return type for all ViewModel toSnapshot() methods.
+ * Makes every field optional, reflecting that mandatory-field enforcement
+ * is Rust's job at commit time. The ViewModel's job is null-safety during
+ * editing; toSnapshot() strips empties back out rather than asserting
+ * completeness.
+ *
+ * implements EntryType on ViewModels is for compile-time drift detection
+ * only — it holds because all compound types (Author, Date, etc.) have
+ * all-optional fields, so a defensively-populated {} satisfies them.
+ */
+export type Snapshot<T> = Partial<T>;
+
+// ---------------------------------------------------------------------------
 // BibEntry — discriminated union of all concrete entry types
 // ---------------------------------------------------------------------------
 

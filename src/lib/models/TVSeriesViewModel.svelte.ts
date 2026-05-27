@@ -1,0 +1,50 @@
+import type { Date as BibDate, TVSeriesEntry, TVMedium } from '$lib/models/bib';
+import { CrossCuttingViewModel } from './CrossCuttingViewModel.svelte';
+import { DateViewModel } from './DateViewModel.svelte';
+
+export type { ValidationError } from './CrossCuttingViewModel.svelte';
+
+export class TVSeriesViewModel extends CrossCuttingViewModel implements TVSeriesEntry {
+	readonly type = 'tvseries' as const;
+
+	title          = $state('');
+	episode_title  = $state('');
+	medium         = $state<TVMedium>('streaming');
+	distributor    = $state('');
+	readonly dateVM = new DateViewModel();
+
+	get date(): BibDate { return this.dateVM.toSnapshot() ?? {}; }
+
+	override get errors() {
+		const errs = super.errors;
+		if (!this.title.trim())        errs.push({ field: 'title',       message: 'Title is required' });
+		if (!this.distributor.trim())  errs.push({ field: 'distributor', message: 'Distributor is required' });
+		if (!this.dateVM.toSnapshot()) errs.push({ field: 'date',        message: 'Date is required' });
+		return errs;
+	}
+
+	static from(raw?: TVSeriesEntry): TVSeriesViewModel {
+		const vm = super.from(raw) as TVSeriesViewModel;
+		if (!raw) return vm;
+		vm.title         = raw.title;
+		vm.episode_title = raw.episode_title ?? '';
+		vm.medium        = raw.medium;
+		vm.distributor   = raw.distributor;
+		Object.assign(vm.dateVM, DateViewModel.from(raw.date));
+		return vm;
+	}
+
+	toSnapshot(): TVSeriesEntry {
+		const snap: TVSeriesEntry = {
+			type:        'tvseries',
+			id:          this.id,
+			title:       this.title,
+			medium:      this.medium,
+			distributor: this.distributor,
+			date:        this.dateVM.toSnapshot()!,
+		};
+		if (this.episode_title.trim()) snap.episode_title = this.episode_title;
+		this.snapCrossCutting(snap);
+		return snap;
+	}
+}
