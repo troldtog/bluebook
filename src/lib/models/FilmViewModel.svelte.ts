@@ -1,4 +1,4 @@
-import type { Author, Date as BibDate, FilmEntry } from '$lib/models/bib';
+import type { Author, Date as BibDate, FilmEntry, Snapshot } from '$lib/models/bib';
 import { CrossCuttingViewModel } from './CrossCuttingViewModel.svelte';
 import { DateViewModel } from './DateViewModel.svelte';
 import { AuthorViewModel } from './AuthorViewModel.svelte';
@@ -45,15 +45,16 @@ export class FilmViewModel extends CrossCuttingViewModel implements FilmEntry {
 		return vm;
 	}
 
-	toSnapshot(): FilmEntry {
-		const snap: FilmEntry = {
+	toSnapshot(): Snapshot<FilmEntry> {
+		const snap: Snapshot<FilmEntry> = {
 			type:       'film',
 			id:         this.id,
 			title:      this.title,
 			commercial: this.commercial,
 			medium:     this.medium,
-			date:       this.dateVM.toSnapshot()!,
 		};
+		const date = this.dateVM.toSnapshot();
+		if (date)                          snap.date              = date;
 		const creator = this.creatorVM.toSnapshot();
 		if (creator)                       snap.creator           = creator;
 		if (this.production_entity.trim()) snap.production_entity = this.production_entity;

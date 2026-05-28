@@ -4,6 +4,7 @@ import type {
 	SocialMediaPostEntry,
 	SocialMediaContentType,
 	SocialMediaPostType,
+	Snapshot,
 } from '$lib/models/bib';
 import { CrossCuttingViewModel } from './CrossCuttingViewModel.svelte';
 import { DateViewModel } from './DateViewModel.svelte';
@@ -61,17 +62,18 @@ export class SocialMediaPostViewModel extends CrossCuttingViewModel implements S
 		return vm;
 	}
 
-	toSnapshot(): SocialMediaPostEntry {
-		const snap: SocialMediaPostEntry = {
+	toSnapshot(): Snapshot<SocialMediaPostEntry> {
+		const snap: Snapshot<SocialMediaPostEntry> = {
 			type:         'socialmediapost',
 			id:           this.id,
 			handle:       this.handle,
 			platform:     this.platform,
 			content_type: this.content_type,
-			date:         this.dateVM.toSnapshot()!,
 			url:          this.url,
 			post_type:    this.post_type,
 		};
+		const date = this.dateVM.toSnapshot();
+		if (date)                             snap.date               = date;
 		if (this.proper_name.trim())          snap.proper_name        = this.proper_name;
 		const title = this.titleVM.toSnapshot();
 		if (title)                            snap.title              = title;

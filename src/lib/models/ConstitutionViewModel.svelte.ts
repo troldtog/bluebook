@@ -8,7 +8,7 @@
  * Only R11-specific fields and logic appear here.
  */
 
-import type { BibKey, ConstitutionEntry, Date as BibDate } from './bib';
+import type { BibKey, ConstitutionEntry, Date as BibDate, Snapshot } from './bib';
 import { CrossCuttingViewModel } from './CrossCuttingViewModel.svelte';
 import { DateViewModel } from './DateViewModel.svelte';
 
@@ -80,8 +80,8 @@ export class ConstitutionViewModel extends CrossCuttingViewModel implements Cons
 
 	// ── Serialization ──────────────────────────────────────────────────────
 
-	toSnapshot(): ConstitutionEntry {
-		const snap: ConstitutionEntry = {
+	toSnapshot(): Snapshot<ConstitutionEntry> {
+		const snap: Snapshot<ConstitutionEntry> = {
 			type:         'constitution',
 			id:           this.id,
 			jurisdiction: this.jurisdiction,

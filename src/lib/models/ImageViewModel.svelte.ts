@@ -1,4 +1,4 @@
-import type { Author, Date as BibDate, Title, ImageEntry, SourceRelationship } from '$lib/models/bib';
+import type { Author, Date as BibDate, Title, ImageEntry, SourceRelationship, Snapshot } from '$lib/models/bib';
 import { CrossCuttingViewModel } from './CrossCuttingViewModel.svelte';
 import { DateViewModel } from './DateViewModel.svelte';
 import { AuthorViewModel } from './AuthorViewModel.svelte';
@@ -52,8 +52,8 @@ export class ImageViewModel extends CrossCuttingViewModel implements ImageEntry 
 		return vm;
 	}
 
-	toSnapshot(): ImageEntry {
-		const snap: ImageEntry = {
+	toSnapshot(): Snapshot<ImageEntry> {
+		const snap: Snapshot<ImageEntry> = {
 			type:                'image',
 			id:                  this.id,
 			type_label:          this.type_label,

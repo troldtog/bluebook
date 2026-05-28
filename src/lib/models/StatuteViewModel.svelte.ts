@@ -11,7 +11,7 @@
  * `SchemeRef`).  The `{ scheme, survives }` override form is a follow-up.
  */
 
-import type { BibKey, StatuteEntry } from './bib';
+import type { BibKey, StatuteEntry, Snapshot } from './bib';
 import { CrossCuttingViewModel } from './CrossCuttingViewModel.svelte';
 
 export type { ValidationError } from './CrossCuttingViewModel.svelte';
@@ -50,8 +50,8 @@ export class StatuteViewModel extends CrossCuttingViewModel implements StatuteEn
 
 	// ── Serialization ──────────────────────────────────────────────────────
 
-	toSnapshot(): StatuteEntry {
-		const snap: StatuteEntry = { type: 'statute', id: this.id };
+	toSnapshot(): Snapshot<StatuteEntry> {
+		const snap: Snapshot<StatuteEntry> = { type: 'statute', id: this.id };
 		if (this.statute_name.trim())         snap.statute_name         = this.statute_name;
 		if (this.statute_abbreviation.trim()) snap.statute_abbreviation = this.statute_abbreviation;
 		if (this.cite_by_name !== undefined)  snap.cite_by_name         = this.cite_by_name;

@@ -1,4 +1,4 @@
-import type { Author, Date as BibDate, AudioEntry, AudioSubtype } from '$lib/models/bib';
+import type { Author, Date as BibDate, AudioEntry, AudioSubtype, Snapshot } from '$lib/models/bib';
 import { CrossCuttingViewModel } from './CrossCuttingViewModel.svelte';
 import { DateViewModel } from './DateViewModel.svelte';
 import { AuthorViewModel } from './AuthorViewModel.svelte';
@@ -58,8 +58,8 @@ export class AudioViewModel extends CrossCuttingViewModel implements AudioEntry 
 		return vm;
 	}
 
-	toSnapshot(): AudioEntry {
-		const snap: AudioEntry = {
+	toSnapshot(): Snapshot<AudioEntry> {
+		const snap: Snapshot<AudioEntry> = {
 			type:        'audio',
 			id:          this.id,
 			track_title: this.track_title,

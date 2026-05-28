@@ -1,4 +1,4 @@
-import type { Date as BibDate, TVSeriesEntry, TVMedium } from '$lib/models/bib';
+import type { Date as BibDate, TVSeriesEntry, TVMedium, Snapshot } from '$lib/models/bib';
 import { CrossCuttingViewModel } from './CrossCuttingViewModel.svelte';
 import { DateViewModel } from './DateViewModel.svelte';
 
@@ -34,15 +34,16 @@ export class TVSeriesViewModel extends CrossCuttingViewModel implements TVSeries
 		return vm;
 	}
 
-	toSnapshot(): TVSeriesEntry {
-		const snap: TVSeriesEntry = {
+	toSnapshot(): Snapshot<TVSeriesEntry> {
+		const snap: Snapshot<TVSeriesEntry> = {
 			type:        'tvseries',
 			id:          this.id,
 			title:       this.title,
 			medium:      this.medium,
 			distributor: this.distributor,
-			date:        this.dateVM.toSnapshot()!,
 		};
+		const date = this.dateVM.toSnapshot();
+		if (date)                      snap.date          = date;
 		if (this.episode_title.trim()) snap.episode_title = this.episode_title;
 		this.snapCrossCutting(snap);
 		return snap;

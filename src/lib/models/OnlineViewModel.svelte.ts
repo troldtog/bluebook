@@ -1,4 +1,4 @@
-import type { Author, Date as BibDate, Title, OnlineEntry } from '$lib/models/bib';
+import type { Author, Date as BibDate, Title, OnlineEntry, Snapshot } from '$lib/models/bib';
 import { CrossCuttingViewModel } from './CrossCuttingViewModel.svelte';
 import { DateViewModel } from './DateViewModel.svelte';
 import { AuthorViewModel } from './AuthorViewModel.svelte';
@@ -40,8 +40,8 @@ export class OnlineViewModel extends CrossCuttingViewModel implements OnlineEntr
 		return vm;
 	}
 
-	toSnapshot(): OnlineEntry {
-		const snap: OnlineEntry = { type: 'online', id: this.id, site_title: this.site_title, url: this.url };
+	toSnapshot(): Snapshot<OnlineEntry> {
+		const snap: Snapshot<OnlineEntry> = { type: 'online', id: this.id, site_title: this.site_title, url: this.url };
 		const author = this.authorVM.toSnapshot();
 		if (author)                        snap.author            = author;
 		if (this.subdivision_title.trim()) snap.subdivision_title = this.subdivision_title;

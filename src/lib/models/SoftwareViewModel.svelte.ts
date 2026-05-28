@@ -1,4 +1,4 @@
-import type { SoftwareEntry } from '$lib/models/bib';
+import type { SoftwareEntry, Snapshot } from '$lib/models/bib';
 import { CrossCuttingViewModel } from './CrossCuttingViewModel.svelte';
 
 export type { ValidationError } from './CrossCuttingViewModel.svelte';
@@ -27,8 +27,8 @@ export class SoftwareViewModel extends CrossCuttingViewModel implements Software
 		return vm;
 	}
 
-	toSnapshot(): SoftwareEntry {
-		const snap: SoftwareEntry = { type: 'software', id: this.id, name: this.name };
+	toSnapshot(): Snapshot<SoftwareEntry> {
+		const snap: Snapshot<SoftwareEntry> = { type: 'software', id: this.id, name: this.name };
 		if (this.developer.trim()) snap.developer = this.developer;
 		if (this.version.trim())   snap.version   = this.version;
 		if (this.platform.trim())  snap.platform  = this.platform;

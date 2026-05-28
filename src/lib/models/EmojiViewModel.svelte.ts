@@ -1,4 +1,4 @@
-import type { EmojiEntry } from '$lib/models/bib';
+import type { EmojiEntry, Snapshot } from '$lib/models/bib';
 import { CrossCuttingViewModel } from './CrossCuttingViewModel.svelte';
 
 export type { ValidationError } from './CrossCuttingViewModel.svelte';
@@ -28,8 +28,8 @@ export class EmojiViewModel extends CrossCuttingViewModel implements EmojiEntry 
 		return vm;
 	}
 
-	toSnapshot(): EmojiEntry {
-		const snap: EmojiEntry = {
+	toSnapshot(): Snapshot<EmojiEntry> {
+		const snap: Snapshot<EmojiEntry> = {
 			type: 'emoji', id: this.id, unicode: this.unicode, official_name: this.official_name,
 		};
 		if (this.variation.trim())      snap.variation = this.variation;

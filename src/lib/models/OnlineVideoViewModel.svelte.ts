@@ -1,4 +1,4 @@
-import type { Author, Date as BibDate, OnlineVideoEntry } from '$lib/models/bib';
+import type { Author, Date as BibDate, OnlineVideoEntry, Snapshot } from '$lib/models/bib';
 import { CrossCuttingViewModel } from './CrossCuttingViewModel.svelte';
 import { DateViewModel } from './DateViewModel.svelte';
 import { AuthorViewModel } from './AuthorViewModel.svelte';
@@ -46,16 +46,18 @@ export class OnlineVideoViewModel extends CrossCuttingViewModel implements Onlin
 		return vm;
 	}
 
-	toSnapshot(): OnlineVideoEntry {
-		const snap: OnlineVideoEntry = {
+	toSnapshot(): Snapshot<OnlineVideoEntry> {
+		const snap: Snapshot<OnlineVideoEntry> = {
 			type:     'onlinevideo',
 			id:       this.id,
-			creator:  this.creatorVM.toSnapshot()!,
 			title:    this.title,
 			platform: this.platform,
-			date:     this.dateVM.toSnapshot()!,
 			live:     this.live,
 		};
+		const creator = this.creatorVM.toSnapshot();
+		if (creator)                        snap.creator    = creator;
+		const date = this.dateVM.toSnapshot();
+		if (date)                           snap.date       = date;
 		if (this.commercial !== undefined)  snap.commercial = this.commercial;
 		if (!this.live && this.url.trim())  snap.url        = this.url;
 		this.snapCrossCutting(snap);

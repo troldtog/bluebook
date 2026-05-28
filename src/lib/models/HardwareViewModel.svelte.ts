@@ -1,4 +1,4 @@
-import type { HardwareEntry } from '$lib/models/bib';
+import type { HardwareEntry, Snapshot } from '$lib/models/bib';
 import { CrossCuttingViewModel } from './CrossCuttingViewModel.svelte';
 
 export type { ValidationError } from './CrossCuttingViewModel.svelte';
@@ -28,8 +28,8 @@ export class HardwareViewModel extends CrossCuttingViewModel implements Hardware
 		return vm;
 	}
 
-	toSnapshot(): HardwareEntry {
-		const snap: HardwareEntry = {
+	toSnapshot(): Snapshot<HardwareEntry> {
+		const snap: Snapshot<HardwareEntry> = {
 			type: 'hardware', id: this.id, manufacturer: this.manufacturer, model_name: this.model_name,
 		};
 		if (this.model_number.trim()) snap.model_number = this.model_number;

@@ -21,15 +21,15 @@
  *       return vm;
  *     }
  *
- *     toSnapshot(): FooEntry {
- *       const snap: FooEntry = { type: 'foo', id: this.id, ... };
+ *     toSnapshot(): Snapshot<FooEntry> {
+ *       const snap: Snapshot<FooEntry> = { type: 'foo', id: this.id, ... };
  *       this.snapCrossCutting(snap);                // cross-cutting fields serialized
  *       return snap;
  *     }
  *   }
  */
 
-import type { CrossCuttingFields } from './bib';
+import type { CrossCuttingFields, Snapshot } from './bib';
 
 // Shared across all ViewModels — import from here rather than redefining.
 export interface ValidationError {
@@ -90,7 +90,7 @@ export class CrossCuttingViewModel implements CrossCuttingFields {
 	// `snap` only needs to structurally satisfy CrossCuttingFields, which all
 	// draft-2 and v1 entry types do via structural compatibility.
 
-	protected snapCrossCutting(snap: CrossCuttingFields): void {
+	protected snapCrossCutting(snap: Snapshot<CrossCuttingFields>): void {
 		if (this.hereinafter.trim())      snap.hereinafter      = this.hereinafter;
 		if (this.tribal_citation.trim())  snap.tribal_citation  = this.tribal_citation;
 		if (this.language.trim())         snap.language         = this.language;
