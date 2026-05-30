@@ -525,6 +525,21 @@ captured by any drafted relation type.
   Decoupled from the per-volume facts item above: the alias is range-shaped, not
   per-volume, so it does not pile up entries in the per-volume metadata map.
 
+- [ ] **[OPEN] Migrate `journal_abbreviation` and `reporter_abbreviation` to their fragments.**
+
+  Both fields are already documented in `locator_design.md` as fragment-level
+  data (lines 350, 366): the reporter abbreviation belongs on the reporter
+  fragment; the journal abbreviation (including the R20.2.3 non-English
+  first-use expansion form) belongs on the journal fragment. They are currently
+  misplaced on work entries and compound types (`@article`/`@periodical` and
+  `ReporterCitation` respectively), in the same way `annual_volume_series` and
+  `single_case_volumes` were noted as previously misplaced.
+
+  Remove `journal_abbreviation` from `@article`/`@periodical` and
+  `reporter_abbreviation` from `ReporterCitation` once the reporter and journal
+  fragment types are formally drafted. Until then, the fields remain on the
+  work entry as a holding position.
+
 - [ ] **[DEFERRED] `@FragmentAlias` sub-decisions pending test run.** Three minor
   shape questions held over until a test run of schema draft 2 exposes whether the
   current leanings hold up against real bib data.
@@ -715,3 +730,205 @@ captured by any drafted relation type.
   sufficient for all anticipated tribal citation assembly patterns. Resolve
   during test-drive of the `TribalCitationFragment` design against real
   tribal-law bibliography scenarios. If no forcing case arises, close as YAGNI.
+
+- [ ] **[OPEN] Document `statute_abbreviation` as precluding `hereinafter` on `@statute` entries.**
+
+  `statute_abbreviation` is the R20.2.3 short-form mechanism for non-English
+  statutes: on first use the renderer emits `Full Name [Abbreviation]`
+  (optionally followed by `[name_translation]`), and the abbreviation alone
+  thereafter. Because the abbreviation already constitutes the work's document
+  short form, populating `hereinafter` on the same entry is category confusion —
+  `hereinafter` exists to create a short form when none otherwise exists.
+
+  When finalising the `@statute` schema note, add explicit language specifying
+  that `statute_abbreviation` precludes `hereinafter`; the two fields are
+  mutually exclusive.
+
+- [ ] **[OPEN] Gate `statute_abbreviation` on `language` in schema notes and UI.**
+
+  `statute_abbreviation` is exclusively a non-English statute field (R20.2.3);
+  no Bluebook example exists for a US statute. The schema note for `@statute`
+  should document that `statute_abbreviation` is only valid when `language` is
+  also populated. The corresponding UI consequence — show the field only when
+  `language` is non-empty — is tracked in the UI / component concerns section.
+
+---
+
+## Work entry types
+
+- [ ] **[OPEN] Make `title` mandatory on `@image`; flip `real` label in the UI.**
+
+  Every valid image citation requires either a real title taken from the source
+  or a bibliographer-composed descriptive phrase (e.g., "Photograph of Bill
+  Clinton and President Kennedy"). `type_label` alone does not identify the
+  specific image and is never sufficient on its own. No Bluebook example exists
+  where both are absent.
+
+  `title?: Title` → `title: Title` (MANDATORY) in `R18.ts` and both schema
+  docs. Add a title-text validation error in `ImageViewModel.errors`. The
+  `toSnapshot()` `if (title)` guard can remain — `Snapshot<T>` is `Partial<T>`,
+  so the invalid-while-empty state is caught by validation, not serialisation.
+
+  Separately: replace the "Real title" checkbox with a segmented
+  control toggling between "Named work" (`real: true`) and "Unnamed work"
+  (`real: false`). The toggle changes the field label and placeholder to match:
+  "Named work" shows label "Title" with a title-appropriate placeholder;
+  "Unnamed work" shows label "Description" with a descriptive-phrase
+  placeholder. The underlying `real` boolean is unchanged; only the
+  presentation adapts.
+
+- [ ] **[OPEN] Replace `medium` with `date_type` on `@tvseries`.**
+
+  `medium: streaming | broadcast | physical` was added to disambiguate the
+  meaning of `date`, but it carries no independent rendering value beyond that.
+  Replace it with `date_type: aired | released | accessed`:
+
+  - `aired` — broadcast air date; renders "aired [date]"
+  - `released` — streaming or physical release date; renders "released [date]"
+  - `accessed` — fallback for streaming when release date is not determinable;
+    renders "accessed [date]"
+
+  `distributor` remains a free string; any medium descriptor (e.g., "NBC
+  television broadcast") is the bibliographer's responsibility there.
+  `TVMedium` is removed; `TVDateType` replaces it in `R18.ts` and all
+  downstream consumers (ViewModel, component, stories, index export).
+
+- [ ] **[OPEN] `@audio` album fields should be a keyed entry + relation, not inline strings.**
+
+  The current `@audio` schema carries `album_title: string OPTIONAL` and
+  `label: string OPTIONAL` as inline fields on the track entry. The R18 bank
+  (§ "Album as Pattern G host," R18.8.1(a)) explicitly resolves this as
+  Pattern G containment: the album accumulates independent bibliographic data
+  (label, release date, compilation credits), is independently citable without
+  specifying a track, and the "on" connector is present by rule-text
+  instruction. This is the electronic analogue of the "in" print containment
+  relation established across R15–17.
+
+  The inline `album_title` and `label` fields are therefore pre-relational
+  holdovers. The correct design is a separate `@album` entry type (carrying at
+  minimum label, date, and compiler/artist when the album is a compilation)
+  and a containment relation connecting track → album using the "on" connector
+  — parallel to `@PublishedIn` for print works but with a distinct connector
+  per the rule.
+
+  **Single as ordinary containment.** The bank's "degenerate containment"
+  framing should not carry into the schema. A single always has both a track
+  entry and an album entry (the single release as container); the track-on-album
+  relation holds regardless. This is not a special case — it is the same
+  structure with a one-track album. The `[Single]` bracket is a rendering
+  behavior of the album entry, not a structural departure. This representation
+  also handles B-sides naturally: the B-side is a second track entry on the
+  same single-album entry, with no additional machinery required. UI
+  conveniences (e.g., auto-creating the album entry when a single is declared)
+  are a follow-up concern, not a schema concern.
+
+  **Contrast with TV series.** The bank distinguishes the album case from the
+  TV series name: a series name accumulates no independent bibliographic data
+  and is not independently citable, so it is closer to the `Series` compound
+  type on `@book` — a rendering context, not a keyed entry. Albums fail this
+  test and warrant the keyed treatment.
+
+  **Episodic audio (podcasts).** `series_title: string COND` on `@audio`
+  (mandatory when `subtype = episodic`) is in the same position as
+  `album_title` and should be evaluated against the same criterion: does a
+  podcast series accumulate independent bibliographic data sufficient to warrant
+  its own entry? TV series do not; albums do. Podcasts (publisher, RSS feed,
+  date range) are closer to albums than to TV series, but this has not been
+  worked through against the Bluebook examples.
+
+- [ ] **[OPEN] Split `@audio` into distinct entry types.**
+
+  The current `@audio` entry type uses `subtype: enum MANDATORY track | single |
+  episodic` to distinguish structurally different things within one type. The
+  relational redesign (album as keyed Pattern G host) makes this untenable:
+  `track` and `single` are properties of the container, not the track, and
+  `episodic` is a different kind of work entirely. The correct design is
+  separate entry types:
+
+  - **`@track`** — an individual audio recording. Relations connect it to its
+    containing `@album` via the "on" connector relation. `subtype` drops; the
+    album entry carries whatever marks the release as a single.
+  - **`@album`** — the container: a full album, an EP, or a single release.
+    Carries label, release date, and compiler/artist for compilations. The
+    `[Single]` bracket is a rendering behavior of this entry type, not of the
+    track.
+  - **`@episodic`** (or similar) — a podcast or other episodic audio work.
+    Whether this type and its series relation are designed in parallel to
+    `@track` / `@album`, or differently, depends on the unresolved podcast
+    series question in the item above.
+
+  The `subtype` field on the current `@audio` type drops entirely as a
+  consequence of the split.
+
+- [ ] **[OPEN] `@socialmediapost.post_type` conflates independent dimensions.**
+
+  The current enum (`post | profile | repost | federated`) mixes two
+  genuinely-mutually-exclusive values with two that are orthogonal properties
+  and should be independent fields:
+
+  | Value | What it actually encodes |
+  |---|---|
+  | `post` | URL target type: a specific post |
+  | `profile` | URL target type: the account/profile page |
+  | `repost` | Post content: this is a reshare of another post |
+  | `federated` | Platform topology: instance field is relevant |
+
+  `post` vs. `profile` are correctly placed in a mutually-exclusive enum —
+  these are the two URL target types and cannot co-occur. The other two values
+  are not URL target types and do not belong here:
+
+  - `repost` is already expressed by the presence of `repost_from_name` /
+    `repost_from_handle`. The `post_type = repost` sentinel is redundant with
+    those fields and forces a false choice: a federated-platform repost
+    (e.g., a Mastodon boost) cannot be expressed at all under the current schema
+    because `post_type` accepts only one value.
+
+  - `federated` is already expressed by the presence of `instance`. The
+    `post_type = federated` sentinel is redundant with that field and is
+    explicitly called out as composable with subdivision (W9) in the R18 bank
+    note — the bank states "a federated platform can also have a named
+    community" — yet the enum makes federation mutually exclusive with the other
+    values, preventing the combination.
+
+  In addition, the `platform_subdivision` field (W9 pattern — Reddit's
+  r/LawSchool, Facebook Groups, analogous named containers) is documented in
+  the R18 bank but absent from the schema entirely.
+
+---
+
+## UI / component concerns
+
+- [ ] **[OPEN] Group foreign-language work-entry fields into a collapsible panel.**
+
+  The cross-cutting fields `language`, `name_translation`, and (on `@statute`)
+  `statute_abbreviation` are schematically independent but experientially
+  related: a bibliographer working on a foreign source needs all of them
+  together. Group them under a collapsible "Foreign-language source" panel,
+  expanded by default when `language` is populated.
+
+  `journal_abbreviation` and `reporter_abbreviation` are NOT included here —
+  their correct home is on journal and reporter fragments (see Fragment design
+  section); the panel is scoped to work-entry fields only.
+
+- [ ] **[OPEN] `@software` platform rendering — three distinct patterns.**
+
+  R18.11.2(a) prescribes three platform rendering patterns; the renderer must
+  apply the correct one based on context:
+
+  1. **Platform in the name** — "for Mac" / "for Windows" is part of the
+     official software name (`name` field); no separate `platform` field
+     needed. E.g., *Microsoft Outlook for Mac*.
+  2. **Platform in the date parenthetical** — non-emulation citation where
+     the platform distinguishes a specific build or is otherwise relevant;
+     `platform?: string` on `SoftwareEntry` renders inside the version/date
+     parenthetical. E.g., `Update 1.6.640 (Windows, Sep. 20, 2022)`;
+     `Ver. 235 (iOS, June 24, 2024)`.
+  3. **Platform as emulation connector** — `@EmulatedVia` edge attribute;
+     renders in the "*emulated on* [platform] using [emulator]" connector
+     phrase, not in either entry's parenthetical.
+
+  Pattern 1 requires no field. Pattern 2 uses `platform` on the work entry.
+  Pattern 3 uses `platform` on the `@EmulatedVia` edge (`relational_schema.md`
+  §11, already drafted). The renderer distinguishes them by context: no
+  `@EmulatedVia` relation → pattern 1 or 2; `@EmulatedVia` present →
+  pattern 3.
