@@ -165,7 +165,6 @@ export type {
 export type {
 	TVMedium,
 	AudioSubtype,
-	SourceRelationship,
 	SocialMediaContentType,
 	SocialMediaPostType,
 	OnlineEntry,

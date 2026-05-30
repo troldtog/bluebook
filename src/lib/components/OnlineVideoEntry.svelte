@@ -3,9 +3,7 @@
   Entry-type form for `@onlinevideo` (R18) on the draft-2 shape.
 
   Fields:
-    Identity     — creator (MANDATORY), title, platform, date, live,
-                   commercial (COND: meaningful when live = true),
-                   url (COND: mandatory when live = false)
+    Identity     — creator (MANDATORY), title, platform, date, url (MANDATORY)
     Cross-cutting — hereinafter, language, name_translation, tribal_citation,
                     org_doc_symbol, org_sales_number
     Incoming relations — read-only chip panel
@@ -87,39 +85,15 @@
 
 		<DateField label="Date" required model={viewModel.dateVM} />
 
-		<label class="flex cursor-pointer items-start gap-2.5 text-sm select-none">
-			<input class="mt-0.5 checkbox" type="checkbox" bind:checked={viewModel.live} />
-			<span>
-				Live stream
-				<span class="font-normal text-surface-400">— video was streamed in real time; URL typically unavailable</span>
-			</span>
+		<label class="label text-sm">
+			<span>URL <span class="text-error-500 ml-0.5" aria-hidden="true">*</span></span>
+			<input
+				class="input font-mono text-sm"
+				type="url"
+				placeholder="https://www.youtube.com/watch?v=..."
+				bind:value={viewModel.url}
+			/>
 		</label>
-
-		{#if viewModel.live}
-			<div class="space-y-3 border-l-2 border-primary-500/30 pl-5">
-				<label class="flex cursor-pointer items-start gap-2.5 text-sm select-none">
-					<input
-						class="mt-0.5 checkbox"
-						type="checkbox"
-						checked={viewModel.commercial === true}
-						onchange={(e) => {
-							viewModel.commercial = e.currentTarget.checked ? true : undefined;
-						}}
-					/>
-					<span>Commercial live stream</span>
-				</label>
-			</div>
-		{:else}
-			<label class="label text-sm">
-				<span>URL <span class="text-error-500 ml-0.5" aria-hidden="true">*</span></span>
-				<input
-					class="input font-mono text-sm"
-					type="url"
-					placeholder="https://www.youtube.com/watch?v=..."
-					bind:value={viewModel.url}
-				/>
-			</label>
-		{/if}
 	</section>
 
 	<!-- Cross-cutting -->

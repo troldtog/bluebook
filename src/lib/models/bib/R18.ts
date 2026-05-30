@@ -22,7 +22,6 @@ export type TVMedium = "streaming" | "broadcast" | "physical";
 
 export type AudioSubtype = "track" | "single" | "episodic";
 
-export type SourceRelationship = "standalone" | "in_work" | "reprint";
 
 export type SocialMediaContentType = "text" | "image" | "video";
 
@@ -68,11 +67,7 @@ export interface OnlineVideoEntry extends CrossCuttingFields {
   title: string;
   platform: string;
   date: Date;
-  live: boolean;
-  /** Meaningful when live = true. */
-  commercial?: boolean;
-  /** Mandatory when live = false; absent when live = true. */
-  url?: string;
+  url: string;
 }
 
 export interface AudioEntry extends CrossCuttingFields {
@@ -100,13 +95,6 @@ export interface ImageEntry extends CrossCuttingFields {
   title?: Title;
   type_label: string;
   date?: Date;
-  source_relationship: SourceRelationship;
-  /** Mandatory when source_relationship = "in_work". */
-  host_key?: BibKey;
-  /** Mandatory when source_relationship = "reprint". */
-  reprint_publisher?: string;
-  /** Mandatory when source_relationship = "reprint". */
-  reprint_date?: Date;
 }
 
 export interface EmojiEntry extends CrossCuttingFields {

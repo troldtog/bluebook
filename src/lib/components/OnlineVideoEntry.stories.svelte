@@ -31,34 +31,7 @@
 			title: 'Constitutional Law: First Amendment — Free Speech',
 			platform: 'YouTube',
 			date: { value: '2021-09-14' },
-			live: false,
 			url: 'https://www.youtube.com/watch?v=example'
-		});
-	}
-
-	function livestreamVM() {
-		return OnlineVideoViewModel.from({
-			type: 'onlinevideo',
-			id: 'scotus-oral-argument-live',
-			creator: { parties: [{ full_name: 'Supreme Court of the United States' }] },
-			title: 'Oral Argument — Dobbs v. Jackson Women\'s Health Organization',
-			platform: 'YouTube',
-			date: { value: '2021-12-01' },
-			live: true,
-			commercial: false
-		});
-	}
-
-	function commercialLiveVM() {
-		return OnlineVideoViewModel.from({
-			type: 'onlinevideo',
-			id: 'paid-webinar',
-			creator: { parties: [{ full_name: 'American Bar Association' }] },
-			title: 'AI in Legal Practice: Ethics and Compliance',
-			platform: 'Zoom Webinar',
-			date: { value: '2024-03-15' },
-			live: true,
-			commercial: true
 		});
 	}
 </script>
@@ -75,14 +48,3 @@
 	{/snippet}
 </Story>
 
-<Story name="Live stream — SCOTUS oral argument (non-commercial)" args={{ entryKey: 'scotus-oral-argument-live', lookup: baseLookup }}>
-	{#snippet template(args)}
-		<OnlineVideoEntry viewModel={livestreamVM()} {...args} />
-	{/snippet}
-</Story>
-
-<Story name="Commercial live webinar" args={{ entryKey: 'paid-webinar', lookup: baseLookup }}>
-	{#snippet template(args)}
-		<OnlineVideoEntry viewModel={commercialLiveVM()} {...args} />
-	{/snippet}
-</Story>

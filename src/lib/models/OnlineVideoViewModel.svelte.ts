@@ -12,8 +12,6 @@ export class OnlineVideoViewModel extends CrossCuttingViewModel implements Onlin
 	title              = $state('');
 	platform           = $state('');
 	readonly dateVM    = new DateViewModel();
-	live               = $state(false);
-	commercial         = $state<boolean | undefined>(undefined);
 	url                = $state('');
 
 	get creator(): Author { return this.creatorVM.toSnapshot() ?? {}; }
@@ -26,10 +24,10 @@ export class OnlineVideoViewModel extends CrossCuttingViewModel implements Onlin
 		else
 			for (const e of this.creatorVM.errors)
 				errs.push({ field: `creator.${e.field}`, message: e.message });
-		if (!this.title.trim())             errs.push({ field: 'title',    message: 'Title is required' });
-		if (!this.platform.trim())          errs.push({ field: 'platform', message: 'Platform is required' });
-		if (!this.dateVM.toSnapshot())      errs.push({ field: 'date',     message: 'Date is required' });
-		if (!this.live && !this.url.trim()) errs.push({ field: 'url',      message: 'URL is required for non-live videos' });
+		if (!this.title.trim())        errs.push({ field: 'title',    message: 'Title is required' });
+		if (!this.platform.trim())     errs.push({ field: 'platform', message: 'Platform is required' });
+		if (!this.dateVM.toSnapshot()) errs.push({ field: 'date',     message: 'Date is required' });
+		if (!this.url.trim())          errs.push({ field: 'url',      message: 'URL is required' });
 		return errs;
 	}
 
@@ -40,9 +38,7 @@ export class OnlineVideoViewModel extends CrossCuttingViewModel implements Onlin
 		vm.title    = raw.title;
 		vm.platform = raw.platform;
 		Object.assign(vm.dateVM, DateViewModel.from(raw.date));
-		vm.live     = raw.live;
-		if (raw.commercial !== undefined) vm.commercial = raw.commercial;
-		vm.url      = raw.url ?? '';
+		vm.url      = raw.url;
 		return vm;
 	}
 
@@ -52,14 +48,12 @@ export class OnlineVideoViewModel extends CrossCuttingViewModel implements Onlin
 			id:       this.id,
 			title:    this.title,
 			platform: this.platform,
-			live:     this.live,
 		};
 		const creator = this.creatorVM.toSnapshot();
-		if (creator)                        snap.creator    = creator;
+		if (creator)           snap.creator = creator;
 		const date = this.dateVM.toSnapshot();
-		if (date)                           snap.date       = date;
-		if (this.commercial !== undefined)  snap.commercial = this.commercial;
-		if (!this.live && this.url.trim())  snap.url        = this.url;
+		if (date)              snap.date    = date;
+		if (this.url.trim())   snap.url     = this.url;
 		this.snapCrossCutting(snap);
 		return snap;
 	}

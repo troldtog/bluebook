@@ -4,19 +4,10 @@
 
   Fields:
     Author            — author (OPTIONAL; BIB judgment)
-    Identity          — title (Title struct), type_label, date,
-                        source_relationship (standalone | in_work | reprint),
-                        host_key (COND: mandatory when in_work),
-                        reprint_publisher (COND: mandatory when reprint),
-                        reprint_date (COND: mandatory when reprint)
+    Identity          — title (Title struct), type_label, date
     Cross-cutting     — hereinafter, language, name_translation, tribal_citation,
                         org_doc_symbol, org_sales_number
     Incoming relations — read-only chip panel
-
-  Note: draft-2 schema moves source/reprint relationships to @PublishedIn /
-  @ReprintedIn relation entries. The source_relationship / host_key /
-  reprint_publisher / reprint_date fields remain on the ViewModel pending
-  migration; they are rendered here.
 
   Author (Author) is rendered as a single-individual name input; the full
   AuthorField subcomponent is a follow-up.
@@ -107,59 +98,6 @@
 		</label>
 
 		<DateField label="Date" model={viewModel.dateVM} />
-	</section>
-
-	<!-- Source / reprint relationship -->
-	<section class="space-y-4 py-5">
-		<h3 class="text-xs font-semibold tracking-widest text-surface-400 uppercase">Source relationship</h3>
-		<p class="text-xs text-surface-400">Pending migration to @PublishedIn / @ReprintedIn relation entries (draft-2).</p>
-
-		<div class="space-y-1.5">
-			<span class="block text-sm font-medium">Relationship</span>
-			<div class="flex gap-4 text-sm">
-				{#each ['standalone', 'in_work', 'reprint'] as rel}
-					<label class="flex cursor-pointer items-center gap-1.5 select-none">
-						<input
-							class="radio"
-							type="radio"
-							name="image-source-{entryKey}"
-							value={rel}
-							bind:group={viewModel.source_relationship}
-						/>
-						<span class="capitalize">{rel.replace('_', ' ')}</span>
-					</label>
-				{/each}
-			</div>
-		</div>
-
-		{#if viewModel.source_relationship === 'in_work'}
-			<div class="space-y-3 border-l-2 border-primary-500/30 pl-5">
-				<label class="label text-sm">
-					<span>Host bib key <span class="text-error-500 ml-0.5" aria-hidden="true">*</span></span>
-					<input
-						class="input font-mono text-sm"
-						type="text"
-						placeholder="key of the containing work entry"
-						bind:value={viewModel.host_key}
-					/>
-				</label>
-			</div>
-		{/if}
-
-		{#if viewModel.source_relationship === 'reprint'}
-			<div class="space-y-3 border-l-2 border-primary-500/30 pl-5">
-				<label class="label text-sm">
-					<span>Reprint publisher <span class="text-error-500 ml-0.5" aria-hidden="true">*</span></span>
-					<input
-						class="input text-sm"
-						type="text"
-						placeholder="Publisher of the reprinting work"
-						bind:value={viewModel.reprint_publisher}
-					/>
-				</label>
-				<DateField label="Reprint date" required model={viewModel.reprintDateVM} />
-			</div>
-		{/if}
 	</section>
 
 	<!-- Cross-cutting -->

@@ -35,31 +35,25 @@
 			title: { text: 'Migrant Mother', real: true },
 			type_label: 'Photograph',
 			date: { value: '1936' },
-			source_relationship: 'standalone'
 		});
 	}
 
-	function inWorkFigureVM() {
+	function figureVM() {
 		return ImageViewModel.from({
 			type: 'image',
 			id: 'census-fig-2',
 			title: { text: 'Figure 2: Population Distribution by State', real: true },
 			type_label: 'Figure',
-			source_relationship: 'in_work',
-			host_key: 'nytimes-article-1936'
 		});
 	}
 
-	function reprintChartVM() {
+	function chartVM() {
 		return ImageViewModel.from({
 			type: 'image',
-			id: 'gdp-chart-reprint',
+			id: 'gdp-chart',
 			title: { text: 'GDP Growth 2000–2024', real: true },
 			type_label: 'Chart',
 			date: { value: '2024' },
-			source_relationship: 'reprint',
-			reprint_publisher: 'Harvard Law Review',
-			reprint_date: { value: '2024-06' }
 		});
 	}
 
@@ -70,7 +64,6 @@
 			title: { text: 'Voting District Map for the 2024 General Election', real: false },
 			type_label: 'Map',
 			date: { value: '2024-10' },
-			source_relationship: 'standalone',
 			hereinafter: 'Voting District Map'
 		});
 	}
@@ -88,15 +81,15 @@
 	{/snippet}
 </Story>
 
-<Story name="Figure in work (in_work, references host)" args={{ entryKey: 'census-fig-2', lookup: baseLookup }}>
+<Story name="Figure (no date)" args={{ entryKey: 'census-fig-2', lookup: baseLookup }}>
 	{#snippet template(args)}
-		<ImageEntry viewModel={inWorkFigureVM()} {...args} />
+		<ImageEntry viewModel={figureVM()} {...args} />
 	{/snippet}
 </Story>
 
-<Story name="Chart reprint (reprint_publisher + reprint_date)" args={{ entryKey: 'gdp-chart-reprint', lookup: baseLookup }}>
+<Story name="Chart" args={{ entryKey: 'gdp-chart', lookup: baseLookup }}>
 	{#snippet template(args)}
-		<ImageEntry viewModel={reprintChartVM()} {...args} />
+		<ImageEntry viewModel={chartVM()} {...args} />
 	{/snippet}
 </Story>
 
