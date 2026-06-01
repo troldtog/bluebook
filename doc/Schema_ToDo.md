@@ -756,6 +756,19 @@ captured by any drafted relation type.
 
 ## Work entry types
 
+- [ ] **[OPEN] `@film.production_entity` should be COND on `commercial = true`.**
+
+  `production_entity` is currently `OPTIONAL` unconditionally. R18.7.1 does not support
+  this. For commercial films, the production entity appears in the parenthetical (R18.7.1(a));
+  for noncommercial films, the rule uses "person **or** institution" — the institution is
+  the `creator`, renders before the title, and no separate production entity string appears.
+  Neither Bluebook example for noncommercial films (R18.7.1(b)) names both a creator and
+  a production entity, and the banks contain no such case.
+
+  Change `production_entity: string OPTIONAL` →
+  `production_entity: string COND -- present only when commercial = true` in both schema
+  docs and `R18.ts`.
+
 - [ ] **[OPEN] Make `title` mandatory on `@image`; flip `real` label in the UI.**
 
   Every valid image citation requires either a real title taken from the source
@@ -893,6 +906,63 @@ captured by any drafted relation type.
   In addition, the `platform_subdivision` field (W9 pattern — Reddit's
   r/LawSchool, Facebook Groups, analogous named containers) is documented in
   the R18 bank but absent from the schema entirely.
+
+---
+
+## Author compound type
+
+- [ ] **[OPEN] `Relation.to_party` is singular; ternary+ authorship is not representable.**
+
+  The current `Relation` struct has `from_party: Individual` and `to_party: Individual`
+  — exactly two named parties. Title-page authorship of the form "A with B and C" is not
+  representable. Canonical example:
+
+  > Denis Wood with John Fels & John Krygier, *Rethinking the Power of Maps* 20 (2010).
+
+  Denis Wood is the `from_party`; "with" is the connector; John Fels and John Krygier
+  jointly occupy the `to_party` role, which the current struct cannot hold.
+
+  R15.1(a) governs the connector case but explicitly addresses only two authors ("if the
+  title page establishes an alternative relationship between the two authors"). The three-
+  party form is an extrapolation from R15.1(a)'s logic, not a literal application of it.
+  The extrapolation is empirically grounded — the Denis Wood citation appears in 139 Harv.
+  L. Rev. 1342 and can be taken as authoritative in spirit — but when closing this item,
+  note in the schema doc that the multi-party connector form goes beyond what R15.1(a)
+  literally specifies.
+
+  Candidate resolutions:
+
+  1. **Promote both `from_party` and `to_party` to `list<Individual>` (one or more).**
+     The renderer joins each side with ampersand logic; the connector separates the two
+     groups: "A [& B …] [connector] C [& D …]". Symmetric treatment is simpler than
+     a singular `from_party` with a plural `to_party`, and title pages that credit
+     multiple primary authors alongside a secondary contributor ("A & B with C") are
+     plausible enough not to exclude. This is the likely resolution.
+  2. **Restrict `Relation` to strict binary cases; represent "A with B & C" as a flat
+     `list<Individual>` with a rendering annotation capturing the connector.** Loses the
+     structural asymmetry but avoids list-within-Relation complexity.
+  3. **Nest: `to_party: Individual | list<Individual>`.** Isomorphic to option 1 but
+     preserves a singular fast-path at the cost of a union type.
+
+- [ ] **[OPEN] `list<Individual> | Relation` mutual exclusion — is it correctly scoped?**
+
+  `parties` is a union: flat `list<Individual>` for coequal authorship, or a single
+  `Relation` for directed non-coequal authorship. The exclusion is justified because a
+  connector word ("with", "edited by") renders differently from a bare ampersand join.
+
+  The Denis Wood ternary case (above) puts pressure on the design: if `to_party` becomes
+  `list<Individual>`, then a `Relation` with a "&" connector and a plural `to_party` is
+  structurally indistinguishable from the flat-list coequal case. The question is whether
+  `list<Individual>` and `Relation(to_party: list)` remain semantically distinct enough
+  to warrant two representations, or whether `Relation` should simply subsume the coequal
+  case (with "&" as the implicit connector when none is given).
+
+  A related edge: are there title pages of the form "A, B, and C with D" — coequal
+  `from_party` group plus a directed connector to a fourth party? If so, the current
+  union is not just under-capacitated at `to_party` but structurally wrong at `from_party`
+  as well.
+
+  Hold until the `to_party` question above is resolved — that answer constrains this one.
 
 ---
 
