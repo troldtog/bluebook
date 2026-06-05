@@ -756,7 +756,7 @@ captured by any drafted relation type.
 
 ## Work entry types
 
-- [ ] **[OPEN] `@film.production_entity` should be COND on `commercial = true`.**
+- [x] **[CLOSED] `@film.production_entity` should be COND on `commercial = true`.**
 
   `production_entity` is currently `OPTIONAL` unconditionally. R18.7.1 does not support
   this. For commercial films, the production entity appears in the parenthetical (R18.7.1(a));
@@ -765,11 +765,11 @@ captured by any drafted relation type.
   Neither Bluebook example for noncommercial films (R18.7.1(b)) names both a creator and
   a production entity, and the banks contain no such case.
 
-  Change `production_entity: string OPTIONAL` →
-  `production_entity: string COND -- present only when commercial = true` in both schema
-  docs and `R18.ts`.
+  Resolved: `production_entity` changed to COND in `entry_type_schema_draft2.md` and
+  `R18.ts` (JSDoc). `FilmViewModel.toSnapshot()` excludes the field when `commercial =
+  false`; `FilmEntry.svelte` hides it in the same condition.
 
-- [ ] **[OPEN] Make `title` mandatory on `@image`; flip `real` label in the UI.**
+- [x] **[CLOSED] Make `title` mandatory on `@image`; flip `real` label in the UI.**
 
   Every valid image citation requires either a real title taken from the source
   or a bibliographer-composed descriptive phrase (e.g., "Photograph of Bill
@@ -777,20 +777,13 @@ captured by any drafted relation type.
   specific image and is never sufficient on its own. No Bluebook example exists
   where both are absent.
 
-  `title?: Title` → `title: Title` (MANDATORY) in `R18.ts` and both schema
-  docs. Add a title-text validation error in `ImageViewModel.errors`. The
-  `toSnapshot()` `if (title)` guard can remain — `Snapshot<T>` is `Partial<T>`,
-  so the invalid-while-empty state is caught by validation, not serialisation.
+  Resolved: `title: Title` (MANDATORY) in `entry_type_schema_draft2.md` and `R18.ts`.
+  `ImageViewModel` getter returns `Title` (fallback `{ text: '', real: true }` when
+  empty); validation error added for missing title text; `toSnapshot()` guard retained
+  (`Snapshot<T>` is `Partial<T>`). "Real title" checkbox replaced with Named/Unnamed
+  radio segmented control; label and placeholder adapt to selection.
 
-  Separately: replace the "Real title" checkbox with a segmented
-  control toggling between "Named work" (`real: true`) and "Unnamed work"
-  (`real: false`). The toggle changes the field label and placeholder to match:
-  "Named work" shows label "Title" with a title-appropriate placeholder;
-  "Unnamed work" shows label "Description" with a descriptive-phrase
-  placeholder. The underlying `real` boolean is unchanged; only the
-  presentation adapts.
-
-- [ ] **[OPEN] Replace `medium` with `date_type` on `@tvseries`.**
+- [x] **[CLOSED] Replace `medium` with `date_type` on `@tvseries`.**
 
   `medium: streaming | broadcast | physical` was added to disambiguate the
   meaning of `date`, but it carries no independent rendering value beyond that.
@@ -805,6 +798,9 @@ captured by any drafted relation type.
   television broadcast") is the bibliographer's responsibility there.
   `TVMedium` is removed; `TVDateType` replaces it in `R18.ts` and all
   downstream consumers (ViewModel, component, stories, index export).
+
+  Resolved: all changes applied. `date_type` radio group co-located with `DateField`
+  in the component.
 
 - [ ] **[OPEN] `@audio` album fields should be a keyed entry + relation, not inline strings.**
 
