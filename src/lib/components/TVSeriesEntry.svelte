@@ -3,8 +3,7 @@
   Entry-type form for `@tvseries` (R18) on the draft-2 shape.
 
   Fields:
-    Identity     — title, episode_title, medium (streaming | broadcast | physical),
-                   distributor, date
+    Identity     — title, episode_title, distributor, date + date_type (aired | released | accessed)
     Cross-cutting — hereinafter, language, name_translation, tribal_citation,
                     org_doc_symbol, org_sales_number
     Incoming relations — read-only chip panel
@@ -64,26 +63,6 @@
 			<p class="mt-1 text-xs text-surface-400">Populate only when citing a specific episode.</p>
 		</label>
 
-		<div class="space-y-1.5">
-			<span class="block text-sm font-medium">
-				Medium <span class="text-error-500 ml-0.5" aria-hidden="true">*</span>
-			</span>
-			<div class="flex gap-4 text-sm">
-				{#each ['streaming', 'broadcast', 'physical'] as med}
-					<label class="flex cursor-pointer items-center gap-1.5 select-none">
-						<input
-							class="radio"
-							type="radio"
-							name="tvseries-medium-{entryKey}"
-							value={med}
-							bind:group={viewModel.medium}
-						/>
-						<span class="capitalize">{med}</span>
-					</label>
-				{/each}
-			</div>
-		</div>
-
 		<label class="label text-sm">
 			<span>Distributor <span class="text-error-500 ml-0.5" aria-hidden="true">*</span></span>
 			<input
@@ -94,7 +73,32 @@
 			/>
 		</label>
 
-		<DateField label="Date" required model={viewModel.dateVM} />
+		<div class="space-y-1.5">
+			<DateField label="Date" required model={viewModel.dateVM} />
+			<div class="flex gap-4 text-sm pt-1">
+				{#each [
+					{ value: 'aired',    label: 'Aired' },
+					{ value: 'released', label: 'Released' },
+					{ value: 'accessed', label: 'Accessed' },
+				] as opt}
+					<label class="flex cursor-pointer items-center gap-1.5 select-none">
+						<input
+							class="radio"
+							type="radio"
+							name="tvseries-date-type-{entryKey}"
+							value={opt.value}
+							bind:group={viewModel.date_type}
+						/>
+						<span class="text-sm">{opt.label}</span>
+					</label>
+				{/each}
+			</div>
+			<p class="text-xs text-surface-400">
+				{#if viewModel.date_type === 'aired'}Broadcast air date.
+				{:else if viewModel.date_type === 'released'}Streaming or physical release date.
+				{:else}Fallback when release/air date is not determinable.{/if}
+			</p>
+		</div>
 	</section>
 
 	<!-- Cross-cutting -->

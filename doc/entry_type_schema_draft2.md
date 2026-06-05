@@ -1190,7 +1190,7 @@ rendering behaviors of the entry type, not schema fields.
 title:             string    MANDATORY  -- small caps
 commercial:        bool      MANDATORY
 creator:           Author    COND       -- mandatory when commercial = false
-production_entity: string    OPTIONAL
+production_entity: string    COND       -- present only when commercial = true
 medium:            string    MANDATORY
 date:              Date      MANDATORY
 ```
@@ -1202,7 +1202,7 @@ date:              Date      MANDATORY
 ```
 title:        string    MANDATORY  -- small caps
 episode_title: string   OPTIONAL
-medium:        enum     MANDATORY  streaming | broadcast | physical
+date_type:     enum     MANDATORY  aired | released | accessed
 distributor:   string   MANDATORY
 date:          Date     MANDATORY
 ```
@@ -1246,7 +1246,7 @@ published:    bool      MANDATORY
 
 ```
 author:       Author    OPTIONAL   -- BIB relevance judgment
-title:        Title     OPTIONAL
+title:        Title     MANDATORY
 type:         string    MANDATORY
 date:         Date      OPTIONAL
 ```

@@ -14,12 +14,14 @@ export class ImageViewModel extends CrossCuttingViewModel implements ImageEntry 
 	type_label        = $state('');
 	readonly dateVM   = new DateViewModel();
 
-	get author(): Author | undefined  { return this.authorVM.toSnapshot(); }
-	get title():  Title | undefined   { return this.titleVM.toSnapshot(); }
+	get author(): Author | undefined { return this.authorVM.toSnapshot(); }
+	get title():  Title              { return this.titleVM.toSnapshot() ?? { text: '', real: true }; }
 	get date():   BibDate | undefined { return this.dateVM.toSnapshot(); }
 
 	override get errors() {
 		const errs = super.errors;
+		if (!this.titleVM.text.trim())
+			errs.push({ field: 'title', message: 'Title is required' });
 		if (!this.type_label.trim())
 			errs.push({ field: 'type_label', message: 'Image type is required' });
 		return errs;

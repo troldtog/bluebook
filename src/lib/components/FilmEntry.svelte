@@ -4,7 +4,7 @@
 
   Fields:
     Identity     — title, commercial, creator (COND: mandatory when commercial = false),
-                   production_entity, medium, date
+                   production_entity (COND: present only when commercial = true), medium, date
     Cross-cutting — hereinafter, language, name_translation, tribal_citation,
                     org_doc_symbol, org_sales_number
     Incoming relations — read-only chip panel
@@ -82,15 +82,17 @@
 			</div>
 		{/if}
 
-		<label class="label text-sm">
-			<span>Production entity</span>
-			<input
-				class="input text-sm"
-				type="text"
-				placeholder="Universal Pictures · BBC Films"
-				bind:value={viewModel.production_entity}
-			/>
-		</label>
+		{#if viewModel.commercial}
+			<label class="label text-sm">
+				<span>Production entity</span>
+				<input
+					class="input text-sm"
+					type="text"
+					placeholder="Universal Pictures · BBC Films"
+					bind:value={viewModel.production_entity}
+				/>
+			</label>
+		{/if}
 
 		<label class="label text-sm">
 			<span>Medium <span class="text-error-500 ml-0.5" aria-hidden="true">*</span></span>

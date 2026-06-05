@@ -28,7 +28,7 @@
 			type: 'tvseries',
 			id: 'breaking-bad',
 			title: 'Breaking Bad',
-			medium: 'streaming',
+			date_type: 'released',
 			distributor: 'Netflix',
 			date: { value: '2013' }
 		});
@@ -40,7 +40,7 @@
 			id: 'succession-s4e3',
 			title: 'Succession',
 			episode_title: "Connor's Wedding",
-			medium: 'broadcast',
+			date_type: 'aired',
 			distributor: 'HBO',
 			date: { value: '2023-04-17' }
 		});
@@ -51,7 +51,7 @@
 			type: 'tvseries',
 			id: 'the-crown-dvd',
 			title: 'The Crown',
-			medium: 'physical',
+			date_type: 'released',
 			distributor: 'Netflix',
 			date: { value: '2017' },
 			hereinafter: 'The Crown'
@@ -65,7 +65,7 @@
 	{/snippet}
 </Story>
 
-<Story name="Breaking Bad (streaming, series-level)" args={{ entryKey: 'breaking-bad', lookup: baseLookup }}>
+<Story name="Breaking Bad (released, series-level)" args={{ entryKey: 'breaking-bad', lookup: baseLookup }}>
 	{#snippet template(args)}
 		<TVSeriesEntry viewModel={breakingBadVM()} {...args} />
 	{/snippet}
@@ -77,7 +77,7 @@
 	{/snippet}
 </Story>
 
-<Story name="The Crown (physical / DVD)" args={{ entryKey: 'the-crown-dvd', lookup: baseLookup }}>
+<Story name="The Crown (released / DVD)" args={{ entryKey: 'the-crown-dvd', lookup: baseLookup }}>
 	{#snippet template(args)}
 		<TVSeriesEntry viewModel={crownPhysicalVM()} {...args} />
 	{/snippet}

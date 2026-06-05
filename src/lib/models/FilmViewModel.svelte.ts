@@ -57,7 +57,7 @@ export class FilmViewModel extends CrossCuttingViewModel implements FilmEntry {
 		if (date)                          snap.date              = date;
 		const creator = this.creatorVM.toSnapshot();
 		if (creator)                       snap.creator           = creator;
-		if (this.production_entity.trim()) snap.production_entity = this.production_entity;
+		if (this.commercial && this.production_entity.trim()) snap.production_entity = this.production_entity;
 		this.snapCrossCutting(snap);
 		return snap;
 	}

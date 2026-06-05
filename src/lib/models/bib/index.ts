@@ -163,7 +163,7 @@ export type {
 // ---------------------------------------------------------------------------
 
 export type {
-	TVMedium,
+	TVDateType,
 	AudioSubtype,
 	SocialMediaContentType,
 	SocialMediaPostType,

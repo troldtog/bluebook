@@ -4,7 +4,7 @@
 
   Fields:
     Author            — author (OPTIONAL; BIB judgment)
-    Identity          — title (Title struct), type_label, date
+    Identity          — title (Title struct, MANDATORY), type_label, date
     Cross-cutting     — hereinafter, language, name_translation, tribal_citation,
                         org_doc_symbol, org_sales_number
     Incoming relations — read-only chip panel
@@ -65,27 +65,48 @@
 	<section class="space-y-4 py-5">
 		<h3 class="text-xs font-semibold tracking-widest text-surface-400 uppercase">Identity</h3>
 
-		<!-- Title (Title struct: text + real flag) -->
-		<div class="space-y-3">
-			<label class="label text-sm">
-				<span>Title</span>
-				<input
-					class="input text-sm"
-					type="text"
-					placeholder="Title as it appears with the image"
-					bind:value={viewModel.titleVM.text}
-				/>
-			</label>
-			{#if viewModel.titleVM.text.trim()}
-				<label class="flex cursor-pointer items-start gap-2.5 text-sm select-none pl-1">
-					<input class="mt-0.5 checkbox" type="checkbox" bind:checked={viewModel.titleVM.real} />
-					<span>
-						Real title
-						<span class="font-normal text-surface-400">— taken from the source; uncheck if bibliographer-composed</span>
-					</span>
+		<!-- Title type toggle (Named work / Unnamed work) -->
+		<div class="space-y-1.5">
+			<span class="block text-sm font-medium">Title type</span>
+			<div class="flex gap-4 text-sm">
+				<label class="flex cursor-pointer items-center gap-1.5 select-none">
+					<input
+						class="radio"
+						type="radio"
+						name="image-title-type-{entryKey}"
+						checked={viewModel.titleVM.real}
+						onchange={() => (viewModel.titleVM.real = true)}
+					/>
+					<span>Named work</span>
 				</label>
-			{/if}
+				<label class="flex cursor-pointer items-center gap-1.5 select-none">
+					<input
+						class="radio"
+						type="radio"
+						name="image-title-type-{entryKey}"
+						checked={!viewModel.titleVM.real}
+						onchange={() => (viewModel.titleVM.real = false)}
+					/>
+					<span>Unnamed work</span>
+				</label>
+			</div>
 		</div>
+
+		<!-- Title / Description (always required) -->
+		<label class="label text-sm">
+			<span>
+				{viewModel.titleVM.real ? 'Title' : 'Description'}
+				<span class="text-error-500 ml-0.5" aria-hidden="true">*</span>
+			</span>
+			<input
+				class="input text-sm"
+				type="text"
+				placeholder={viewModel.titleVM.real
+					? 'Title as it appears with the image'
+					: 'Bibliographer-composed descriptive phrase (e.g., Photograph of Bill Clinton)'}
+				bind:value={viewModel.titleVM.text}
+			/>
+		</label>
 
 		<label class="label text-sm">
 			<span>Image type <span class="text-error-500 ml-0.5" aria-hidden="true">*</span></span>

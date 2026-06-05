@@ -1,4 +1,4 @@
-import type { Date as BibDate, TVSeriesEntry, TVMedium, Snapshot } from '$lib/models/bib';
+import type { Date as BibDate, TVSeriesEntry, TVDateType, Snapshot } from '$lib/models/bib';
 import { CrossCuttingViewModel } from './CrossCuttingViewModel.svelte';
 import { DateViewModel } from './DateViewModel.svelte';
 
@@ -9,7 +9,7 @@ export class TVSeriesViewModel extends CrossCuttingViewModel implements TVSeries
 
 	title          = $state('');
 	episode_title  = $state('');
-	medium         = $state<TVMedium>('streaming');
+	date_type      = $state<TVDateType>('aired');
 	distributor    = $state('');
 	readonly dateVM = new DateViewModel();
 
@@ -28,7 +28,7 @@ export class TVSeriesViewModel extends CrossCuttingViewModel implements TVSeries
 		if (!raw) return vm;
 		vm.title         = raw.title;
 		vm.episode_title = raw.episode_title ?? '';
-		vm.medium        = raw.medium;
+		vm.date_type     = raw.date_type;
 		vm.distributor   = raw.distributor;
 		Object.assign(vm.dateVM, DateViewModel.from(raw.date));
 		return vm;
@@ -39,7 +39,7 @@ export class TVSeriesViewModel extends CrossCuttingViewModel implements TVSeries
 			type:        'tvseries',
 			id:          this.id,
 			title:       this.title,
-			medium:      this.medium,
+			date_type:   this.date_type,
 			distributor: this.distributor,
 		};
 		const date = this.dateVM.toSnapshot();

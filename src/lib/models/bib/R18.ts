@@ -18,7 +18,7 @@ import type {
 // R18-only compound types
 // ---------------------------------------------------------------------------
 
-export type TVMedium = "streaming" | "broadcast" | "physical";
+export type TVDateType = "aired" | "released" | "accessed";
 
 export type AudioSubtype = "track" | "single" | "episodic";
 
@@ -47,6 +47,7 @@ export interface FilmEntry extends CrossCuttingFields {
   commercial: boolean;
   /** Mandatory when commercial = false. */
   creator?: Author;
+  /** Present only when commercial = true. */
   production_entity?: string;
   medium: string;
   date: Date;
@@ -56,7 +57,7 @@ export interface TVSeriesEntry extends CrossCuttingFields {
   type: "tvseries";
   title: string;
   episode_title?: string;
-  medium: TVMedium;
+  date_type: TVDateType;
   distributor: string;
   date: Date;
 }
@@ -92,7 +93,7 @@ export interface ImageEntry extends CrossCuttingFields {
   type: "image";
   /** BIB relevance judgment. */
   author?: Author;
-  title?: Title;
+  title: Title;
   type_label: string;
   date?: Date;
 }
