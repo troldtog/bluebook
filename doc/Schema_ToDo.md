@@ -756,6 +756,14 @@ captured by any drafted relation type.
 
 ## Work entry types
 
+- [ ] **[OPEN] Verify `cite_by_name` on `@statute` is actually needed per R12.**
+
+  `cite_by_name: bool OPTIONAL` has been on `@statute` since the initial April 2026
+  TypeScript draft with no annotation explaining when or why it applies. Re-read R12 to
+  determine whether this flag has a genuine Bluebook basis or is a holdover with no rule
+  support. If a basis exists, add a comment to both the schema doc and the TS interface.
+  If not, remove it from `entry_type_schema_draft2.md` and `R12.ts`.
+
 - [x] **[CLOSED] `@film.production_entity` should be COND on `commercial = true`.**
 
   `production_entity` is currently `OPTIONAL` unconditionally. R18.7.1 does not support
