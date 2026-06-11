@@ -609,7 +609,7 @@ JurisdictionFragment:
 ```
 
 Inline jurisdiction strings as a convenience for obscure jurisdictions
-not in the pre-populated registry are deferred (see `Schema_ToDo.md`).
+not in the pre-populated registry are deferred.
 
 ---
 
@@ -655,6 +655,12 @@ ReporterFragment:
                           deferred         -- no fragment-wide declaration;
                                                 per-subdivision metadata fills
                                                 in (per-Title for USC)
+  jurisdiction:        JurisdictionFragment OPTIONAL  -- rendering fallback: when
+                                                a case entry lacks an explicit
+                                                jurisdiction field the renderer
+                                                derives the parenthetical from
+                                                the reporter; e.g., A.C. = U.K.,
+                                                Can. S.C.R. = Canada
 ```
 
 A `LocatorSlot.optional: true` on `first_page` handles single-case
@@ -1317,41 +1323,21 @@ runs through an emulator on a non-native platform.
 
 ---
 
-#### `@service`
+Services are not a distinct work entry type. A looseleaf or bound
+service is a `ReporterFragment` with `service_publisher` populated; the
+renderer emits the ownership parenthetical per R19 when that field is
+present. Works reported in services — cases, articles, legislative
+materials — use their normal entry types (`@case`, `@article`, etc.)
+with `@PublishedIn` edges to the service's `ReporterFragment`,
+identical in structure to any other reporter citation.
 
-Looseleaf and bound services. Cases reported in services use `@case`
-with a `@PublishedIn` edge to a service reporter fragment — no
-separate entry type for service-reported cases. The bound/looseleaf
-distinction is now captured by which reporter fragment is targeted
-(or by a relation between two reporter fragments when the same
-material is issued both ways); the draft 1 `bound_form` field is
-accordingly absent.
-
-The structural equivalence to a reporter-fragment access record is
-established; the exact shape of `@service` as a user-facing entry type
-(alias vs. flag) is deferred — see `Schema_ToDo.md`. As an interim
-shape the work-side fields below describe what a `@service` entry
-carries when the bibliographer chooses the user-facing form.
-
-```
-date:          Date      MANDATORY  -- full date precision when available;
-                                         looseleaf: exact date; bound: year
-                                         only — precision derivable at render
-                                         time from whether looseleaf or
-                                         bound entry is cited
-```
-
-The reporter-side data (`volume`, `reporter`, `report_number`,
-`single_case_volumes`) lives on the reporter fragment and on the
-`BoundLocator` of the `@PublishedIn` edge:
-
-- `volume` → SlotValue in `BoundLocator` on the `@PublishedIn` edge
-- `report_number` → SlotValue in `BoundLocator` (occupies the S2c
-  ordered-pair position preceding the pincite)
-- `single_case_volumes` → `LocatorSlot.optional: true` on `first_page`
-  in the reporter fragment's UnboundLocator
-- `reporter` (abbreviation + publisher) → fields on the reporter
-  fragment itself
+The `volume`, `report_number`, and `first_page` slot values live on
+the `BoundLocator` of the `@PublishedIn` edge. Single-case volumes
+are handled by `LocatorSlot.optional: true` on `first_page` in the
+fragment's `UnboundLocator`. The bound/looseleaf distinction is
+captured by which reporter fragment is targeted; when the same
+material is issued both ways, a relation between the two reporter
+fragments records the correspondence.
 
 ---
 
@@ -1525,7 +1511,7 @@ statute_abbreviation: string    OPTIONAL   -- short form (e.g., "BGB",
                                                 [abbreviation] on first
                                                 use per R20.2.3
 cite_by_name:         bool      OPTIONAL
-pincite_scheme:       SchemeRef OPTIONAL   -- reference to a section-shaped
+pincite_scheme:       SchemeRef            OPTIONAL   -- reference to a section-shaped
                                                 TextLocator-tier scheme;
                                                 survives codification context
                                                 so `§ 301(a)` (Taft-Hartley)
@@ -1534,6 +1520,10 @@ pincite_scheme:       SchemeRef OPTIONAL   -- reference to a section-shaped
                                                 concrete list of system-
                                                 supplied section schemes
                                                 deferred (Schema_ToDo.md)
+jurisdiction:         JurisdictionFragment OPTIONAL   -- state and foreign statutes;
+                                                U.S. federal statutes leave
+                                                absent; renderer emits
+                                                parenthetical per R20.1
 ```
 
 Tribal codes use `@statute` with tribal-specific renderer notes:
@@ -1546,7 +1536,11 @@ in square brackets); `tribal_citation` cross-cutting field available.
 #### `@rule`
 
 ```
-ruleset:         string    MANDATORY
+ruleset:         string               MANDATORY
+jurisdiction:    JurisdictionFragment OPTIONAL   -- state and foreign court
+                                                      rules; federal rules
+                                                      (FRCP, FRE, Sup. Ct. R.)
+                                                      leave absent
 ```
 
 Enabling-statute and repeal history are expressed via `@Codified`
@@ -1744,10 +1738,13 @@ identity of a regulation is largely carried by those plus its
 codification edges.
 
 ```
-name:          string    OPTIONAL   -- commonly used name; BIB judgment;
+name:          string               OPTIONAL   -- commonly used name; BIB judgment;
                                          may be shortened if unambiguous;
                                          leads citation
-issuing_body:  string    OPTIONAL   -- abbreviated per R15.1(e)
+issuing_body:  string               OPTIONAL   -- abbreviated per R15.1(e)
+jurisdiction:  JurisdictionFragment OPTIONAL   -- state and foreign regulations;
+                                         C.F.R.-cited federal regulations
+                                         leave absent
 ```
 
 ---
