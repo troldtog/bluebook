@@ -1500,6 +1500,27 @@ The codified-form location records (`citations`) are expressed via
 amendment history (`section_histories`) is expressed via `@Amended`
 and `@Repealed` instances of `@Treatment`.
 
+The session-law location — `Pub. L. No. 94-12, 89 Stat. 26`;
+`ch. 323, 38 Stat. 730` — is a `@PublishedIn` edge to the
+session-laws fragment (Stat. or a state compilation), with volume and
+first_page as `edge_datum` slots. The leading law-number designation
+splits by the publication-independence test. A public law number is
+intrinsic to the statute — "Pub. L. No. 94-12" is the 12th law passed
+by the 94th Congress, a scheme whose domain is the legislature, not
+the publication's volume structure — and lives in the `law_number`
+work field, consumed by the fragment's UnboundLocator via a
+`work_field` slot, exactly as `public_case_number` feeds a
+public-domain citation. A pre-1957 chapter number, assigned within
+the Statutes at Large compilation and restarting with it, is
+publication-positional and is supplied as an `edge_datum` slot
+instead. The same render position takes either source because slot
+`source` is declared per template: the pre-/post-1957 shift is
+template selection by volume range, with no new machinery. A
+slip-law-only citation (public law number assigned, Stat. pagination
+pending) renders the number from the work entry; the pending
+volume/page is a `@WillBePublishedIn` edge. The session-laws fragment
+template itself is deferred; see `Schema_ToDo.md`.
+
 ```
 statute_name:         string    OPTIONAL   -- full form of popular or
                                                 official name; for tribal
@@ -1511,6 +1532,40 @@ statute_abbreviation: string    OPTIONAL   -- short form (e.g., "BGB",
                                                 [abbreviation] on first
                                                 use per R20.2.3
 cite_by_name:         bool      OPTIONAL
+law_number:           string    OPTIONAL   -- serial identifier assigned by
+                                                the enacting process under a
+                                                scheme whose domain is the
+                                                legislature, not a publication
+                                                ("Pub. L. No. 94-12" = 12th
+                                                law of the 94th Congress);
+                                                meaningful standalone (slip
+                                                law); consumed by the
+                                                session-laws fragment's
+                                                UnboundLocator via a
+                                                work_field slot; the
+                                                public_case_number analogue;
+                                                NOT for pre-1957 Stat.
+                                                chapter numbers, which are
+                                                publication-positional edge
+                                                data; storage format (raw
+                                                value vs. labeled string)
+                                                resolved with the fragment
+                                                template (Schema_ToDo.md)
+enacted_date:         Date      OPTIONAL   -- date of passage by the
+                                                legislature; the year drives
+                                                the R12.4(e) session-law date
+                                                parenthetical; renderer omits
+                                                it when the same year already
+                                                appears in statute_name or in
+                                                a year-based session-laws
+                                                volume; full precision names
+                                                date-named acts ("Act of
+                                                June 25, 1948") when
+                                                statute_name is absent
+effective_date:       Date      OPTIONAL   -- R12.4(e) fallback: rendered in
+                                                place of enacted_date when no
+                                                date of enactment is
+                                                identified
 pincite_scheme:       SchemeRef            OPTIONAL   -- reference to a section-shaped
                                                 TextLocator-tier scheme;
                                                 survives codification context
@@ -1736,6 +1791,17 @@ The codified-form location records (`citations`) are expressed via
 The entry's remaining fields capture its name and issuing body; the
 identity of a regulation is largely carried by those plus its
 codification edges.
+
+Federal Register publication is a `@PublishedIn` edge to the Fed.
+Reg. fragment. The issue date (`(Sep. 29, 1995)`) and the
+rulemaking-status designation (`proposed`, `interim final`) are
+publication-side data on that pathway — slots in the Fed. Reg.
+fragment's template — and the C.F.R. year (`(2024)`) is the annual
+revision consulted, likewise edge-side. The entry deliberately
+carries no date field: unlike R12.4(e)'s enactment-year
+parenthetical on statutes, every date in a regulation citation
+belongs to a publication pathway. Fragment templates are deferred;
+see `Schema_ToDo.md`.
 
 ```
 name:          string               OPTIONAL   -- commonly used name; BIB judgment;
@@ -2726,8 +2792,13 @@ reporter is both published there and accessed there — and
 separation.
 
 **Coverage.** Pattern G (piece in host collection), C5 (case in
-reporter), C9 (case in newspaper, the lowest T1 tier), and U.L.A.
-(uniform act in compilation). Patterns A (multivolume), F
+reporter), C9 (case in newspaper, the lowest T1 tier), U.L.A.
+(uniform act in compilation), session-law location (statute in Stat.
+or a state session-laws compilation — volume and first_page as edge
+data; the leading law-number slot's source is per-template, see
+§`@statute`), and Fed. Reg. publication of a regulation (issue date
+and rulemaking status as publication-side slots, see
+§`@regulation`). Patterns A (multivolume), F
 (supplement), I (named section), EP (episodic series), and DSU
 (structural component) do not fit — see the non-relation closures
 section in `relational_schema.md` and the dedicated relation types
@@ -3411,7 +3482,7 @@ Date            With certainty optional:  @book, @supplement, @article, @magazin
                 @onlinevideo, @audio, @image, @socialmediapost, @case, @courtfiling,
                 @PublishedIn, @modelcode, @ethicsopinion, @bill, @hearing, @report,
                 @committeeprint, @debate, @regulatorypetition, @admincase, @WillBeCodified,
-                @Edition, @PhotoReprint
+                @statute (enacted_date, effective_date), @Edition, @PhotoReprint
                 With certainty mandatory: @archival, @courtpaper, @adminproceeding, @tangibleobject
 
 BoundLocator    @PublishedIn (locator), @WillBePublishedIn (locator),
@@ -3447,11 +3518,18 @@ Series          @book only
                      @Treatment.@InvalidatedBy (byId),
                      @FiledIn (proceedingId)
 
-@statute             @Codified, @Superseded, @WillBeCodified,
+@statute             @PublishedIn (source — session-law location),
+                     @WillBePublishedIn (source — slip law pending
+                     Stat. pagination),
+                     @Codified, @Superseded, @WillBeCodified,
                      @Treatment.@SupersededByStatute,
                      @Treatment.@Repealed, @Treatment.@Amended,
                      @Treatment.@InterpretedIn (subjectId),
                      @StatuteRelatesTo (sourceId)
+
+@regulation          @PublishedIn (source — Fed. Reg.), @Codified,
+                     @Treatment.@Amended, @Treatment.@Repealed,
+                     @Treatment.@InvalidatedBy (subjectId)
 
 @bill                @HeardIn (billId), @Treatment.@SupersededByStatute (byId),
                      @StatuteRelatesTo (sourceId)
@@ -3502,6 +3580,9 @@ Series          @book only
 | L1a — session law ↔ U.S.C. (R12) | `@Codified` |
 | L1b — session law superseded by U.S.C. (R12) | `@Superseded` |
 | L1c — session law → anticipated U.S.C. (R12) | `@WillBeCodified` |
+| Session-law location — law no. + Stat. vol/page (R12.4) | `@PublishedIn` (law_number work field post-1957; chapter edge datum pre-1957) |
+| Slip law pending Stat. pagination (R12.4) | `@WillBePublishedIn` |
+| Fed. Reg. publication of a rule (R14.2) | `@PublishedIn` (issue date + status as publication-side slots) |
 | R1b — Fed. Reg. → anticipated C.F.R. (R14) | `@WillBeCodified` |
 | R2 — proposed rules → anticipated C.F.R. (R14) | `@WillBeCodified` |
 | R17.3 — forthcoming publications | `@WillBePublishedIn` |
@@ -3535,11 +3616,13 @@ Series          @book only
 
 ## Status of remaining open items
 
-No open and blocking items as of draft 2 prep. Five deferred items
+No open and blocking items as of draft 2 prep. Six deferred items
 ride along into the test drive: `@FragmentAlias` sub-decisions
 (volume-correspondence representation, `pagination_identical`
 implicit/explicit, `nominative_full_name` mandatory/optional);
 system-supplied work-intrinsic section schemes; USC fragment's
-UnboundLocator and per-Title `positive_law` metadata; inline
-journal/jurisdiction string ergonomics; `@service` user-facing-entry
-shape. See `Schema_ToDo.md` for the canonical live list.
+UnboundLocator and per-Title `positive_law` metadata; session-laws
+and Fed. Reg. / C.F.R. fragment templates (including the UK
+regnal-year question); inline journal/jurisdiction string
+ergonomics; `@service` user-facing-entry shape. See `Schema_ToDo.md`
+for the canonical live list.

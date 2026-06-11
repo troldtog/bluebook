@@ -56,6 +56,40 @@ the resolution for reference.
   drafting is deferred until draft 2 has been test-driven; the shape will be
   informed by the test run.
 
+- [ ] **[DEFERRED] Session-laws and Fed. Reg. / C.F.R. fragment templates.**
+  Companion to the USC fragment item above; same defer-until-test-drive
+  rationale. The `@statute` and `@regulation` publication pathways
+  (documented on those entry types in `entry_type_schema_draft2.md` as of
+  2026-06-10) depend on fragment templates not yet drafted. Open
+  sub-questions to resolve when drafting:
+
+  - **Stat. fragment: leading law-number slot source is per-template.**
+    Post-1957 template: `work_field` slot, `field_ref: law_number` (public
+    law numbers are legislature-domain, intrinsic to the statute). Pre-1957
+    template: `edge_datum` slot (chapter numbers are assigned within the
+    Stat. compilation). Template selection by volume range — same family as
+    series renumbering. Verify the historical claim that US slip laws did
+    not carry chapter numbers independently of Stat.; if they did, the
+    pre-1957 slot moves to `work_field` too and the split collapses.
+  - **`law_number` storage format.** Raw value ("94-12") with the template
+    supplying the label, vs. verbatim labeled string ("Pub. L. No. 94-12").
+    State session-law variety ("No. 515", "Act 35") bears on this.
+  - **UK regnal-year citations are work-intrinsic, not publication-side.**
+    "29 Car. 2 c. 3" is the act's official name in law — meaningful with no
+    publication in sight — so `regnal_year` and the UK chapter number fail
+    the publication-independence test in the opposite direction from US
+    pre-1957 chapters, despite the shared word "chapter." Draft 1 stored
+    `regnal_year` on `StatuteCitation` (per-citation); under draft 2 it
+    belongs on the work entry. Field(s) not yet restored to `@statute` —
+    add when the UK session-laws template is drafted and the slot
+    structure (regnal year + chapter as one identifier or two fields) is
+    settled.
+  - **Fed. Reg. template:** issue date (full precision) and rulemaking
+    status ("proposed", "interim final") as publication-side slots; both
+    render in the date parenthetical. **C.F.R. template:** edition-year
+    slot — the annual revision consulted, bibliographer-supplied per edge,
+    access-like in character.
+
 - [ ] **[DEFERRED] Where bibliographer-supplied per-volume facts live (likely
   superseded).** Every originally-listed motivating case has moved elsewhere
   during the schema work:
@@ -290,6 +324,39 @@ the resolution for reference.
   `ReporterFragment` in the same file. Add corresponding fields to the
   TypeScript interfaces in `src/lib/models/bib/` (R12.ts for statute and rule;
   R14.ts for regulation; fragment type file for ReporterFragment).
+
+- [x] **[CLOSED] `@statute` session-law citation data: placement resolved,
+  fields restored (2026-06-10).**
+
+  The locator-focus audit found that stripping draft 1's
+  `citations: list<StatuteCitation>` off `@statute` took work-identity
+  fields down with it, and that the session-law `@PublishedIn` pathway was
+  never documented. Resolution, verified against R12.4 rule text:
+
+  - **The `(1914)` parenthetical is the year of passage** (R12.4(e)), not
+    the Stat. volume's publication year — work data. `enacted_date` and
+    `effective_date` (the R12.4(e) fallback) restored to `@statute`. With
+    this, no slot in a session-law, Fed. Reg., or C.F.R. citation is a
+    per-volume fact of the fragment: Stat.'s year is work data; Fed. Reg.'s
+    date is issue-of-publication edge data; C.F.R.'s year is
+    which-edition-consulted edge data. The fragment stays series-level and
+    the per-volume-facts item below gains no new instance.
+  - **`law_number` restored as a work field.** Public law numbers are
+    assigned per Congress — a domain that spans Stat. volumes — and slip
+    laws circulate by number before Stat. pagination exists. Both halves of
+    the publication-independence test put it on the work side; it is the
+    `public_case_number` analogue, consumed by the Stat. fragment template
+    via a `work_field` slot. Pre-1957 chapter numbers, assigned within the
+    Stat. compilation, stay publication-side as `edge_datum` slots; the
+    per-template slot `source` declaration absorbs the historical split
+    (see the session-laws fragment item in Fragment design).
+  - **`@PublishedIn`(statute → session-laws fragment) documented** on the
+    entry type, in the `@PublishedIn` coverage list, the
+    relations-by-endpoint table, and the crosswalk; slip-law-only citations
+    are `@WillBePublishedIn` with the pending volume/page on the edge.
+  - **`@regulation` deliberately carries no date field** — every date in a
+    regulation citation belongs to a publication pathway. Documented on the
+    entry type; Fed. Reg. publication added as a `@PublishedIn` instance.
 
 - [ ] **[OPEN] Verify `cite_by_name` on `@statute` is actually needed per R12.**
 
