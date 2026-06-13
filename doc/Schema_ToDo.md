@@ -41,6 +41,45 @@ the resolution for reference.
   deferred until draft 2 has been test-driven — easier to enumerate from
   observed cases than to predict up front.
 
+- [ ] **[OPEN] Rename `@ReprintedIn.first_page` to `locator`; document the volume slot.**
+
+  The field is documented as "first page of the piece within the host;
+  scheme: 'page'" — but the type's own coverage requires more: U.S.C.C.A.N.
+  and anthology reprints carry a volume on the same edge (`reprinted in 4
+  Works of Aristotle 121`; `1976 U.S.C.C.A.N. 926`), and the microform use
+  (R18.5) already stuffs a `fiche_id`/`collection_id` scheme into a field
+  named `first_page`. The BoundLocator can technically hold a volume slot
+  today; the name and comment say otherwise. Rename to `locator` and
+  document the volume slot, matching `@PublishedIn.locator`, which gets
+  this right ("carries volume and first_page"). Decide whether
+  `@HeardIn.first_page` and `@namedpart.first_page` follow for consistency
+  or keep their names because their hosts are single-volume by nature —
+  record either way.
+
+- [ ] **[OPEN] No mechanism for declaring WorkLocator-tier UnboundLocators on work entries.**
+
+  `@namedpart.first_page` "resolves against the scheme-matching
+  UnboundLocator on the host entry," and `locator_design.md` describes a
+  `@book` carrying a roman front-matter UnboundLocator alongside the
+  default arabic one, plus "@hearing's page-scheme UnboundLocator" that
+  `@HeardIn.first_page` pairs with. But draft 2 gives work entries no field
+  to declare these: `pincite_scheme: SchemeRef` is TextLocator-tier only.
+  Either a default `page` scheme is implicit on paginated hosts (then say
+  so, and provide a declaration field only for additional zones such as
+  roman front matter), or the declaration mechanism is missing outright.
+  The scheme-uniqueness invariant on work entries (BoundLocator.scheme as a
+  sufficient selector) assumes this machinery exists.
+
+- [ ] **[OPEN] `@book.volume` vs. an edge volume slot: double-population is unconstrained.**
+
+  `@book.volume` is correctly retained for the work-identity case (2 Kent,
+  Commentaries on American Law), but nothing forbids an entry from carrying
+  `volume` *and* receiving a volume `edge_datum` slot in a
+  `@PublishedIn`/`@ReprintedIn` BoundLocator. The §Volume work-identity
+  test makes them mutually exclusive in principle; add a parse-time check
+  (or at minimum a schema note) so the two homes cannot both be populated
+  for the same containment pathway.
+
 ---
 
 ## Fragment design
@@ -133,6 +172,35 @@ the resolution for reference.
   `reporter_abbreviation` from `ReporterCitation` once the reporter and journal
   fragment types are formally drafted. Until then, the fields remain on the
   work entry as a holding position.
+
+- [ ] **[OPEN] Magazine and newspaper fragments are referenced but never drafted.**
+
+  `@magazine` and `@newspaper` both mandate `@PublishedIn` edges to "the
+  magazine's fragment" / "the newspaper's fragment", and the
+  JurisdictionFragment cross-reference table lists `@newspaper (via
+  newspaper fragment)` — but §Fragments defines only Reporter, Journal, and
+  Jurisdiction fragments. Either draft the two fragment types or document
+  that `JournalFragment` serves all periodical hosts. `@newspaper.place`
+  (the "(London)" disambiguator) is a property of the publication, not the
+  article, and belongs on the newspaper fragment once it exists. The
+  magazine volume/issue and newspaper section migrations (Work entry types
+  section) depend on this item.
+
+- [ ] **[OPEN] Cong. Rec. fragment templates; `@debate` carries a stale reference to the migrated `volume` field.**
+
+  `@debate` extends `@article`, and its notes say "when `congress`/`session`
+  present, these replace `volume`" — but `@article.volume` no longer
+  exists; it is an edge_datum slot on the `@PublishedIn` edge. The intended
+  mechanics need restating in fragment terms: the Cong. Rec. (or Cong.
+  Globe, etc.) fragment carries one template with a volume `edge_datum`
+  slot and another with congress/session `work_field` slots
+  (`field_ref: congress`, `field_ref: session`), and template selection
+  decides. Relatedly: `daily: bool` on the entry is template-selecting
+  metadata in the `single_case_volumes` mold (bound vs. daily edition) and
+  belongs fragment-side; `issue_date` (which daily issue) is arguably an
+  edge datum, parallel to the Fed. Reg. issue date. The chamber-prefix page
+  values (H/S/E) are already correctly edge-side ("stored as part of
+  locator value").
 
 - [ ] **[DEFERRED] `@FragmentAlias` sub-decisions pending test run.** Three minor
   shape questions held over until a test run of schema draft 2 exposes whether the
@@ -466,6 +534,165 @@ the resolution for reference.
   In addition, the `platform_subdivision` field (W9 pattern — Reddit's
   r/LawSchool, Facebook Groups, analogous named containers) is documented in
   the R18 bank but absent from the schema entirely.
+
+- [ ] **[OPEN] `@magazine.volume` + `issue` are edge data; the date fallback is template selection.**
+
+  Both fields are COND fallback locators "when date unavailable." They
+  position the piece within the publication and carry no authorial
+  attribution, so under the §Volume work-identity test they are
+  `edge_datum` slot values in the BoundLocator on the mandatory
+  `@PublishedIn` edge — the exact shape of the migrated `@article.volume`.
+  The date-vs-volume/issue conditionality is template selection on the
+  magazine fragment (one template with `work_field` date slots, one with
+  volume/issue `edge_datum` slots), not entry-level COND logic. Blocked on
+  the magazine fragment being drafted (Fragment design section).
+
+- [ ] **[OPEN] `@newspaper.section` is edge data; the relation note says "first_page only."**
+
+  `§ A, at 1` locates the piece within the issue — WorkLocator-tier, the
+  same tier as `first_page` — but `section` sits on the work entry while
+  the `@newspaper` relation note insists the edge BoundLocator carries
+  "first_page only." Either `section` becomes a slot in the edge
+  BoundLocator (the lean, per the migration pattern) or the "only" claim is
+  wrong; the two cannot both stand. Blocked on the newspaper fragment being
+  drafted (Fragment design section).
+
+- [ ] **[OPEN] `@article.special_pagination_prefix` and `special_issue_designation` placement.**
+
+  Both unannotated. A pagination prefix is part of the page value or of the
+  journal fragment's template — the schema's own precedent is `@debate`'s
+  H/S/E chamber prefix, "stored as part of locator value" on the edge.
+  Keeping a prefix field on the work entry while the page lives on the edge
+  splits one datum across two homes. `special_issue_designation` is the
+  same question one level up: it positions the piece in a particular issue,
+  parallel to `@magazine.issue`. Verify the R16 referents, then either
+  migrate to the edge/fragment or annotate why they are work-identity.
+
+- [ ] **[OPEN] `@admincase.publication_number`: apply the publication-independence test.**
+
+  The field is unannotated and indistinguishable from `case_number` on its
+  face. If it is a serial within a publication (the shape of the migrated
+  `@service.report_number`), it is an `edge_datum` slot on the
+  `@PublishedIn` edge. If it is the adjudicating body's own serial for the
+  ruling (Rev. Rul. 85-13 — assigned under an agency scheme whose domain is
+  not any publication's volume structure), it is a work field, per the
+  `law_number` resolution above. Determine which — possibly both exist and
+  need two homes — annotate, and migrate if edge-shaped.
+
+- [ ] **[OPEN] Drop `@courtfiling.court_doc_number` — duplicated by `@FiledIn.document_number`.**
+
+  A flat double-specification: `@FiledIn.document_number` is defined as the
+  court-assigned per-document identifier and explicitly an edge-level datum
+  ("no meaning without proceedingId"); `@courtfiling` mandates exactly one
+  `@FiledIn` edge and then carries the same datum inline. The `@FiledIn`
+  comment distinguishes itself from the `@case` docket and from
+  `@AccessedVia.document_id` but not from this field. The edge placement is
+  the principled one; remove the entry field.
+
+- [ ] **[OPEN] `@courtpaper.docket` duplicates the parent `@case.docket`.**
+
+  The `@FiledIn` rendering rules already derive the docket-bearing forms
+  from the parent case reached through the mandatory edge. If the rationale
+  for a docket on the filing entry is a stage-specific docket differing
+  from the parent's, that is a fact about the proceeding entry (a
+  separately keyed `@case` per stage), not the paper. Justify with a
+  concrete example or remove. Also resolve what `docket`'s COND condition
+  actually is — it is stated as COND with no condition given.
+
+- [ ] **[OPEN] Series-as-host: `@workingpaper.organization`/`number` and `Series.number` on `@book`.**
+
+  Working-paper series (NBER, SSRN) are fragment-shaped hosts with `number`
+  as the WorkLocator slot positioning the paper within the series — the
+  same shape as the article→journal migration. `Series.number` on `@book`
+  is the same question for monograph series. Evaluate both against the
+  `@AccessedVia` fragment threshold (does the host carry self-describing
+  metadata beyond its name?) and the `@audio` album criterion (does it
+  accumulate independent bibliographic data?). "Inline is fine" is an
+  acceptable answer if recorded.
+
+- [ ] **[OPEN] `@namedpart` embeds a relation: record the rationale or restructure.**
+
+  `@namedpart` is the one work entry carrying a BoundLocator (`first_page`)
+  plus `hostId`/`workId` endpoints inline. `locator_design.md` blesses it,
+  but it sits in unexplained tension with "BoundLocators live on relation
+  edges" and with `@incollection`, which expresses the structurally
+  identical piece-in-host via a `@PublishedIn` edge. The candidate
+  rationale — the host is the *subject* of the named part, not merely its
+  container (the "to" connector) — should be recorded where the exception
+  lives, or the type restructured onto an edge. `@webcomment.hostId` is the
+  same inlined-edge shape (without the locator) and should cite the same
+  rationale.
+
+- [ ] **[OPEN] Depublished cases: absorb the R10 bank's two-form analysis into draft2.**
+
+  `publication_status` on `@case` offers only `unpublished_table | no_opinion`;
+  R10.8.1(d) depublication has no home. The R10 bank (relation_examples_r10.md,
+  "Annotation — depublication as a subsequent history node type") already
+  resolved the structure: when the depublication order is unreported, it is a
+  status flag on the case entry — i.e., a third `publication_status` enum value
+  `depublished`; when the order is reported, it is subsequent history with
+  "depublished by" as connector leading to the reported order as a full chain
+  node with its own location record, and the C15 suppression rules do not apply
+  (not presumptively suppressed). Draft2 needs the enum value, the connector in
+  the `@CaseHistory` (or `@Treatment` — decide which side of the
+  direct-chain/independent-authority line a depublication order falls on)
+  vocabulary, and the non-suppression note. Surfaced by the
+  `schema_crosswalk.json` R10 pass.
+
+- [ ] **[OPEN] Pending-case procedural-event labels ("filed," "argued," "dismissed"): no draft2 field.**
+
+  R10.5(c) dates carry event labels — `(D. Mass. filed Sep. 18, 1990)`,
+  "argued," "dismissed." The R10 bank Notes (relation_examples_r10.md, end of
+  the C12 section) concluded these are properties of chain nodes, not a
+  relation type: they label what kind of procedural event a node represents
+  when it has no opinion and therefore no reporter location, only docket and
+  date. Draft2 has no field for this — `Date.certainty` does not cover it, and
+  it is not derivable from absence of disposition alone (filed vs. argued are
+  both dispositionless). Candidate: an event-label enum on `@case` adjacent to
+  `date`, populated only for dispositionless nodes. Surfaced by the
+  `schema_crosswalk.json` R10 pass.
+
+- [ ] **[OPEN] Court administrative orders (R10.8.4): no analyzed home.**
+
+  Single Bluebook example; no parties, no adversarial structure. Candidates:
+  `@case` with `formal_name` carrying the order caption, or `@rule` (the
+  example cites an order amending court rules). Unlike the two items above,
+  no bank analysis exists — this needs a fresh pass against the R10.8.4
+  example and T1 court-order citation practice. Surfaced by the
+  `schema_crosswalk.json` R10 pass.
+
+- [ ] **[OPEN] Document sub nom. derivation on `@CaseHistory` — documentation only.**
+
+  Concluded (R10 bank, "Annotation — sub nom. as name-discontinuity marker"):
+  sub nom. is derived, not stored — the renderer compares party identity across
+  the two `@case` endpoints of a subsequent-history edge and emits "sub nom."
+  when the difference is a genuine name change; the four R10.7.2(c) exceptions
+  define which nominal differences count. Subsequent-history-only convention;
+  prior-history names are introduced fresh without it. The gap is purely that
+  draft2's `@CaseHistory` section does not record this; add a rendering note
+  there citing the bank annotation.
+
+- [ ] **[DEFERRED] R18 novelty sources: AI-generated content, communication
+  services, blockchain — deliberate schema gap.**
+
+  Three R18 source families have no schema home, by decision rather than
+  oversight: low anticipated need, and there is already enough schema to go
+  round. Recording the gap so the crosswalk's uncertainty flags are read as
+  "deferred," not "unanalyzed":
+
+  - **R18.3 AI-generated content** (LLM output, AI search results,
+    AI-generated works) — no entry type; no bank analysis.
+  - **R18.10.2 communication services** (text messages, audio/video calls) —
+    `@correspondence.doctype` lacks values for these; extension deferred.
+  - **R18.11.3 blockchain sources** (transactions, smart contracts, NFTs) —
+    the R18 bank settled the shape (single entries; network, sender,
+    receiver, hash as string/identifier fields — no inter-work relations)
+    but no entry type hosts those fields yet.
+
+  Revisit only when a concrete citation need arises (the R18 bank's YAGNI
+  posture for `@livestream`, since superseded by `@onlinevideo`, is the
+  precedent). Surfaced by the `schema_crosswalk.json` R11–R23 pass
+  (2026-06-11).
 
 ---
 

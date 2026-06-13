@@ -1,0 +1,2434 @@
+{
+  "R10": {
+    "entry_types": [
+      "@case"
+    ],
+    "fields": null,
+    "rendering_only": false,
+    "notes": "Chapter default; subdivisions override. The R10 node's own example is the 'Main Elements' navigation table."
+  },
+  "R10.1": {
+    "entry_types": [
+      "@case"
+    ],
+    "fields": null,
+    "rendering_only": false,
+    "notes": "Survey table of basic forms; rows span @case core fields plus @PublishedIn, @CaseHistory, @FiledIn, and @AccessedVia edges. Per-row mappings belong in example_annotations.json."
+  },
+  "R10.2": {
+    "entry_types": [
+      "@case"
+    ],
+    "fields": [
+      "parties"
+    ],
+    "rendering_only": false,
+    "notes": "Case-name rules; Parties/Party compound types."
+  },
+  "R10.2.1(a)": {
+    "entry_types": [
+      "@case"
+    ],
+    "fields": [
+      "parties.first_party",
+      "parties.second_party"
+    ],
+    "rendering_only": false,
+    "notes": "Only first-listed party on each side is cited; omission of additional parties is render-time behavior over full Party data, not data truncation."
+  },
+  "R10.2.1(b)": {
+    "entry_types": [
+      "@case"
+    ],
+    "fields": [
+      "parties.procedures",
+      "parties.first_party.relator"
+    ],
+    "rendering_only": false,
+    "notes": "Procedural phrases (In re, ex parte, ex rel.); Parties.procedures stored as reported, normalized at render time; relator nesting on Party."
+  },
+  "R10.2.1(c)": {
+    "entry_types": [
+      "@case"
+    ],
+    "fields": null,
+    "rendering_only": true,
+    "notes": "T6/T10 abbreviation of party-name words; render-time over Party.full_name."
+  },
+  "R10.2.1(d)": {
+    "entry_types": [
+      "@case"
+    ],
+    "fields": null,
+    "rendering_only": true,
+    "notes": "Dropping initial 'The'; render-time. Exceptions (In re The Clinton Bridge, The King v., object names) suggest renderer needs procedural-phrase and party-type context, all already in schema."
+  },
+  "R10.2.1(e)": {
+    "entry_types": [
+      "@case"
+    ],
+    "fields": null,
+    "rendering_only": true,
+    "notes": "Omission of descriptive terms (administrator, appellee, trustee); render-time."
+  },
+  "R10.2.1(f)": {
+    "entry_types": [
+      "@case"
+    ],
+    "fields": null,
+    "rendering_only": true,
+    "notes": "Geographic-term omission/abbreviation, incl. 'State of'/'Commonwealth of'/'People of' reduced to 'State'/'Commonwealth'/'People' when the cited decision is from that state's own courts. Fully BIB-derivable: condition turns on the cited case's deciding court (@case.jurisdiction) vs. Party.full_name, not the citing document's forum."
+  },
+  "R10.2.1(g)": {
+    "entry_types": [
+      "@case"
+    ],
+    "fields": [
+      "parties.first_party.given_names",
+      "parties.first_party.surname",
+      "parties.first_party.surname_first",
+      "parties.first_party.party_type"
+    ],
+    "rendering_only": false,
+    "notes": "Given names/initials; surname_abbreviated enum value; surname_first for transliterated East Asian / Indonesian names."
+  },
+  "R10.2.1(h)": {
+    "entry_types": [
+      "@case"
+    ],
+    "fields": [
+      "parties.first_party.party_type",
+      "parties.first_party.retain_firm_designation"
+    ],
+    "rendering_only": false,
+    "notes": "business_firm enum value; retain_firm_designation covers the 'keep Inc. when no other firm-indicating word' rule."
+  },
+  "R10.2.1(i)": {
+    "entry_types": [
+      "@case"
+    ],
+    "fields": [
+      "parties.first_party.party_type"
+    ],
+    "rendering_only": false,
+    "notes": "union enum value; only smallest unit name cited — render-time over full name."
+  },
+  "R10.2.1(j)": {
+    "entry_types": [
+      "@case"
+    ],
+    "fields": null,
+    "rendering_only": true,
+    "notes": "Comm'r abbreviation convention for tax cases."
+  },
+  "R10.2.1(k)": {
+    "entry_types": [
+      "@case"
+    ],
+    "fields": [
+      "alternative_name"
+    ],
+    "rendering_only": false,
+    "notes": "AlternativeName modes: known_as / better_known_as / also_known_as cover the popular-name patterns here."
+  },
+  "R10.2.2": {
+    "entry_types": [
+      "@case"
+    ],
+    "fields": null,
+    "rendering_only": true,
+    "notes": "Citation-position vs. textual-sentence abbreviation split; render-time given full Party data plus INVOKE-side position context."
+  },
+  "R10.3": {
+    "entry_types": [
+      "@case",
+      "@PublishedIn"
+    ],
+    "fields": null,
+    "rendering_only": false,
+    "notes": "Reporter/source location lives on @PublishedIn edges, not @case."
+  },
+  "R10.3.1": {
+    "entry_types": [
+      "@case",
+      "@PublishedIn"
+    ],
+    "fields": [
+      "@PublishedIn.hostId",
+      "@PublishedIn.locator"
+    ],
+    "rendering_only": false,
+    "notes": "Parallel citations = multiple @PublishedIn edges; T1 preference ordering derivable from host type, not stored."
+  },
+  "R10.3.2": {
+    "entry_types": [
+      "@case",
+      "@PublishedIn"
+    ],
+    "fields": [
+      "@PublishedIn.hostId",
+      "@PublishedIn.locator"
+    ],
+    "rendering_only": false,
+    "notes": "Reporter fragment as hostId; volume + first_page as BoundLocator slot values on the edge."
+  },
+  "R10.3.3": {
+    "entry_types": [
+      "@case"
+    ],
+    "fields": [
+      "public_case_number",
+      "jurisdiction"
+    ],
+    "rendering_only": false,
+    "notes": "Public domain format; case_no slot resolves against JurisdictionFragment.public_domain_locator UnboundLocator; paragraph pincites are intrinsic locators (bank pattern C6)."
+  },
+  "R10.4": {
+    "entry_types": [
+      "@case"
+    ],
+    "fields": [
+      "court",
+      "jurisdiction"
+    ],
+    "rendering_only": false,
+    "notes": "Court + jurisdiction parenthetical; court COND mandatory when not inferable from reporter/jurisdiction."
+  },
+  "R10.5": {
+    "entry_types": [
+      "@case"
+    ],
+    "fields": [
+      "date"
+    ],
+    "rendering_only": false,
+    "notes": "Year alone for reporter-published decisions vs. exact date otherwise is render-time granularity selection over a full Date."
+  },
+  "R10.5(c)": {
+    "entry_types": [
+      "@case"
+    ],
+    "fields": [
+      "date",
+      "docket"
+    ],
+    "rendering_only": false,
+    "notes": "Pending / dismissed-without-opinion: exact date plus docket. Per R10 bank Notes, the 'filed'/'argued'/'dismissed' labels are properties of chain nodes — they label the procedural event when a node has no opinion, only docket and date. Draft2 lacks a field for this (Schema_ToDo item; candidate event-label enum adjacent to date)."
+  },
+  "R10.5(d)": {
+    "entry_types": [
+      "@case"
+    ],
+    "fields": [
+      "date"
+    ],
+    "rendering_only": false,
+    "notes": "Multiple decisions within one year: month/day disambiguation is render-time given full Date values across @CaseHistory chain."
+  },
+  "R10.6": {
+    "entry_types": [
+      "@case",
+      "@opinion"
+    ],
+    "fields": null,
+    "rendering_only": false,
+    "notes": "Case parentheticals."
+  },
+  "R10.6.1": {
+    "entry_types": [
+      "@case",
+      "@opinion"
+    ],
+    "fields": [
+      "opinions",
+      "@opinion.opinion_type",
+      "@opinion.author",
+      "en_banc",
+      "vote_count",
+      "publication_status"
+    ],
+    "rendering_only": false,
+    "notes": "Weight-of-authority parentheticals."
+  },
+  "R10.6.2": {
+    "entry_types": [
+      "@case",
+      "@opinion"
+    ],
+    "fields": [
+      "@opinion.opinion_type"
+    ],
+    "rendering_only": false,
+    "notes": "in_chambers enum value; pre-1969 vs. U.S. Reports rendering difference is render-time."
+  },
+  "R10.6.3": {
+    "entry_types": [
+      "@case"
+    ],
+    "fields": null,
+    "rendering_only": true,
+    "notes": "Quoting/citing parentheticals are INVOKE-time composition, not BIB data."
+  },
+  "R10.6.4": {
+    "entry_types": [
+      "@case"
+    ],
+    "fields": null,
+    "rendering_only": true,
+    "notes": "Parenthetical ordering; pure renderer concern."
+  },
+  "R10.7": {
+    "entry_types": [
+      "@case",
+      "@CaseHistory"
+    ],
+    "fields": [
+      "@CaseHistory.connector",
+      "@CaseHistory.direction"
+    ],
+    "rendering_only": false,
+    "notes": "Prior/subsequent history chain."
+  },
+  "R10.7.1": {
+    "entry_types": [
+      "@case",
+      "@CaseHistory"
+    ],
+    "fields": [
+      "@CaseHistory.connector",
+      "@CaseHistory.direction",
+      "@CaseHistory.polarity",
+      "@CaseHistory.degree",
+      "@CaseHistory.suppress_by_default"
+    ],
+    "rendering_only": false,
+    "notes": "Explanatory phrases; pre-boiled subtypes (@Affirmed, @Reversed, @Vacated, ...) supply defaults."
+  },
+  "R10.7.1(c)": {
+    "entry_types": [
+      "@case",
+      "@Treatment"
+    ],
+    "fields": [
+      "@Treatment.description",
+      "@Treatment.polarity",
+      "@Treatment.degree"
+    ],
+    "rendering_only": false,
+    "notes": "Overruled/abrogated/superseded are @Treatment (@Overruled, @Abrogated, @SupersededByStatute pre-boiled subtypes), NOT @CaseHistory — independent later authority, not the direct procedural chain."
+  },
+  "R10.7.1(d)": {
+    "entry_types": [
+      "@case"
+    ],
+    "fields": [
+      "enslaved_party_status",
+      "enslaved_party_description"
+    ],
+    "rendering_only": false,
+    "notes": "Slave-case parentheticals per R10.7.1(d)."
+  },
+  "R10.7.1(e)": {
+    "entry_types": [
+      "@case",
+      "@CaseHistory"
+    ],
+    "fields": [
+      "@CaseHistory.connector",
+      "@CaseHistory.direction"
+    ],
+    "rendering_only": false,
+    "notes": "Multiple dispositions = multiple @CaseHistory edges on one subject; ordering/joining at render time."
+  },
+  "R10.7.2": {
+    "entry_types": [
+      "@case",
+      "@CaseHistory"
+    ],
+    "fields": [
+      "parties",
+      "@CaseHistory.connector"
+    ],
+    "rendering_only": false,
+    "notes": "Resolved (R10 bank, 'sub nom. as name-discontinuity marker'): derived, not stored — renderer compares party identity across the @CaseHistory edge's endpoints; R10.7.2(c) exceptions define which differences are genuine name changes; subsequent-history-only. Draft2 @CaseHistory section doesn't record this yet (Schema_ToDo documentation item)."
+  },
+  "R10.8.1": {
+    "entry_types": [
+      "@case"
+    ],
+    "fields": [
+      "docket",
+      "unpublished",
+      "publication_status",
+      "date"
+    ],
+    "rendering_only": false,
+    "notes": "Pending and unreported cases."
+  },
+  "R10.8.1(a)": {
+    "entry_types": [
+      "@case",
+      "@AccessedVia"
+    ],
+    "fields": [
+      "docket",
+      "@AccessedVia.platform",
+      "@AccessedVia.document_id"
+    ],
+    "rendering_only": false,
+    "notes": "Commercial database cases; database identifier is @AccessedVia.document_id (scheme: database_identifier), screen/star pagination is locator-level."
+  },
+  "R10.8.1(b)": {
+    "entry_types": [
+      "@case",
+      "@WillBePublishedIn"
+    ],
+    "fields": [
+      "docket",
+      "date",
+      "@WillBePublishedIn.hostId"
+    ],
+    "rendering_only": false,
+    "notes": "Slip opinions; anticipated reporter publication is @WillBePublishedIn (bank pattern A16)."
+  },
+  "R10.8.1(d)": {
+    "entry_types": [
+      "@case"
+    ],
+    "fields": [
+      "publication_status"
+    ],
+    "rendering_only": false,
+    "notes": "Confirmed lacuna with bank-recommended fix (R10 bank, 'depublication as a subsequent history node type'): unreported order → third publication_status enum value 'depublished'; reported order → subsequent-history node with 'depublished by' connector, not presumptively suppressed. Draft2 absorption tracked in Schema_ToDo."
+  },
+  "R10.8.2": {
+    "entry_types": [
+      "@case"
+    ],
+    "fields": [
+      "court"
+    ],
+    "rendering_only": false,
+    "notes": "UNCERTAIN: Fifth Circuit split (Unit A/B, Former 5th Cir.). Probably a court-string convention, but could argue for JurisdictionFragment treatment of the split-era courts."
+  },
+  "R10.8.3": {
+    "entry_types": [
+      "@courtfiling",
+      "@FiledIn",
+      "@case"
+    ],
+    "fields": [
+      "@courtfiling.title",
+      "@courtfiling.filing_date",
+      "@courtfiling.court_doc_number",
+      "@FiledIn.document_number"
+    ],
+    "rendering_only": false,
+    "notes": "Briefs/filings/transcripts; rendering form (decided vs. pending parent) derived from parent case's @PublishedIn presence, not stored."
+  },
+  "R10.8.4": {
+    "entry_types": [
+      "@case"
+    ],
+    "fields": null,
+    "rendering_only": false,
+    "notes": "UNCERTAIN: court administrative orders. Single example; not clearly @case (no parties) — candidates: @case with formal_name, or @rule. Flag for schema discussion."
+  },
+  "R10.9": {
+    "entry_types": [
+      "@case"
+    ],
+    "fields": null,
+    "rendering_only": true,
+    "notes": "Short forms are INVOKE-time generation (id., name-only, hereinafter); BIB-side prerequisite is only that Parties/AlternativeName carry enough for the shortened name."
+  },
+  "R11": {
+    "entry_types": [
+      "@constitution"
+    ],
+    "fields": [
+      "jurisdiction",
+      "in_force",
+      "adoption_year",
+      "provision_year"
+    ],
+    "rendering_only": false,
+    "notes": "Amendment/repeal history via @Amended/@Repealed (@Treatment subtypes); database/location via @AccessedVia/@PublishedIn. Tribal constitutions same type with renderer notes."
+  },
+  "R12": {
+    "entry_types": [
+      "@statute"
+    ],
+    "fields": null,
+    "rendering_only": false,
+    "notes": "Chapter default; codified locations via @Codified, session-law location via @PublishedIn to session-laws fragment."
+  },
+  "R12.1": {
+    "entry_types": [
+      "@statute",
+      "@Codified",
+      "@PublishedIn"
+    ],
+    "fields": null,
+    "rendering_only": false,
+    "notes": "Survey of basic forms; per-row mappings in example_annotations.json."
+  },
+  "R12.2": {
+    "entry_types": [
+      "@statute",
+      "@Codified",
+      "@PublishedIn"
+    ],
+    "fields": null,
+    "rendering_only": false,
+    "notes": "Source selection (current code vs. session laws) is derivable from edge presence and in-force status, not stored preference."
+  },
+  "R12.2.1(b)": {
+    "entry_types": [
+      "@statute",
+      "@Treatment"
+    ],
+    "fields": null,
+    "rendering_only": false,
+    "notes": "Statutes no longer in force: cite session laws or last codification; repeal expressed via @Repealed; render-side '(repealed YYYY)' parenthetical."
+  },
+  "R12.2.1(c)": {
+    "entry_types": [
+      "@statute",
+      "@PublishedIn"
+    ],
+    "fields": [
+      "law_number"
+    ],
+    "rendering_only": false,
+    "notes": "Private laws: Priv. L. number in law_number; Stat. location on @PublishedIn edge."
+  },
+  "R12.2.2(a)": {
+    "entry_types": [
+      "@statute",
+      "@Codified"
+    ],
+    "fields": [
+      "@Codified.distribution"
+    ],
+    "rendering_only": false,
+    "notes": "Scattered statutes: @Codified.distribution enum covers scattered-codification rendering ('codified in scattered sections of...')."
+  },
+  "R12.3": {
+    "entry_types": [
+      "@statute",
+      "@Codified"
+    ],
+    "fields": [
+      "@Codified.currentId",
+      "@Codified.currentLocator"
+    ],
+    "rendering_only": false,
+    "notes": "Current code citation: code fragment as currentId; title/section as currentLocator slot values; code year is edge/fragment-side, not a work field."
+  },
+  "R12.3.1(a)": {
+    "entry_types": [
+      "@statute",
+      "@Codified"
+    ],
+    "fields": [
+      "statute_name",
+      "@Codified.priorLocator"
+    ],
+    "rendering_only": false,
+    "notes": "Act name + original section number; original section is priorLocator bound to the statute's internal section scheme (pincite_scheme)."
+  },
+  "R12.3.1(d)": {
+    "entry_types": [
+      "@statute",
+      "@Codified"
+    ],
+    "fields": null,
+    "rendering_only": false,
+    "notes": "Publisher/editor/compiler for unofficial codes is code-fragment metadata, not statute or edge data."
+  },
+  "R12.3.1(e)": {
+    "entry_types": [
+      "@statute",
+      "@Codified"
+    ],
+    "fields": null,
+    "rendering_only": false,
+    "notes": "Code supplements: '(Supp. YYYY)' is edge-side date data on the @Codified pathway; distinct from @Supplements (book supplements)."
+  },
+  "R12.3.2": {
+    "entry_types": [
+      "@statute",
+      "@Codified"
+    ],
+    "fields": null,
+    "rendering_only": false,
+    "notes": "Year of code is a property of the consulted code revision — edge-side; renderer selects per R12.3.2."
+  },
+  "R12.4": {
+    "entry_types": [
+      "@statute",
+      "@PublishedIn"
+    ],
+    "fields": [
+      "statute_name",
+      "law_number",
+      "enacted_date",
+      "@PublishedIn.locator"
+    ],
+    "rendering_only": false,
+    "notes": "Session laws: Pub. L. No. in law_number (work field, legislature-domain scheme); pre-1957 chapter numbers are edge-datum slots; volume + first_page on @PublishedIn edge to session-laws fragment."
+  },
+  "R12.4(e)": {
+    "entry_types": [
+      "@statute"
+    ],
+    "fields": [
+      "enacted_date",
+      "effective_date"
+    ],
+    "rendering_only": false,
+    "notes": "enacted_date drives the date parenthetical; renderer omits when year already in statute_name or volume; effective_date is the fallback."
+  },
+  "R12.4(f)": {
+    "entry_types": [
+      "@statute",
+      "@WillBeCodified",
+      "@Codified"
+    ],
+    "fields": null,
+    "rendering_only": false,
+    "notes": "'(to be codified at ...)' = @WillBeCodified; '(codified at ...)' = @Codified."
+  },
+  "R12.5": {
+    "entry_types": [
+      "@statute",
+      "@AccessedVia"
+    ],
+    "fields": [
+      "@AccessedVia.platform",
+      "@AccessedVia.currency"
+    ],
+    "rendering_only": false,
+    "notes": "Database code citations; AccessCurrency carries 'current through ...' data."
+  },
+  "R12.6": {
+    "entry_types": [
+      "@statute",
+      "@PublishedIn"
+    ],
+    "fields": null,
+    "rendering_only": false,
+    "notes": "Unofficial secondary sources (U.L.A., looseleafs) as @PublishedIn hosts."
+  },
+  "R12.7": {
+    "entry_types": [
+      "@statute",
+      "@Treatment"
+    ],
+    "fields": [
+      "@Treatment.description",
+      "@Treatment.polarity",
+      "@Treatment.degree"
+    ],
+    "rendering_only": false,
+    "notes": "@InvalidatedBy (12.7.1, cross-type byId=@case), @Repealed (12.7.2), @Amended (12.7.3); prior history (12.7.4) via @Treatment/@Codified chain."
+  },
+  "R12.8": {
+    "entry_types": [
+      "@statute",
+      "@StatuteRelatesTo"
+    ],
+    "fields": [
+      "@StatuteRelatesTo.connector"
+    ],
+    "rendering_only": false,
+    "notes": "Explanatory parentheticals ('amending...', 'codifying...') = @StatuteRelatesTo with bibliographer connector."
+  },
+  "R12.9.1": {
+    "entry_types": [
+      "@statute"
+    ],
+    "fields": null,
+    "rendering_only": false,
+    "notes": "I.R.C. special form: render-time substitution of 'I.R.C.' for '26 U.S.C.'; no schema flag."
+  },
+  "R12.9.2": {
+    "entry_types": [
+      "@statute"
+    ],
+    "fields": [
+      "jurisdiction"
+    ],
+    "rendering_only": false,
+    "notes": "Municipal ordinances: @statute with municipal-level jurisdiction fragment."
+  },
+  "R12.9.3": {
+    "entry_types": [
+      "@rule"
+    ],
+    "fields": [
+      "ruleset",
+      "jurisdiction"
+    ],
+    "rendering_only": false,
+    "notes": "Rules of evidence/procedure; federal rules leave jurisdiction absent."
+  },
+  "R12.9.4": {
+    "entry_types": [
+      "@modelcode"
+    ],
+    "fields": [
+      "title",
+      "institution",
+      "adoption_year",
+      "publication_year",
+      "draft_status",
+      "draft_year",
+      "last_amended"
+    ],
+    "rendering_only": false,
+    "notes": "Model codes, restatements, standards, sentencing guidelines."
+  },
+  "R12.9.5": {
+    "entry_types": [
+      "@ethicsopinion"
+    ],
+    "fields": [
+      "body",
+      "opinion_type",
+      "number",
+      "date"
+    ],
+    "rendering_only": false,
+    "notes": "ABA ethics opinions; formal|informal enum."
+  },
+  "R12.10": {
+    "entry_types": [
+      "@statute"
+    ],
+    "fields": null,
+    "rendering_only": true,
+    "notes": "Short forms are INVOKE-time."
+  },
+  "R13": {
+    "entry_types": [
+      "@bill"
+    ],
+    "fields": null,
+    "rendering_only": false,
+    "notes": "Chapter default; subdivisions override per material type."
+  },
+  "R13.1": {
+    "entry_types": [
+      "@bill",
+      "@hearing",
+      "@report",
+      "@debate"
+    ],
+    "fields": null,
+    "rendering_only": false,
+    "notes": "Survey of basic forms; per-row mappings in example_annotations.json."
+  },
+  "R13.2": {
+    "entry_types": [
+      "@bill"
+    ],
+    "fields": [
+      "doc_type",
+      "number",
+      "congress",
+      "session",
+      "date",
+      "enacted",
+      "level",
+      "jurisdiction",
+      "legislature_type",
+      "legislature"
+    ],
+    "rendering_only": false,
+    "notes": "Unenacted (a) vs enacted (b): enacted bills cited for operative content become @statute; versions list for parallel prints; hearing membership via @HeardIn."
+  },
+  "R13.3": {
+    "entry_types": [
+      "@hearing"
+    ],
+    "fields": [
+      "title",
+      "committee",
+      "subcommittee",
+      "congress",
+      "session",
+      "date",
+      "level",
+      "jurisdiction",
+      "legislature_type",
+      "legislature"
+    ],
+    "rendering_only": false,
+    "notes": "Bill membership via @HeardIn edges (billId, hearingId, first_page)."
+  },
+  "R13.4": {
+    "entry_types": [
+      "@report"
+    ],
+    "fields": [
+      "doc_type",
+      "number",
+      "congress",
+      "title",
+      "author",
+      "date",
+      "conference",
+      "level"
+    ],
+    "rendering_only": false,
+    "notes": "Numbered reports/documents; title present makes author mandatory."
+  },
+  "R13.4(c)": {
+    "entry_types": [
+      "@committeeprint"
+    ],
+    "fields": [
+      "author",
+      "congress",
+      "title",
+      "date",
+      "designation"
+    ],
+    "rendering_only": false,
+    "notes": "Unnumbered documents and committee prints."
+  },
+  "R13.4(e)": {
+    "entry_types": [
+      "@congressionaljournal"
+    ],
+    "fields": [
+      "chamber",
+      "congress",
+      "session",
+      "date"
+    ],
+    "rendering_only": false,
+    "notes": null
+  },
+  "R13.4(f)": {
+    "entry_types": [
+      "@report"
+    ],
+    "fields": [
+      "level",
+      "legislative_body",
+      "jurisdiction"
+    ],
+    "rendering_only": false,
+    "notes": "State materials: state_report/state_document doc_type values."
+  },
+  "R13.5": {
+    "entry_types": [
+      "@debate"
+    ],
+    "fields": [
+      "congress",
+      "session",
+      "daily",
+      "issue_date",
+      "level"
+    ],
+    "rendering_only": false,
+    "notes": "Extends @article; Cong. Rec. page locators carry H/S/E chamber prefix in the locator value; daily ed. parenthetical from daily flag."
+  },
+  "R13.6": {
+    "entry_types": [
+      "@book",
+      "@PublishedIn"
+    ],
+    "fields": null,
+    "rendering_only": false,
+    "notes": "Separately bound legislative histories cited as books (R15 form); pieces within via @PublishedIn. Cross-check R13 bank during per-example pass.",
+    "confidence": "medium"
+  },
+  "R13.7": {
+    "entry_types": [
+      "@bill",
+      "@AccessedVia"
+    ],
+    "fields": [
+      "@AccessedVia.platform",
+      "@AccessedVia.document_id"
+    ],
+    "rendering_only": false,
+    "notes": "Electronic access to legislative materials."
+  },
+  "R13.8": {
+    "entry_types": [
+      "@bill"
+    ],
+    "fields": null,
+    "rendering_only": true,
+    "notes": "Short forms are INVOKE-time."
+  },
+  "R14": {
+    "entry_types": [
+      "@regulation"
+    ],
+    "fields": null,
+    "rendering_only": false,
+    "notes": "Chapter default; adjudications override to @admincase."
+  },
+  "R14.1": {
+    "entry_types": [
+      "@regulation",
+      "@admincase"
+    ],
+    "fields": null,
+    "rendering_only": false,
+    "notes": "Survey of basic forms."
+  },
+  "R14.2": {
+    "entry_types": [
+      "@regulation",
+      "@Codified",
+      "@PublishedIn"
+    ],
+    "fields": [
+      "name",
+      "issuing_body",
+      "@Codified.currentLocator",
+      "@PublishedIn.locator"
+    ],
+    "rendering_only": false,
+    "notes": "C.F.R. location via @Codified; Fed. Reg. via @PublishedIn; every date in a regulation citation is publication-pathway data (issue date, C.F.R. revision year are edge-side); @regulation deliberately has no date field."
+  },
+  "R14.2(b)": {
+    "entry_types": [
+      "@regulation",
+      "@correspondence",
+      "@regulatorypetition"
+    ],
+    "fields": null,
+    "rendering_only": false,
+    "notes": "Proposed rules: rulemaking-status is a Fed. Reg. template slot. Comments = @regulatorycomment alias of @correspondence; petitions = @regulatorypetition (title, agency, date, url)."
+  },
+  "R14.2(c)": {
+    "entry_types": [
+      "@report"
+    ],
+    "fields": null,
+    "rendering_only": false,
+    "notes": "Agency regular reports: @agencypublication alias; verify alias target during per-example pass.",
+    "confidence": "medium"
+  },
+  "R14.2(d)": {
+    "entry_types": [
+      "@report",
+      "@book"
+    ],
+    "fields": null,
+    "rendering_only": false,
+    "notes": "Other agency publications; alias resolution as in (c).",
+    "confidence": "medium"
+  },
+  "R14.3": {
+    "entry_types": [
+      "@admincase",
+      "@PublishedIn"
+    ],
+    "fields": [
+      "name_type",
+      "party_name",
+      "title",
+      "agency",
+      "adjudicatory_body",
+      "case_number",
+      "publication_number",
+      "date"
+    ],
+    "rendering_only": false,
+    "notes": "Administrative adjudications; filings within proceedings via @FiledIn (R14.3 routes through R10)."
+  },
+  "R14.3.1(b)": {
+    "entry_types": [
+      "@admincase"
+    ],
+    "fields": [
+      "arbitrator"
+    ],
+    "rendering_only": false,
+    "notes": "Arbitrations: '(Surname, Arb.)' from arbitrator field."
+  },
+  "R14.3.2(c)": {
+    "entry_types": [
+      "@admincase",
+      "@AccessedVia",
+      "@PublishedIn"
+    ],
+    "fields": [
+      "@AccessedVia.platform",
+      "@AccessedVia.document_id"
+    ],
+    "rendering_only": false,
+    "notes": "Services and databases; service = ReporterFragment with service_publisher (R19 model)."
+  },
+  "R14.4": {
+    "entry_types": [
+      "@regulation",
+      "@admincase"
+    ],
+    "fields": [
+      "jurisdiction"
+    ],
+    "rendering_only": false,
+    "notes": "State materials: jurisdiction fragment populated; agency unconditional for unreported state cases."
+  },
+  "R14.5": {
+    "entry_types": [
+      "@regulation",
+      "@AccessedVia"
+    ],
+    "fields": [
+      "@AccessedVia.platform",
+      "@AccessedVia.currency"
+    ],
+    "rendering_only": false,
+    "notes": null
+  },
+  "R14.6": {
+    "entry_types": [
+      "@regulation"
+    ],
+    "fields": null,
+    "rendering_only": true,
+    "notes": "Short forms are INVOKE-time."
+  },
+  "R15": {
+    "entry_types": [
+      "@book"
+    ],
+    "fields": null,
+    "rendering_only": false,
+    "notes": "Chapter default."
+  },
+  "R15.1": {
+    "entry_types": [
+      "@book"
+    ],
+    "fields": [
+      "author"
+    ],
+    "rendering_only": false,
+    "notes": "Author compound: Individual/Institution subtypes; (c) institutional, (d) pen names, (e) abbreviation per T6/T10, (f) tribal affiliation never abbreviated."
+  },
+  "R15.2": {
+    "entry_types": [
+      "@book"
+    ],
+    "fields": [
+      "editor",
+      "translator"
+    ],
+    "rendering_only": false,
+    "notes": "(c) multiple volumes with different editors: per-volume attribution → volume field or separate entries; cross-check during per-example pass."
+  },
+  "R15.3": {
+    "entry_types": [
+      "@book"
+    ],
+    "fields": [
+      "title",
+      "subtitle"
+    ],
+    "rendering_only": false,
+    "notes": null
+  },
+  "R15.4": {
+    "entry_types": [
+      "@book",
+      "@Edition"
+    ],
+    "fields": [
+      "edition",
+      "printing",
+      "publisher",
+      "date",
+      "original_date",
+      "@Edition.publisher",
+      "@Edition.date",
+      "@Edition.edition"
+    ],
+    "rendering_only": false,
+    "notes": "Keyed originals use @Edition; unkeyed use original_date on the entry (Pattern B/C/D)."
+  },
+  "R15.4(c)": {
+    "entry_types": [
+      "@book",
+      "@PhotoReprint"
+    ],
+    "fields": [
+      "@PhotoReprint.date"
+    ],
+    "rendering_only": false,
+    "notes": "Photoduplicated reprints; type name supplies the descriptor."
+  },
+  "R15.4(d)": {
+    "entry_types": [
+      "@book"
+    ],
+    "fields": [
+      "place",
+      "date"
+    ],
+    "rendering_only": false,
+    "notes": "Pre-1900 works: place mandatory in practice; 'n.p.' fallback."
+  },
+  "R15.4(e)": {
+    "entry_types": [
+      "@supplement",
+      "@Supplements"
+    ],
+    "fields": [
+      "@supplement.date",
+      "@supplement.sequence",
+      "@Supplements.baseId"
+    ],
+    "rendering_only": false,
+    "notes": "Supplements are thin delta records; display fields inherited from base."
+  },
+  "R15.5": {
+    "entry_types": [
+      "@incollection",
+      "@PublishedIn"
+    ],
+    "fields": [
+      "piece_author",
+      "piece_title",
+      "same_author",
+      "@PublishedIn.locator"
+    ],
+    "rendering_only": false,
+    "notes": "Piece-in-host via @PublishedIn edge; first page on the edge BoundLocator."
+  },
+  "R15.5.2(a)": {
+    "entry_types": [
+      "@incollection",
+      "@ReprintedIn"
+    ],
+    "fields": [
+      "@ReprintedIn.hostId",
+      "@ReprintedIn.first_page"
+    ],
+    "rendering_only": false,
+    "notes": "Documents originally published elsewhere and collected: 'reprinted in' = @ReprintedIn."
+  },
+  "R15.6": {
+    "entry_types": [
+      "@namedpart"
+    ],
+    "fields": [
+      "author",
+      "section_title",
+      "hostId",
+      "first_page",
+      "workId"
+    ],
+    "rendering_only": false,
+    "notes": "Prefaces/forewords/introductions; same-author collapse means @namedpart author is always distinct from host author; host is the subject ('to' connector)."
+  },
+  "R15.7": {
+    "entry_types": [
+      "@book"
+    ],
+    "fields": [
+      "series"
+    ],
+    "rendering_only": false,
+    "notes": "Series compound (title, number, issuer); (a) author-issued vs (b) other-issued affects rendering position."
+  },
+  "R15.8": {
+    "entry_types": [
+      "@book"
+    ],
+    "fields": null,
+    "rendering_only": false,
+    "notes": "Special citation forms; named works recognized at render time from title/host — no schema flag."
+  },
+  "R15.8(b)": {
+    "entry_types": [
+      "@book"
+    ],
+    "fields": [
+      "pincite_scheme"
+    ],
+    "rendering_only": false,
+    "notes": "Special pagination: named TextLocator-tier schemes (Bekker etc.) survive collection context."
+  },
+  "R15.8(c)(v)": {
+    "entry_types": [
+      "@religioustext"
+    ],
+    "fields": [
+      "title",
+      "pincite_scheme"
+    ],
+    "rendering_only": false,
+    "notes": "Version/translation is INVOKE; chapter:verse grammar via scheme."
+  },
+  "R15.9": {
+    "entry_types": [
+      "@book",
+      "@AccessedVia"
+    ],
+    "fields": [
+      "@AccessedVia.platform",
+      "@AccessedVia.url"
+    ],
+    "rendering_only": false,
+    "notes": "(c) Ebooks: medium-neutral citation preferred; database/ebook access is @AccessedVia."
+  },
+  "R15.10": {
+    "entry_types": [
+      "@book"
+    ],
+    "fields": null,
+    "rendering_only": true,
+    "notes": "Short forms are INVOKE-time."
+  },
+  "R16": {
+    "entry_types": [
+      "@article"
+    ],
+    "fields": null,
+    "rendering_only": false,
+    "notes": "Chapter default; journal identity is a JournalFragment; volume + first_page live on the @PublishedIn edge BoundLocator."
+  },
+  "R16.1": {
+    "entry_types": [
+      "@article",
+      "@magazine",
+      "@newspaper"
+    ],
+    "fields": null,
+    "rendering_only": false,
+    "notes": "Survey: consecutively paginated → @article; nonconsecutively → @magazine; newspapers → @newspaper."
+  },
+  "R16.2": {
+    "entry_types": [
+      "@article"
+    ],
+    "fields": [
+      "author"
+    ],
+    "rendering_only": false,
+    "notes": null
+  },
+  "R16.3": {
+    "entry_types": [
+      "@article"
+    ],
+    "fields": [
+      "title"
+    ],
+    "rendering_only": false,
+    "notes": null
+  },
+  "R16.4": {
+    "entry_types": [
+      "@article",
+      "@PublishedIn"
+    ],
+    "fields": [
+      "date",
+      "@PublishedIn.locator",
+      "@PublishedIn.hostId"
+    ],
+    "rendering_only": false,
+    "notes": "Consecutively paginated journals; volume + first_page slots on the edge."
+  },
+  "R16.5": {
+    "entry_types": [
+      "@magazine",
+      "@PublishedIn"
+    ],
+    "fields": [
+      "author",
+      "title",
+      "date",
+      "volume",
+      "issue",
+      "@PublishedIn.locator"
+    ],
+    "rendering_only": false,
+    "notes": "Date is primary locator; volume/issue fallback when date unavailable."
+  },
+  "R16.6": {
+    "entry_types": [
+      "@newspaper",
+      "@PublishedIn"
+    ],
+    "fields": [
+      "author",
+      "title",
+      "designation",
+      "place",
+      "date",
+      "section",
+      "@PublishedIn.locator"
+    ],
+    "rendering_only": false,
+    "notes": "(d) wire services as host fragment; (e)/(f) database and online access via @AccessedVia."
+  },
+  "R16.7.1": {
+    "entry_types": [
+      "@article"
+    ],
+    "fields": [
+      "student_written",
+      "designation"
+    ],
+    "rendering_only": false,
+    "notes": "Designation verbatim from publication (Note, Comment, Recent Case); title rules differ for signed/unsigned student work."
+  },
+  "R16.7.1(c)": {
+    "entry_types": [
+      "@article",
+      "@Reviewing"
+    ],
+    "fields": [
+      "student_written",
+      "designation",
+      "@Reviewing.subjectId"
+    ],
+    "rendering_only": false,
+    "notes": "Student book reviews: Book Note designation + @Reviewing edge to reviewed work."
+  },
+  "R16.7.2": {
+    "entry_types": [
+      "@article",
+      "@Reviewing"
+    ],
+    "fields": [
+      "@Reviewing.subjectId",
+      "@Reviewing.reviewId"
+    ],
+    "rendering_only": false,
+    "notes": "Non-student book reviews; reviewed work cited per its own type."
+  },
+  "R16.7.3": {
+    "entry_types": [
+      "@article"
+    ],
+    "fields": [
+      "symposium_whole",
+      "special_issue_designation"
+    ],
+    "rendering_only": false,
+    "notes": "Symposium cited as a whole sets symposium_whole; no author."
+  },
+  "R16.7.4": {
+    "entry_types": [
+      "@article"
+    ],
+    "fields": [
+      "designation",
+      "special_pagination_prefix"
+    ],
+    "rendering_only": false,
+    "notes": "Commentary and special designations."
+  },
+  "R16.7.5": {
+    "entry_types": [
+      "@article",
+      "@MultiPart"
+    ],
+    "fields": [
+      "@MultiPart.parts",
+      "@MultiPart.title"
+    ],
+    "rendering_only": false,
+    "notes": "Multipart articles: rollup relation across part entries."
+  },
+  "R16.7.6": {
+    "entry_types": [
+      "@article"
+    ],
+    "fields": [
+      "designation"
+    ],
+    "rendering_only": false,
+    "notes": "Annotations (A.L.R.): designation 'Annotation'; verify host fragment treatment during per-example pass.",
+    "confidence": "medium"
+  },
+  "R16.7.7": {
+    "entry_types": [
+      "@article",
+      "@PublishedIn"
+    ],
+    "fields": null,
+    "rendering_only": false,
+    "notes": "Proceedings/ABA section reports: institutional periodical hosts; verify article-vs-book host during per-example pass.",
+    "confidence": "medium"
+  },
+  "R16.7.8": {
+    "entry_types": [
+      "@article",
+      "@magazine"
+    ],
+    "fields": null,
+    "rendering_only": false,
+    "notes": "Newsletters: nonconsecutively paginated, noncommercial; likely @magazine shape.",
+    "confidence": "medium"
+  },
+  "R16.8": {
+    "entry_types": [
+      "@article",
+      "@AccessedVia"
+    ],
+    "fields": [
+      "@AccessedVia.platform",
+      "@AccessedVia.url"
+    ],
+    "rendering_only": false,
+    "notes": null
+  },
+  "R16.9": {
+    "entry_types": [
+      "@article"
+    ],
+    "fields": null,
+    "rendering_only": true,
+    "notes": "Id./supra short forms are INVOKE-time."
+  },
+  "R17": {
+    "entry_types": [
+      "@manuscript"
+    ],
+    "fields": null,
+    "rendering_only": false,
+    "notes": "Chapter default; subdivisions override per doctype."
+  },
+  "R17.1": {
+    "entry_types": [
+      "@manuscript",
+      "@correspondence",
+      "@speech",
+      "@interview"
+    ],
+    "fields": null,
+    "rendering_only": false,
+    "notes": "Survey of basic forms."
+  },
+  "R17.2.1": {
+    "entry_types": [
+      "@manuscript"
+    ],
+    "fields": [
+      "doctype",
+      "author",
+      "title",
+      "date",
+      "pincite_scheme"
+    ],
+    "rendering_only": false,
+    "notes": "Unpublished manuscripts; 'manuscript at N' pincite survives forthcoming context."
+  },
+  "R17.2.2": {
+    "entry_types": [
+      "@manuscript"
+    ],
+    "fields": [
+      "doctype",
+      "institution",
+      "date"
+    ],
+    "rendering_only": false,
+    "notes": "Dissertations/theses: doctype enum values; institution mandatory."
+  },
+  "R17.2.3": {
+    "entry_types": [
+      "@correspondence",
+      "@pressrelease"
+    ],
+    "fields": [
+      "doctype",
+      "from_party",
+      "to_party",
+      "date",
+      "title",
+      "location"
+    ],
+    "rendering_only": false,
+    "notes": "Letters/memos = @correspondence; press releases = @pressrelease (institution, title, date)."
+  },
+  "R17.2.4": {
+    "entry_types": [
+      "@correspondence"
+    ],
+    "fields": [
+      "doctype",
+      "sender_email",
+      "listserv_address",
+      "date"
+    ],
+    "rendering_only": false,
+    "notes": "Email/listserv doctypes; listserv requires both addresses."
+  },
+  "R17.2.5": {
+    "entry_types": [
+      "@interview"
+    ],
+    "fields": [
+      "interviewee",
+      "interview_type",
+      "location",
+      "interviewer",
+      "date"
+    ],
+    "rendering_only": false,
+    "notes": "interviewer mandatory when author did not conduct."
+  },
+  "R17.2.6": {
+    "entry_types": [
+      "@speech"
+    ],
+    "fields": [
+      "author",
+      "title",
+      "event",
+      "date",
+      "published"
+    ],
+    "rendering_only": false,
+    "notes": "Title omission not permitted — descriptive fallback required."
+  },
+  "R17.3": {
+    "entry_types": [
+      "@WillBePublishedIn"
+    ],
+    "fields": [
+      "@WillBePublishedIn.hostId",
+      "@WillBePublishedIn.forthcoming_date",
+      "@WillBePublishedIn.locator"
+    ],
+    "rendering_only": false,
+    "notes": "Forthcoming: 'forthcoming [date]' is a rendering consequence of the relation type."
+  },
+  "R17.4": {
+    "entry_types": [
+      "@workingpaper"
+    ],
+    "fields": [
+      "author",
+      "title",
+      "organization",
+      "number",
+      "date"
+    ],
+    "rendering_only": false,
+    "notes": "Series-as-host question (organization/number as fragment) is an open Schema_ToDo item."
+  },
+  "R17.5": {
+    "entry_types": [
+      "@manuscript",
+      "@AccessedVia"
+    ],
+    "fields": [
+      "@AccessedVia.platform",
+      "@AccessedVia.url"
+    ],
+    "rendering_only": false,
+    "notes": null
+  },
+  "R17.6": {
+    "entry_types": [
+      "@manuscript"
+    ],
+    "fields": null,
+    "rendering_only": true,
+    "notes": "Short forms are INVOKE-time."
+  },
+  "R18": {
+    "entry_types": [
+      "@online"
+    ],
+    "fields": null,
+    "rendering_only": false,
+    "notes": "Chapter default; media subdivisions override."
+  },
+  "R18.1": {
+    "entry_types": [
+      "@online",
+      "@film",
+      "@tvseries",
+      "@audio",
+      "@software",
+      "@socialmediapost"
+    ],
+    "fields": null,
+    "rendering_only": false,
+    "notes": "Survey tables; per-row mappings in example_annotations.json."
+  },
+  "R18.2": {
+    "entry_types": [
+      "@online"
+    ],
+    "fields": [
+      "author",
+      "site_title",
+      "subdivision_title",
+      "title",
+      "date",
+      "url"
+    ],
+    "rendering_only": false,
+    "notes": null
+  },
+  "R18.2.1(a)": {
+    "entry_types": [
+      "@online",
+      "@AccessedVia"
+    ],
+    "fields": null,
+    "rendering_only": false,
+    "notes": "Authenticated/official/exact copies: cite as the original print entry type; the online location is an @AccessedVia (or @ReprintedBy) pathway, not a separate @online entry."
+  },
+  "R18.2.1(d)": {
+    "entry_types": [
+      "@online",
+      "@PreservedAt"
+    ],
+    "fields": [
+      "@PreservedAt.scheme",
+      "@PreservedAt.value"
+    ],
+    "rendering_only": false,
+    "notes": "Archival (perma.cc, Wayback) = @PreservedAt; distinct from retrieval (@AccessedVia)."
+  },
+  "R18.2.2(c)": {
+    "entry_types": [
+      "@online"
+    ],
+    "fields": [
+      "date"
+    ],
+    "rendering_only": false,
+    "notes": "Date and time: Date compound carries optional timestamp per R18.2.2(c)."
+  },
+  "R18.3": {
+    "entry_types": [
+      "@online"
+    ],
+    "fields": null,
+    "rendering_only": false,
+    "notes": "DEFERRED (deliberate schema gap, Schema_ToDo): AI-generated content has no entry type by decision — low anticipated need. Revisit on concrete citation need.",
+    "confidence": "uncertain"
+  },
+  "R18.4": {
+    "entry_types": [
+      "@AccessedVia"
+    ],
+    "fields": [
+      "@AccessedVia.platform",
+      "@AccessedVia.document_id"
+    ],
+    "rendering_only": false,
+    "notes": "Commercial databases as retrieval pathways for works cited by their own types."
+  },
+  "R18.5": {
+    "entry_types": [
+      "@ArchivedAt"
+    ],
+    "fields": [
+      "@ArchivedAt.custodian"
+    ],
+    "rendering_only": false,
+    "confidence": "medium",
+    "notes": "Resolved direction in R18 bank (listed there under old numbering as R18.4): storage media (USB, CD-ROM, cloud) are single-entry citations with custodian access infrastructure ('on file with...') — @ArchivedAt, no inter-work relation. Cited work keeps its own type."
+  },
+  "R18.6": {
+    "entry_types": [
+      "@ReprintedIn"
+    ],
+    "fields": [
+      "@ReprintedIn.hostId",
+      "@ReprintedIn.first_page"
+    ],
+    "rendering_only": false,
+    "notes": "Resolved in R18 bank (old numbering R18.5): microform is a canonical @ReprintedIn — collection as host, fiche/document identifier as the edge-level locator; Bluebook routes it through R1.6 related authority."
+  },
+  "R18.7.1": {
+    "entry_types": [
+      "@film"
+    ],
+    "fields": [
+      "title",
+      "commercial",
+      "creator",
+      "production_entity",
+      "medium",
+      "date"
+    ],
+    "rendering_only": false,
+    "notes": "Commercial flag splits (a)/(b); creator mandatory when noncommercial."
+  },
+  "R18.7.2": {
+    "entry_types": [
+      "@tvseries"
+    ],
+    "fields": [
+      "title",
+      "episode_title",
+      "date_type",
+      "distributor",
+      "date"
+    ],
+    "rendering_only": false,
+    "notes": null
+  },
+  "R18.7.3": {
+    "entry_types": [
+      "@onlinevideo"
+    ],
+    "fields": [
+      "creator",
+      "title",
+      "platform",
+      "date",
+      "live",
+      "commercial"
+    ],
+    "rendering_only": false,
+    "notes": "Live streaming: live=true; url absent when live."
+  },
+  "R18.7.4": {
+    "entry_types": [
+      "@onlinevideo"
+    ],
+    "fields": [
+      "creator",
+      "title",
+      "platform",
+      "date",
+      "live",
+      "url"
+    ],
+    "rendering_only": false,
+    "notes": "Web-based videos: live=false; url mandatory."
+  },
+  "R18.8": {
+    "entry_types": [
+      "@audio"
+    ],
+    "fields": [
+      "creator",
+      "nature",
+      "track_title",
+      "album_title",
+      "label",
+      "medium",
+      "commercial",
+      "subtype",
+      "series_title",
+      "date",
+      "published"
+    ],
+    "rendering_only": false,
+    "notes": "(b) noncommercial, (c) episodic subtype; album host uses 'on' connector derived from host type."
+  },
+  "R18.8.2": {
+    "entry_types": [
+      "@audio",
+      "@AccessedVia"
+    ],
+    "fields": [
+      "medium",
+      "@AccessedVia.platform"
+    ],
+    "rendering_only": false,
+    "notes": "Streaming services as access pathway."
+  },
+  "R18.8.3": {
+    "entry_types": [
+      "@audio"
+    ],
+    "fields": [
+      "published",
+      "nature"
+    ],
+    "rendering_only": false,
+    "notes": "Unpublished recordings: published=false, nature mandatory."
+  },
+  "R18.9": {
+    "entry_types": [
+      "@image",
+      "@PublishedIn",
+      "@ReprintedIn"
+    ],
+    "fields": [
+      "author",
+      "title",
+      "type",
+      "date"
+    ],
+    "rendering_only": false,
+    "notes": "Source/reprint via @PublishedIn or @ReprintedIn/@ReprintedBy edges; draft-1 inline source fields removed."
+  },
+  "R18.10.1": {
+    "entry_types": [
+      "@socialmediapost"
+    ],
+    "fields": [
+      "proper_name",
+      "handle",
+      "platform",
+      "content_type",
+      "title",
+      "date",
+      "url",
+      "post_type",
+      "repost_from_name",
+      "repost_from_handle",
+      "instance"
+    ],
+    "rendering_only": false,
+    "notes": "post_type enum covers (c) profiles, (d) reposts, (e) federated."
+  },
+  "R18.10.2": {
+    "entry_types": [
+      "@correspondence"
+    ],
+    "fields": null,
+    "rendering_only": false,
+    "notes": "DEFERRED (deliberate schema gap, Schema_ToDo): @correspondence.doctype lacks text-message/call values by decision. Revisit on concrete citation need.",
+    "confidence": "uncertain"
+  },
+  "R18.11.1": {
+    "entry_types": [
+      "@hardware"
+    ],
+    "fields": [
+      "manufacturer",
+      "model_name",
+      "model_number",
+      "sku"
+    ],
+    "rendering_only": false,
+    "notes": null
+  },
+  "R18.11.2": {
+    "entry_types": [
+      "@software"
+    ],
+    "fields": [
+      "developer",
+      "name",
+      "version",
+      "platform"
+    ],
+    "rendering_only": false,
+    "notes": "@EmulatedVia when running through an emulator."
+  },
+  "R18.11.3": {
+    "entry_types": [
+      "@software"
+    ],
+    "fields": null,
+    "rendering_only": false,
+    "notes": "DEFERRED (deliberate schema gap, Schema_ToDo): R18 bank settled the shape (single entries; network/sender/receiver/hash as identifier fields, no relations) but no entry type hosts the fields yet, by decision. Revisit on concrete citation need.",
+    "confidence": "uncertain"
+  },
+  "R18.12": {
+    "entry_types": [
+      "@online"
+    ],
+    "fields": null,
+    "rendering_only": true,
+    "notes": "Short forms are INVOKE-time."
+  },
+  "R19": {
+    "entry_types": [
+      "@case",
+      "@article",
+      "@PublishedIn"
+    ],
+    "fields": null,
+    "rendering_only": false,
+    "notes": "Services are not an entry type: a service is a ReporterFragment with service_publisher; reported works keep their own types with @PublishedIn edges to the service fragment."
+  },
+  "R19.1": {
+    "entry_types": [
+      "@PublishedIn"
+    ],
+    "fields": [
+      "@PublishedIn.hostId",
+      "@PublishedIn.locator"
+    ],
+    "rendering_only": false,
+    "notes": "(a) volume (incl. year/transfer-binder forms), (c) subdivision, and report_number are BoundLocator slot values; (b) publisher parenthetical from fragment's service_publisher; (d) date is edge-side. Ordered locator pairs per bank pattern S2c."
+  },
+  "R19.2": {
+    "entry_types": [
+      "@case"
+    ],
+    "fields": null,
+    "rendering_only": true,
+    "notes": "Short forms are INVOKE-time."
+  },
+  "R20": {
+    "entry_types": [
+      "@case",
+      "@statute",
+      "@constitution"
+    ],
+    "fields": [
+      "jurisdiction",
+      "language",
+      "name_translation"
+    ],
+    "rendering_only": false,
+    "notes": "Foreign materials use domestic entry types plus cross-cutting language/name_translation fields and jurisdiction fragments; T2 drives jurisdiction-specific rendering."
+  },
+  "R20.1": {
+    "entry_types": null,
+    "fields": [
+      "jurisdiction"
+    ],
+    "rendering_only": false,
+    "notes": "Jurisdiction parenthetical per R20.1; work/fragment-level property, never edge data (Canada Act analysis, Schema_ToDo)."
+  },
+  "R20.2": {
+    "entry_types": null,
+    "fields": [
+      "language",
+      "name_translation"
+    ],
+    "rendering_only": false,
+    "notes": "language drives first-use [abbreviation] expansion (R20.2.3), translation brackets (R20.2.2), transliteration (R20.2.4)."
+  },
+  "R20.2.5": {
+    "entry_types": [
+      "@Translation"
+    ],
+    "fields": [
+      "@Translation.translators"
+    ],
+    "rendering_only": false,
+    "notes": "Citations to translations of non-English documents."
+  },
+  "R20.3": {
+    "entry_types": [
+      "@case"
+    ],
+    "fields": [
+      "formal_name",
+      "court",
+      "court_abbreviation",
+      "court_translation",
+      "jurisdiction"
+    ],
+    "rendering_only": false,
+    "notes": "(20.3.1) common law cases per R10 form; (20.3.2) civil law: court name fields and abbreviation expansion."
+  },
+  "R20.4": {
+    "entry_types": [
+      "@constitution"
+    ],
+    "fields": [
+      "jurisdiction",
+      "name_translation"
+    ],
+    "rendering_only": false,
+    "notes": null
+  },
+  "R20.5": {
+    "entry_types": [
+      "@statute"
+    ],
+    "fields": [
+      "statute_name",
+      "statute_abbreviation",
+      "jurisdiction",
+      "language",
+      "name_translation"
+    ],
+    "rendering_only": false,
+    "notes": "Civil-law codes: abbreviation with first-use expansion per R20.2.3."
+  },
+  "R20.6": {
+    "entry_types": [
+      "@article"
+    ],
+    "fields": [
+      "language",
+      "name_translation"
+    ],
+    "rendering_only": false,
+    "notes": "Foreign periodicals: journal fragment carries foreign journal identity."
+  },
+  "R20.7": {
+    "entry_types": [
+      "@case"
+    ],
+    "fields": null,
+    "rendering_only": true,
+    "notes": "Short forms are INVOKE-time."
+  },
+  "R21": {
+    "entry_types": null,
+    "fields": [
+      "org_doc_symbol",
+      "org_sales_number"
+    ],
+    "rendering_only": false,
+    "notes": "International materials chapter: existing types plus org_doc_symbol/org_sales_number cross-cutting fields; renderer derives 'U.N. Doc.'/'WTO Doc.' prefix from context. Subdivisions override; unlisted ones need the per-example pass.",
+    "confidence": "medium"
+  },
+  "R21.4": {
+    "entry_types": [
+      "@treaty",
+      "@PublishedIn"
+    ],
+    "fields": [
+      "organization",
+      "name",
+      "parties",
+      "dates",
+      "@PublishedIn.locator"
+    ],
+    "rendering_only": false,
+    "notes": "Treaty sources (21.4.5) = one @PublishedIn edge per repository; bilateral parties list present, multilateral absent; renumbering via @RedesignatedSuccessor; annex identity via @StructuralComponent."
+  },
+  "R21.4.2": {
+    "entry_types": [
+      "@treaty"
+    ],
+    "fields": [
+      "parties"
+    ],
+    "rendering_only": false,
+    "notes": "Bilateral vs multilateral encoded by parties presence."
+  },
+  "R21.4.4": {
+    "entry_types": [
+      "@treaty"
+    ],
+    "fields": [
+      "dates"
+    ],
+    "rendering_only": false,
+    "notes": "TreatyDate list: signing and ratification events."
+  },
+  "R21.5": {
+    "entry_types": [
+      "@case",
+      "@PublishedIn"
+    ],
+    "fields": [
+      "formal_name",
+      "parties",
+      "court",
+      "jurisdiction",
+      "date"
+    ],
+    "rendering_only": false,
+    "notes": "International law cases; ICJ/PCIJ advisory and special-agreement forms via Parties.proceeding_type (advisory, special_agreement renders '/')."
+  },
+  "R21.5.1(b)": {
+    "entry_types": [
+      "@case"
+    ],
+    "fields": [
+      "parties"
+    ],
+    "rendering_only": false,
+    "notes": "proceeding_type enum drives party separator and advisory-opinion form."
+  },
+  "R21.5.1(d)": {
+    "entry_types": [
+      "@case",
+      "@PublishedIn"
+    ],
+    "fields": [
+      "@PublishedIn.locator",
+      "public_case_number"
+    ],
+    "rendering_only": false,
+    "notes": "Page vs case-number locator depends on the report series' scheme."
+  },
+  "R21.7": {
+    "entry_types": null,
+    "fields": [
+      "org_doc_symbol",
+      "org_sales_number"
+    ],
+    "rendering_only": false,
+    "notes": "U.N. materials map onto existing types with org_doc_symbol; subdivision-specific types below; per-example pass to confirm.",
+    "confidence": "medium"
+  },
+  "R21.7.1": {
+    "entry_types": [
+      "@debate"
+    ],
+    "fields": [
+      "org_doc_symbol"
+    ],
+    "rendering_only": false,
+    "notes": "Verbatim/summary records: @debate with level=international.",
+    "confidence": "medium"
+  },
+  "R21.7.2": {
+    "entry_types": [
+      "@bill"
+    ],
+    "fields": [
+      "org_doc_symbol"
+    ],
+    "rendering_only": false,
+    "notes": "UN resolutions: @bill level=international is the closest existing shape; verify against R21 bank during per-example pass.",
+    "confidence": "medium"
+  },
+  "R21.7.3": {
+    "entry_types": [
+      "@book"
+    ],
+    "fields": [
+      "author",
+      "title",
+      "date",
+      "org_doc_symbol"
+    ],
+    "rendering_only": false,
+    "confidence": "medium",
+    "notes": "U.N. reports are institutional-author works, not @report: every example is author+title-led with the document symbol trailing as an appended identifier. @report's distinguishing criterion — number-led identity (number MANDATORY, title OPTIONAL, legislature-domain serial scheme) — is absent; no U.N. report is citable as bare symbol+pincite the way 'H.R. Rep. No. 92-98, at 4' is. @report.level = federal|state is therefore a correct boundary, not a lacuna. org_doc_symbol (cross-cutting, available on @book) carries the identifier. Official-with-office authors (Secretary-General, Special Rapporteur) raise the Author-affiliation question shared with R23.4."
+  },
+  "R21.7.5": {
+    "entry_types": [
+      "@pressrelease"
+    ],
+    "fields": [
+      "institution",
+      "title",
+      "date",
+      "org_doc_symbol"
+    ],
+    "rendering_only": false,
+    "notes": null
+  },
+  "R21.7.7": {
+    "entry_types": [
+      "@book"
+    ],
+    "fields": [
+      "org_sales_number",
+      "org_doc_symbol"
+    ],
+    "rendering_only": false,
+    "notes": "Sales publications: book form with U.N. sales number."
+  },
+  "R21.7.8": {
+    "entry_types": [
+      "@article",
+      "@book"
+    ],
+    "fields": null,
+    "rendering_only": false,
+    "notes": "U.N. yearbooks and periodicals; yearbook host fragments.",
+    "confidence": "medium"
+  },
+  "R21.7.10": {
+    "entry_types": [
+      "@treaty"
+    ],
+    "fields": null,
+    "rendering_only": false,
+    "notes": "U.N. Charter: recognized-title exception, cited by short title and subdivision only — render-time list, no schema flag."
+  },
+  "R21.8": {
+    "entry_types": null,
+    "fields": [
+      "org_doc_symbol"
+    ],
+    "rendering_only": false,
+    "notes": "League of Nations: org_doc_symbol covers League document symbols; types per material.",
+    "confidence": "medium"
+  },
+  "R21.11": {
+    "entry_types": [
+      "@treaty",
+      "@book",
+      "@case"
+    ],
+    "fields": [
+      "org_doc_symbol"
+    ],
+    "rendering_only": false,
+    "notes": "WTO: founding agreements are @treaty; panel/AB reports and secretariat documents follow the R21.7.3 resolution — institutional-author works (@book shape) with org_doc_symbol carrying the WTO/GATT Doc. identifier; author+title-led, symbol trailing, so @report's number-led identity criterion is not met.",
+    "confidence": "medium"
+  },
+  "R21.15": {
+    "entry_types": [
+      "@article",
+      "@book",
+      "@PublishedIn"
+    ],
+    "fields": null,
+    "rendering_only": false,
+    "notes": "Yearbooks: pieces in yearbook hosts; verify fragment treatment in per-example pass.",
+    "confidence": "medium"
+  },
+  "R21.16": {
+    "entry_types": [
+      "@book",
+      "@PublishedIn"
+    ],
+    "fields": null,
+    "rendering_only": false,
+    "notes": "Digests; (d) digests published as periodical sections → @article shape.",
+    "confidence": "medium"
+  },
+  "R22": {
+    "entry_types": [
+      "@constitution",
+      "@statute",
+      "@bill",
+      "@case"
+    ],
+    "fields": [
+      "tribal_citation"
+    ],
+    "rendering_only": false,
+    "notes": "No new entry types: tribal materials map onto existing types with tribal renderer notes (names never abbreviated). tribal_citation renders as primary with Bluebook form bracketed."
+  },
+  "R22.1": {
+    "entry_types": null,
+    "fields": [
+      "tribal_citation"
+    ],
+    "rendering_only": false,
+    "notes": "Nations with established formats: tribal_citation populated."
+  },
+  "R22.2.1": {
+    "entry_types": [
+      "@constitution"
+    ],
+    "fields": [
+      "jurisdiction",
+      "in_force",
+      "adoption_year",
+      "provision_year",
+      "name_translation"
+    ],
+    "rendering_only": false,
+    "notes": "Tribal constitutions; translation bracket only for indigenous-language names."
+  },
+  "R22.2.2": {
+    "entry_types": [
+      "@statute"
+    ],
+    "fields": [
+      "statute_name",
+      "jurisdiction",
+      "name_translation"
+    ],
+    "rendering_only": false,
+    "notes": "Tribal codes; names never abbreviated."
+  },
+  "R22.2.3": {
+    "entry_types": [
+      "@bill"
+    ],
+    "fields": [
+      "doc_type",
+      "number",
+      "level",
+      "jurisdiction",
+      "date"
+    ],
+    "rendering_only": false,
+    "notes": "Orders/ordinances/resolutions: @tribalresolution alias of @bill, level=tribal."
+  },
+  "R22.2.4": {
+    "entry_types": [
+      "@case",
+      "@AccessedVia",
+      "@PublishedIn"
+    ],
+    "fields": null,
+    "rendering_only": false,
+    "notes": "Tribal cases: source preference inverted (URL primary via @AccessedVia, reporter optional parallel); docket suppressed when reporter present."
+  },
+  "R22.3": {
+    "entry_types": null,
+    "fields": null,
+    "rendering_only": true,
+    "notes": "Short forms are INVOKE-time."
+  },
+  "R23": {
+    "entry_types": [
+      "@archival",
+      "@ArchivedAt"
+    ],
+    "fields": [
+      "author",
+      "title",
+      "date",
+      "prepared_for",
+      "@ArchivedAt.custodian",
+      "@ArchivedAt.collection",
+      "@ArchivedAt.location"
+    ],
+    "rendering_only": false,
+    "notes": "Chapter default: archival originals; custody via @ArchivedAt."
+  },
+  "R23.1": {
+    "entry_types": [
+      "@archival",
+      "@ArchivedAt"
+    ],
+    "fields": null,
+    "rendering_only": false,
+    "notes": "Survey of basic forms."
+  },
+  "R23.2": {
+    "entry_types": [
+      "@archival"
+    ],
+    "fields": [
+      "author"
+    ],
+    "rendering_only": false,
+    "notes": null
+  },
+  "R23.3": {
+    "entry_types": [
+      "@archival"
+    ],
+    "fields": [
+      "title"
+    ],
+    "rendering_only": false,
+    "notes": "(b) title unavailable: descriptive title in Title compound's real/false flag."
+  },
+  "R23.4": {
+    "entry_types": [
+      "@archival"
+    ],
+    "fields": [
+      "author"
+    ],
+    "rendering_only": false,
+    "notes": "Institutional affiliation appended to author; verify whether Author compound carries affiliation or it is title-side.",
+    "confidence": "medium"
+  },
+  "R23.5": {
+    "entry_types": [
+      "@archival"
+    ],
+    "fields": [
+      "date"
+    ],
+    "rendering_only": false,
+    "notes": "Date.certainty enum covers undated/approximated archival dates."
+  },
+  "R23.6": {
+    "entry_types": [
+      "@ArchivedAt"
+    ],
+    "fields": [
+      "@ArchivedAt.custodian",
+      "@ArchivedAt.collection",
+      "@ArchivedAt.location"
+    ],
+    "rendering_only": false,
+    "notes": "(a) owner = custodian; (b) collection; (c) box/folder = location."
+  },
+  "R23.7": {
+    "entry_types": [
+      "@courtpaper",
+      "@FiledIn",
+      "@ArchivedAt"
+    ],
+    "fields": [
+      "@courtpaper.author",
+      "@courtpaper.law_clerk",
+      "@courtpaper.court_tier",
+      "@courtpaper.docket"
+    ],
+    "rendering_only": false,
+    "notes": "Justices' papers: @courtpaper with law_clerk flag; case info via @FiledIn; custody via @ArchivedAt."
+  },
+  "R23.7.2(a)": {
+    "entry_types": [
+      "@adminproceeding",
+      "@FiledIn",
+      "@ArchivedAt"
+    ],
+    "fields": null,
+    "rendering_only": false,
+    "notes": "Administrative proceedings: @adminproceeding as filingId."
+  },
+  "R23.8": {
+    "entry_types": [
+      "@newspaper",
+      "@ArchivedAt"
+    ],
+    "fields": null,
+    "rendering_only": false,
+    "notes": "Pre-1900 newspapers: @newspaper plus archival custody."
+  },
+  "R23.9": {
+    "entry_types": [
+      "@ReprintedBy",
+      "@AccessedVia"
+    ],
+    "fields": [
+      "@ReprintedBy.reproducerId",
+      "@ReprintedBy.url"
+    ],
+    "rendering_only": false,
+    "notes": "Databases reprinting primary sources (e.g., ProQuest): reproduction pathway, original cited as itself."
+  },
+  "R23.10": {
+    "entry_types": [
+      "@archival"
+    ],
+    "fields": null,
+    "rendering_only": true,
+    "notes": "Handwritten/typescript rendering conventions (typeface, in-text deletions, unintelligible script)."
+  },
+  "R23.11": {
+    "entry_types": [
+      "@tangibleobject",
+      "@ArchivedAt"
+    ],
+    "fields": [
+      "title",
+      "creator",
+      "type",
+      "date"
+    ],
+    "rendering_only": false,
+    "notes": "Tangible objects with custody records."
+  },
+  "R23.12": {
+    "entry_types": [
+      "@archival"
+    ],
+    "fields": null,
+    "rendering_only": true,
+    "notes": "Short forms are INVOKE-time."
+  },
+  "R21.7.4": {
+    "entry_types": [
+      "@book"
+    ],
+    "fields": [
+      "author",
+      "title",
+      "date",
+      "org_doc_symbol"
+    ],
+    "rendering_only": false,
+    "confidence": "medium",
+    "notes": "Masthead documents: same institutional-author-work resolution as R21.7.3 — author/title-led with U.N. Doc. symbol appended."
+  }
+}

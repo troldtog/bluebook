@@ -1,0 +1,142 @@
+EMPTY   R6.1(b) b-17724935: example cleaned to nothing
+EMPTY   R7(b) b-17724982: example cleaned to nothing
+EMPTY   R8(c) b-18085506: example cleaned to nothing
+EMPTY   R8(d)(i) b-17724351: example cleaned to nothing
+EMPTY   R10.9(a)(iii) b-17725521: example cleaned to nothing
+EMPTY   R10.2.1(a) b-18085903: example cleaned to nothing
+EMPTY   R10.2.1(b) b-17725089: example cleaned to nothing
+EMPTY   R10.2.1(d) b-17725106: example cleaned to nothing
+EMPTY   R10.2.1(g) b-17725146: example cleaned to nothing
+TABLE   R11 b-17724433: irregular shape, kept intact
+TABLE   R12.10(b) b-17725841: irregular shape, kept intact
+TABLE   R13.7(a) b-17725993: irregular shape, kept intact
+TABLE   R13.8(c) b-17726007: irregular shape, kept intact
+TABLE   R14.6(c) b-17726126: irregular shape, kept intact
+PAIR    R1.5(a)(ii): b-17724277 ('Not:') → b-17724276
+NOPAIR  R1.2(e): b-17724252 ('Thus:') has no preceding unmarked example
+NOPAIR  R1.2(e): b-17724254 ('becomes:') has no preceding unmarked example
+PAIR    R1.6(c): b-17724308 ('But:') → b-17724307
+PAIR    R2.2(c): b-17724539 ('Not:') → b-17724538
+PAIR    R3.3: b-17724650 ('Not:') → b-17724649
+PAIR    R3.3: b-17724652 ('Not:') → b-17724651
+PAIR    R3.3(a): b-17724658 ('Not:') → b-17724657
+PAIR    R4.1: b-17724760 ('Not:') → b-17724759
+PAIR    R4.1: b-17724771 ('Not:') → b-17724770
+PAIR    R5.2(f): b-17724847 ('Not:') → b-17724846
+PAIR    R5.2(f): b-17724851 ('Not:') → b-17724850
+XFER    R6.1(b): orphan marker 'But:' moved b-17724935 → b-17724936
+PAIR    R6.1(b): b-17724936 ('But:') → b-17724934
+PAIR    R6.1(b): b-17724940 ('But:') → b-17724939
+PAIR    R6.1(b): b-17724943 ('But:') → b-17724942
+XFER    R7(b): orphan marker 'But:' moved b-17724982 → b-17724983
+PAIR    R7(b): b-17724983 ('But:') → b-17724981
+XFER    R8(c): orphan marker 'or:' moved b-18085506 → b-18006713
+XFER    R8(d)(i): orphan marker 'But:' moved b-17724351 → b-17724352
+PAIR    R8(c): b-18006713 ('or:') → b-18006712
+PAIR    R8(d)(i): b-17724352 ('But:') → b-17724350
+PAIR    R8(d)(ii): b-17724373 ('But:') → b-17724372
+PAIR    R8(d)(ii): b-17724376 ('But:') → b-17724375
+XFER    R10.9(a)(iii): orphan marker 'or:' moved b-17725521 → b-17725522
+XFER    R10.2.1(a): orphan marker 'But:' moved b-18085903 → b-17725069
+XFER    R10.2.1(b): orphan marker 'But:' moved b-17725089 → b-17725090
+XFER    R10.2.1(d): orphan marker 'But:' moved b-17725106 → b-17725107
+XFER    R10.2.1(g): orphan marker 'But:' moved b-17725146 → b-17725147
+PAIR    R10.7: b-17725351 ('Not:') → b-17725350
+PAIR    R10.7: b-17725353 ('Not:') → b-17725352
+PAIR    R10.7.2(c): b-17725403 ('But:') → b-17725402
+PAIR    R10.9(a)(i): b-17725495 ('becomes:') → b-17725494
+PAIR    R10.9(a)(i): b-17725500 ('becomes:') → b-17725499
+PAIR    R10.9(a)(i): b-17725501 ('Not:') → b-17725499
+PAIR    R10.9(a)(i): b-17725502 ('Not:') → b-17725499
+PAIR    R10.9(a)(i): b-17725504 ('becomes:') → b-17725503
+PAIR    R10.9(a)(i): b-17725505 ('Not:') → b-17725503
+PAIR    R10.9(a)(ii): b-17725509 ('becomes:') → b-17725508
+PAIR    R10.9(a)(ii): b-17725511 ('becomes:') → b-17725510
+PAIR    R10.9(a)(ii): b-17725513 ('becomes:') → b-17725512
+PAIR    R10.9(a)(iii): b-17725517 ('becomes:') → b-17725516
+PAIR    R10.9(a)(iii): b-17725520 ('becomes:') → b-17725519
+PAIR    R10.9(a)(iii): b-17725522 ('or:') → b-17725519
+PAIR    R10.9(a)(iii): b-17725523 ('becomes:') → b-17725519
+PAIR    R10.9(b)(ii): b-17725538 ('becomes:') → b-17725537
+PAIR    R10.9(b)(ii): b-17725539 ('Not:') → b-17725537
+PAIR    R10.9(b)(ii): b-17725540 ('Not:') → b-17725537
+PAIR    R10.3.2: b-17725230 ('Not:') → b-17725229
+PAIR    R10.2: b-17725052 ('Not:') → b-17725051
+PAIR    R10.2: b-17725053 ('But:') → b-17725051
+PAIR    R10.2.1(a): b-17725064 ('Not:') → b-17725063
+PAIR    R10.2.1(a): b-17943852 ('Not:') → b-17943851
+PAIR    R10.2.1(a): b-17725067 ('Not:') → b-17725066
+PAIR    R10.2.1(a): b-17725069 ('But:') → b-17725066
+PAIR    R10.2.1(a): b-17725073 ('Not:') → b-17725072
+PAIR    R10.2.1(a): b-17725076 ('Not:') → b-17725075
+PAIR    R10.2.1(a): b-17725079 ('Not:') → b-17725078
+PAIR    R10.2.1(b): b-17725088 ('Not:') → b-17725087
+PAIR    R10.2.1(b): b-17725090 ('But:') → b-17725087
+PAIR    R10.2.1(c): b-17725100 ('Not:') → b-17725099
+PAIR    R10.2.1(c): b-17725101 ('But:') → b-17725099
+PAIR    R10.2.1(d): b-17725107 ('But:') → b-17725105
+PAIR    R10.2.1(d): b-17725111 ('But:') → b-17725110
+PAIR    R10.2.1(d): b-17725112 ('Not:') → b-17725110
+PAIR    R10.2.1(e): b-17725116 ('Not:') → b-17725115
+PAIR    R10.2.1(e): b-17725117 ('But:') → b-17725115
+PAIR    R10.2.1(f): b-17725121 ('Not:') → b-17725120
+PAIR    R10.2.1(f): b-17725122 ('But:') → b-17725120
+PAIR    R10.2.1(f): b-17725125 ('Not:') → b-17725124
+PAIR    R10.2.1(f): b-17725126 ('But:') → b-17725124
+PAIR    R10.2.1(f): b-17725129 ('Not:') → b-17725128
+PAIR    R10.2.1(f): b-17725130 ('But:') → b-17725128
+PAIR    R10.2.1(f): b-17725131 ('Not:') → b-17725128
+PAIR    R10.2.1(f): b-17725141 ('Not:') → b-17725140
+PAIR    R10.2.1(g): b-17725145 ('Not:') → b-17725144
+PAIR    R10.2.1(g): b-17725147 ('But:') → b-17725144
+PAIR    R10.2.1(g): b-17725155 ('Not:') → b-17725154
+PAIR    R10.2.1(h): b-17725162 ('Not:') → b-17725161
+PAIR    R10.2.1(i): b-17725168 ('Not:') → b-17725167
+PAIR    R10.2.1(i): b-17725171 ('Not:') → b-17725170
+PAIR    R10.2.1(i): b-17725172 ('But:') → b-17725170
+PAIR    R10.2.1(k): b-17725181 ('Not:') → b-17725180
+PAIR    R10.2.1(k): b-17725184 ('Not:') → b-17725183
+PAIR    R10.2.2: b-17725199 ('But:') → b-17725198
+PAIR    R10.2.2: b-17725200 ('Not:') → b-17725198
+PAIR    R10.2.2: b-17725204 ('But:') → b-17725203
+PAIR    R10.2.2: b-17725206 ('But:') → b-17725205
+PAIR    R10.2.2: b-17725207 ('But:') → b-17725205
+PAIR    R10.4(a): b-17725261 ('Not:') → b-17725260
+PAIR    R10.4(a): b-17725262 ('Not:') → b-17725260
+PAIR    R10.4(a): b-17725270 ('Not:') → b-17725269
+PAIR    R10.4(b): b-17725284 ('Not:') → b-17725283
+PAIR    R10.4(b): b-17725287 ('Not:') → b-17725286
+PAIR    R10.4(b): b-17725289 ('Not:') → b-17725288
+PAIR    R10.8.1(b): b-17725425 ('Not:') → b-17725424
+PAIR    R10.6.1(a): b-17725325 ('But:') → b-17725324
+PAIR    R11: b-17958264 ('But also:') → b-17958263
+PAIR    R12.4(a): b-17725678 ('Not:') → b-17725677
+PAIR    R12.4(b): b-17725684 ('Not:') → b-17725683
+PAIR    R12.2.2(a): b-17725601 ('But:') → b-17725600
+PAIR    R12.9.1: b-17725758 ('becomes:') → b-17725757
+PAIR    R12.3.1(d): b-17725643 ('Not:') → b-17725642
+PAIR    R12.10(d): b-17725853 ('becomes:') → b-17725852
+PAIR    R12.10(d): b-17725856 ('becomes:') → b-17725855
+PAIR    R13.8(d): b-17726017 ('becomes:') → b-17726016
+PAIR    R14.3.1(a): b-17726082 ('Not:') → b-17726081
+PAIR    R14.3.1(a): b-17726083 ('Not:') → b-17726081
+PAIR    R14.3.1(a): b-17726086 ('Not:') → b-17726085
+PAIR    R14.2(a): b-17726054 ('Not:') → b-17726053
+PAIR    R15.1(c): b-17726172 ('Not:') → b-17726171
+PAIR    R16.6(f): b-17726516 ('becomes:') → b-17726515
+PAIR    R16.7.1(a): b-17726527 ('Not:') → b-17726526
+PAIR    R18.2.2(b): b-17726903 ('Not:') → b-17726902
+PAIR    R18.2.2(d): b-17726937 ('Not:') → b-17726936
+PAIR    R18.2.2(d): b-17726940 ('Not:') → b-17726939
+PAIR    R18.2.2(e): b-17726945 ('Not:') → b-17726944
+PAIR    R18.2.2(f): b-17726949 ('Not:') → b-17726948
+PAIR    R18.3(a): b-17985435 ('Not:') → b-17985434
+PAIR    R18.12(b): b-17727017 ('becomes:') → b-17727016
+PAIR    R18.12(b): b-17727019 ('becomes:') → b-17727018
+PAIR    R18.11.1: b-17995577 ('Not:') → b-17995576
+PAIR    R18.11.2(a): b-17995587 ('Not:') → b-17995586
+PAIR    R20.2.1: b-17949377 ('Not:') → b-17949376
+PAIR    R20.2.4(b)(ii): b-17949380 ('Not:') → b-17949379
+PAIR    R20.2.4(b)(iii): b-17727161 ('Not:') → b-17727160
+PAIR    R21.4.1(a)(i): b-17727371 ('Not:') → b-17727370
+PAIR    R21.5.1(a): b-17727447 ('Not:') → b-17727446
